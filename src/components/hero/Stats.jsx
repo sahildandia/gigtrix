@@ -30,19 +30,19 @@ function Counter({ value, suffix = '' }) {
 export function Stats({ className }) {
   return (
     <div className={className}>
-      <dl className="glass grid grid-cols-2 overflow-hidden rounded-3xl lg:grid-cols-4">
+      <dl className="glass grid grid-cols-2 overflow-hidden rounded-2xl sm:rounded-3xl lg:grid-cols-4">
         {stats.items.map((s, i) => (
           <div
             key={s.label}
             className={cn(
-              'relative flex flex-col-reverse px-4 py-5 sm:px-8 sm:py-7',
+              'relative flex flex-col-reverse px-4 py-4 sm:px-8 sm:py-7',
               i % 2 === 1 && 'border-l border-white/[0.07]',
               i >= 2 && 'border-t border-white/[0.07] lg:border-t-0',
               i === 2 && 'lg:border-l',
             )}
           >
             <dt className="mt-1 text-[0.75rem] leading-snug text-ink-400 sm:text-sm">{s.label}</dt>
-            <dd className="font-display text-2xl font-semibold tracking-tight text-white sm:text-[2.6rem]">
+            <dd className="font-display text-[1.65rem] font-semibold tracking-tight text-white sm:text-[2.5rem]">
               <Counter value={s.value} suffix={s.suffix} />
             </dd>
           </div>

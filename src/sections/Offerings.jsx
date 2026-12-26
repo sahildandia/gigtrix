@@ -10,9 +10,9 @@ import { SpotlightCard } from '../components/ui/SpotlightCard'
 
 export function Offerings() {
   return (
-    <section id="opportunities" aria-labelledby="offer-title" className="relative overflow-hidden bg-ink-950 py-24 sm:py-32">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-50" />
-      <div aria-hidden className="pointer-events-none absolute top-1/3 left-1/2 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-electric-700/20 blur-[140px]" />
+    <section id="opportunities" aria-labelledby="offer-title" className="relative overflow-hidden bg-ink-950 py-16 sm:py-24 lg:py-28">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-40" />
+      <div aria-hidden className="pointer-events-none absolute top-1/3 left-1/2 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-electric-700/[0.09] blur-[140px]" />
 
       <Container className="relative">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
@@ -34,11 +34,11 @@ export function Offerings() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 'some' }}
-          className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-10 grid gap-3.5 sm:mt-14 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
         >
           {offerings.map((o, i) => (
             <motion.li key={o.title} variants={rise} className="h-full">
-              <SpotlightCard className="group glass relative flex h-full flex-col overflow-hidden rounded-3xl p-6 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-white/20 hover:bg-white/[0.06] sm:p-7">
+              <SpotlightCard className="group glass relative flex h-full flex-col overflow-hidden rounded-2xl p-5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.05] sm:rounded-3xl sm:p-7">
                 {/* top accent line */}
                 <span
                   aria-hidden
@@ -48,13 +48,13 @@ export function Offerings() {
                   <div className="relative">
                     <span
                       aria-hidden
-                      className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${o.accent} opacity-40 blur-xl transition-opacity duration-500 group-hover:opacity-80`}
+                      className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${o.accent} opacity-15 blur-md transition-opacity duration-500 group-hover:opacity-30`}
                     />
-                    <span className={`relative grid size-12 place-items-center rounded-2xl bg-gradient-to-br ${o.accent} p-px`}>
-                      <span className="grid size-full place-items-center rounded-[15px] bg-ink-900/90">
+                    <span className={`relative grid size-10 place-items-center rounded-xl bg-gradient-to-br ${o.accent} p-px sm:size-12 sm:rounded-2xl`}>
+                      <span className="grid size-full place-items-center rounded-[11px] bg-ink-900/95 sm:rounded-[15px]">
                         <Icon
                           name={o.icon}
-                          className="size-[1.35rem] text-white transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
+                          className="size-[1.15rem] text-white transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6 sm:size-[1.35rem]"
                           strokeWidth={1.75}
                         />
                       </span>
@@ -64,15 +64,15 @@ export function Offerings() {
                     {String(i + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h3 className="mt-7 text-lg leading-snug font-semibold tracking-tight text-white">{o.title}</h3>
-                <p className="mt-2.5 text-[0.92rem] leading-relaxed text-ink-400">{o.text}</p>
+                <h3 className="mt-5 text-base leading-snug font-semibold tracking-tight text-white sm:mt-7 sm:text-lg">{o.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-400 sm:mt-2.5 sm:text-[0.92rem]">{o.text}</p>
                 <a
                   href="#events"
                   onClick={(e) => {
                     e.preventDefault()
                     scrollToHash('#events')
                   }}
-                  className="mt-auto inline-flex translate-y-1 items-center gap-1.5 pt-6 text-sm font-medium text-electric-300 opacity-70 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
+                  className="mt-auto inline-flex translate-y-0 items-center gap-1.5 pt-4 text-sm font-medium text-electric-300 opacity-90 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 sm:translate-y-1 sm:pt-6 sm:opacity-70"
                 >
                   Explore <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   <span className="sr-only">{o.title}</span>

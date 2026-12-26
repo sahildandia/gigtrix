@@ -16,7 +16,7 @@ export function SectionHeading({ index, eyebrow, title, description, align = 'le
       <Reveal delay={0.05}>
         <h2
           className={cn(
-            'mt-4 text-[1.9rem] leading-[1.12] font-semibold sm:mt-5 sm:text-5xl sm:leading-[1.08] lg:text-[3.4rem]',
+            'mt-3.5 text-[1.75rem] leading-[1.14] font-semibold sm:mt-5 sm:text-5xl sm:leading-[1.08] lg:text-[3.3rem]',
             dark ? 'text-white' : 'text-ink-950',
           )}
         >
@@ -25,7 +25,7 @@ export function SectionHeading({ index, eyebrow, title, description, align = 'le
       </Reveal>
       {description && (
         <Reveal delay={0.1}>
-          <p className={cn('mt-5 text-base leading-relaxed sm:text-lg', dark ? 'text-ink-300' : 'text-ink-500')}>
+          <p className={cn('mt-3.5 text-[0.95rem] leading-relaxed sm:mt-5 sm:text-lg', dark ? 'text-ink-300' : 'text-ink-500')}>
             {description}
           </p>
         </Reveal>
@@ -45,10 +45,7 @@ export function Eyebrow({ index, tone = 'light', className, children }) {
         className,
       )}
     >
-      <span className="relative flex size-2">
-        <span className="absolute inset-0 animate-pulse-ring rounded-full bg-electric-400" />
-        <span className="relative size-2 rounded-full bg-brand" />
-      </span>
+      <span className="size-2 shrink-0 rounded-full bg-brand" />
       {index && <span className={dark ? 'text-ink-400' : 'text-ink-400'}>{index}</span>}
       {index && <span className={cn('h-px w-6', dark ? 'bg-white/20' : 'bg-ink-950/15')} />}
       <span>{children}</span>

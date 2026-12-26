@@ -125,9 +125,9 @@ export function Events() {
   const hasDemo = events.some((e) => e.isDemo)
 
   return (
-    <section id="events" aria-labelledby="events-title" className="relative overflow-hidden bg-mist-50 py-24 text-ink-950 sm:py-32">
+    <section id="events" aria-labelledby="events-title" className="relative overflow-hidden bg-mist-50 py-16 text-ink-950 sm:py-24 lg:py-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-dots-light opacity-40 mask-fade-b" />
-      <div aria-hidden className="pointer-events-none absolute -top-40 -left-40 size-[34rem] rounded-full bg-electric-400/15 blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute -top-40 -left-40 size-[34rem] rounded-full bg-electric-400/[0.08] blur-[120px]" />
 
       <Container className="relative">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -213,33 +213,30 @@ export function Events() {
             </motion.div>
           </>
         ) : (
-          <Reveal delay={0.1} className="mt-12">
-            <div className="relative overflow-hidden rounded-[2rem] bg-ink-950 px-6 py-14 text-center text-white shadow-glow-lg sm:px-12 sm:py-16">
-              <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid opacity-50 mask-radial" />
-              <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 size-80 -translate-x-1/2 rounded-full bg-brand opacity-30 blur-[100px]" />
+          <Reveal delay={0.1} className="mt-10 sm:mt-12">
+            <div className="relative overflow-hidden rounded-3xl bg-ink-950 px-5 py-10 text-center text-white shadow-card sm:rounded-[2rem] sm:px-12 sm:py-16">
+              <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid opacity-40 mask-radial" />
+              <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 size-80 -translate-x-1/2 rounded-full bg-brand opacity-15 blur-[100px]" />
 
               <div className="relative mx-auto max-w-2xl">
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 font-mono text-[0.7rem] font-medium tracking-[0.18em] text-electric-300 uppercase">
-                  <span className="relative flex size-2">
-                    <span className="absolute inset-0 animate-pulse-ring rounded-full bg-electric-400" />
-                    <span className="relative size-2 rounded-full bg-brand" />
-                  </span>
+                  <span className="size-2 shrink-0 rounded-full bg-brand" />
                   Coming Soon
                 </span>
 
-                <h3 className="mt-6 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+                <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight sm:mt-6 sm:text-4xl">
                   Upcoming events are being <span className="text-gradient">lined up.</span>
                 </h3>
-                <p className="mt-4 text-base leading-relaxed text-ink-300 sm:text-lg">
+                <p className="mt-3.5 text-sm leading-relaxed text-ink-300 sm:mt-4 sm:text-lg">
                   We&apos;re announcing our first wave of hackathons, workshops, webinars, competitions, internships and
                   student programs soon. Join our community to get first access when registrations open.
                 </p>
 
-                <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                  <Button size="lg" onClick={joinCommunity}>
+                <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row">
+                  <Button size="lg" onClick={joinCommunity} className="w-full sm:w-auto">
                     <Bell className="size-4" /> Get Notified on WhatsApp
                   </Button>
-                  <Button size="lg" variant="glass" onClick={() => openContact('event', 'Propose an event or workshop')}>
+                  <Button size="lg" variant="glass" onClick={() => openContact('event', 'Propose an event or workshop')} className="w-full sm:w-auto">
                     Propose an Event <ArrowUpRight className="size-4" />
                   </Button>
                 </div>

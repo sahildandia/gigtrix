@@ -30,17 +30,8 @@ function MemberCard({ m }) {
               width="400"
               height="500"
               className={`size-full object-cover object-top transition-transform duration-700 group-hover:scale-105 ${
-                m.imgClass ?? 'brightness-[0.97] contrast-[1.03] saturate-[0.98]'
+                m.imgClass ?? ''
               }`}
-            />
-            {/* Subtle uniform studio vignette & GigTrix tint so all portraits match */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_48%,rgba(5,8,22,0.55)_100%)]"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-electric-600/15 via-transparent to-plasma-500/15 mix-blend-screen"
             />
             {/* Consistent branded corner badge */}
             <div className="pointer-events-none absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-ink-950/65 px-2.5 py-1 backdrop-blur-md">
@@ -90,8 +81,8 @@ export function Team() {
   const hasPlaceholders = team.some((m) => m.isPlaceholder)
 
   return (
-    <section id="team" aria-labelledby="team-title" className="relative overflow-hidden bg-mist-50 py-24 text-ink-950 sm:py-32">
-      <div aria-hidden className="pointer-events-none absolute -right-40 bottom-0 size-[30rem] rounded-full bg-plasma-400/15 blur-[120px]" />
+    <section id="team" aria-labelledby="team-title" className="relative overflow-hidden bg-mist-50 py-16 text-ink-950 sm:py-24 lg:py-28">
+      <div aria-hidden className="pointer-events-none absolute -right-40 bottom-0 size-[30rem] rounded-full bg-electric-400/[0.07] blur-[120px]" />
       <Container className="relative">
         <SectionHeading
           index="06"
@@ -110,7 +101,7 @@ export function Team() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 'some' }}
-          className={`mx-auto mt-16 grid gap-6 sm:grid-cols-2 ${
+          className={`mx-auto mt-10 grid gap-5 sm:mt-16 sm:grid-cols-2 sm:gap-6 ${
             team.length === 3 ? 'max-w-5xl lg:grid-cols-3' : 'lg:grid-cols-4'
           }`}
         >
@@ -125,7 +116,7 @@ export function Team() {
           <button
             type="button"
             onClick={() => openContact('general', 'I’d like to join the GigTrix team')}
-            className="group inline-flex items-center gap-2 rounded-full border border-ink-950/10 bg-white px-5 py-2.5 text-sm font-medium text-ink-700 shadow-card transition hover:border-electric-500/30 hover:text-ink-950"
+            className="group inline-flex items-center gap-2 rounded-full border border-ink-950/10 bg-white px-4 py-2.5 text-xs font-medium text-ink-700 shadow-card transition hover:border-electric-500/30 hover:text-ink-950 sm:px-5 sm:text-sm"
           >
             <span className="grid size-5 place-items-center rounded-full bg-brand text-white transition-transform group-hover:rotate-90">
               <Plus className="size-3" strokeWidth={3} />

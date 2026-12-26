@@ -10,51 +10,51 @@
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Ink — deep navy/black surfaces */
-  --color-ink-950: #050816;
-  --color-ink-900: #0a1024;
-  --color-ink-800: #111a36;
-  --color-ink-700: #1c2648;
-  --color-ink-600: #2a3560;
-  --color-ink-500: #47527a;
-  --color-ink-400: #7480a6;
-  --color-ink-300: #a7b0cc;
+  /* Ink — neutral carbon/zinc surfaces */
+  --color-ink-950: #09090b;
+  --color-ink-900: #111113;
+  --color-ink-800: #18181b;
+  --color-ink-700: #27272a;
+  --color-ink-600: #3f3f46;
+  --color-ink-500: #52525b;
+  --color-ink-400: #71717a;
+  --color-ink-300: #a1a1aa;
 
-  /* Electric — primary accent */
-  --color-electric-200: #bcd3ff;
-  --color-electric-300: #8db4ff;
-  --color-electric-400: #5b8cff;
-  --color-electric-500: #2f6bff;
-  --color-electric-600: #1e50e6;
-  --color-electric-700: #1a3fb8;
+  /* Electric — primary accent (Signal Ember) */
+  --color-electric-200: #fed7aa;
+  --color-electric-300: #fdba74;
+  --color-electric-400: #fb923c;
+  --color-electric-500: #f97316;
+  --color-electric-600: #ea580c;
+  --color-electric-700: #c2410c;
 
-  /* Plasma — secondary accent (purple) */
-  --color-plasma-200: #e2d1ff;
-  --color-plasma-300: #c9a8ff;
-  --color-plasma-400: #a77bff;
-  --color-plasma-500: #8b4dff;
-  --color-plasma-600: #7433f0;
-  --color-plasma-700: #5b22c4;
+  /* Plasma — secondary accent (Warm Amber) */
+  --color-plasma-200: #fde68a;
+  --color-plasma-300: #fcd34d;
+  --color-plasma-400: #fbbf24;
+  --color-plasma-500: #f59e0b;
+  --color-plasma-600: #d97706;
+  --color-plasma-700: #b45309;
 
-  /* Volt — spark highlight, used sparingly */
-  --color-volt-300: #b3fcff;
-  --color-volt-400: #7df9ff;
-  --color-volt-500: #2ee6f5;
+  /* Volt — spark highlight (Warm Coral), used sparingly */
+  --color-volt-300: #fda4af;
+  --color-volt-400: #fb7185;
+  --color-volt-500: #f43f5e;
 
-  /* Mist — light surfaces */
-  --color-mist-50: #f7f8fc;
-  --color-mist-100: #eef1f9;
-  --color-mist-200: #e1e6f2;
+  /* Mist — warm off-white paper surfaces */
+  --color-mist-50: #fafaf9;
+  --color-mist-100: #f4f4f2;
+  --color-mist-200: #e7e5e4;
 
   --radius-4xl: 2rem;
   --radius-5xl: 2.5rem;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --shadow-glow: 0 0 0 1px rgb(91 140 255 / 0.25), 0 10px 40px -10px rgb(47 107 255 / 0.55);
-  --shadow-glow-lg: 0 0 0 1px rgb(139 77 255 / 0.25), 0 30px 80px -20px rgb(91 92 255 / 0.55);
-  --shadow-card: 0 1px 2px rgb(10 16 36 / 0.04), 0 12px 32px -12px rgb(10 16 36 / 0.12);
-  --shadow-card-hover: 0 1px 2px rgb(10 16 36 / 0.06), 0 28px 60px -20px rgb(47 107 255 / 0.28);
+  --shadow-glow: 0 1px 0 0 rgb(255 255 255 / 0.16) inset, 0 8px 24px -8px rgb(234 88 12 / 0.45);
+  --shadow-glow-lg: 0 1px 0 0 rgb(255 255 255 / 0.18) inset, 0 20px 50px -18px rgb(0 0 0 / 0.55);
+  --shadow-card: 0 1px 2px rgb(9 9 11 / 0.04), 0 10px 28px -14px rgb(9 9 11 / 0.1);
+  --shadow-card-hover: 0 1px 2px rgb(9 9 11 / 0.06), 0 20px 44px -18px rgb(234 88 12 / 0.18);
 
   --animate-float: float 7s ease-in-out infinite;
   --animate-float-delayed: float 8s ease-in-out 1.5s infinite;
@@ -117,7 +117,7 @@
   }
   p { text-wrap: pretty; }
   section[id] { scroll-margin-top: 5.5rem; }
-  ::selection { background: rgb(91 92 255 / 0.35); color: #fff; }
+  ::selection { background: rgb(249 115 22 / 0.3); color: #fff; }
   :focus-visible {
     outline: 2px solid var(--color-electric-400);
     outline-offset: 3px;
@@ -137,22 +137,21 @@
    Utilities — brand signatures
    ========================================================================= */
 
-/* Signature gradient: Electric → Indigo → Plasma */
+/* Signature gradient: Signal Ember */
 @utility bg-brand {
-  background-image: linear-gradient(115deg, #2f6bff 0%, #5b5cff 50%, #9b4dff 100%);
+  background-image: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
 }
 @utility bg-brand-soft {
-  background-image: linear-gradient(115deg, rgb(47 107 255 / 0.12), rgb(155 77 255 / 0.12));
+  background-image: linear-gradient(135deg, rgb(249 115 22 / 0.1), rgb(245 158 11 / 0.08));
 }
 @utility text-gradient {
-  background-image: linear-gradient(100deg, #7aa5ff 0%, #8f7bff 45%, #c08bff 75%, #7df9ff 100%);
-  background-size: 200% auto;
+  background-image: linear-gradient(100deg, #fed7aa 0%, #fb923c 50%, #f97316 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 @utility text-gradient-dark {
-  background-image: linear-gradient(100deg, #1e50e6 0%, #5b5cff 45%, #7433f0 100%);
+  background-image: linear-gradient(100deg, #c2410c 0%, #ea580c 60%, #d97706 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -160,14 +159,14 @@
 
 /* Glass surfaces */
 @utility glass {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.025));
-  border: 1px solid rgb(255 255 255 / 0.09);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.02));
+  border: 1px solid rgb(255 255 255 / 0.085);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 @utility glass-light {
-  background: rgb(255 255 255 / 0.72);
-  border: 1px solid rgb(10 16 36 / 0.07);
+  background: rgb(255 255 255 / 0.78);
+  border: 1px solid rgb(9 9 11 / 0.07);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
 }
@@ -181,8 +180,8 @@
 }
 @utility bg-grid-light {
   background-image:
-    linear-gradient(to right, rgb(10 16 36 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(10 16 36 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgb(9 9 11 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(9 9 11 / 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 @utility bg-dots {
@@ -190,7 +189,7 @@
   background-size: 22px 22px;
 }
 @utility bg-dots-light {
-  background-image: radial-gradient(rgb(10 16 36 / 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(9 9 11 / 0.1) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 @utility mask-radial {
@@ -215,7 +214,7 @@
     inset: 0;
     padding: 1px;
     border-radius: inherit;
-    background: linear-gradient(140deg, rgb(125 165 255 / 0.55), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.04) 60%, rgb(167 123 255 / 0.5));
+    background: linear-gradient(140deg, rgb(251 146 60 / 0.35), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.04) 60%, rgb(245 158 11 / 0.25));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -232,7 +231,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(91 120 255 / 0.16), transparent 45%);
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(249 115 22 / 0.11), transparent 45%);
     opacity: 0;
     transition: opacity 0.4s var(--ease-out-expo);
     pointer-events: none;

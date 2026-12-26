@@ -57,8 +57,8 @@ export function Navbar() {
         <nav
           aria-label="Primary"
           className={cn(
-            'mx-auto flex max-w-7xl items-center justify-between px-5 transition-[height] duration-500 sm:px-8 lg:px-10',
-            scrolled ? 'h-16' : 'h-[4.5rem] lg:h-20',
+            'mx-auto flex max-w-7xl items-center justify-between px-4 transition-[height] duration-500 sm:px-8 lg:px-10',
+            scrolled ? 'h-16' : 'h-16 lg:h-20',
           )}
         >
           <Link
@@ -141,11 +141,10 @@ export function Navbar() {
             transition={{ duration: 0.55, ease }}
             className="fixed inset-0 -z-10 min-h-[100dvh] overflow-y-auto bg-ink-950 lg:hidden"
           >
-            <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-60" />
-            <div aria-hidden className="pointer-events-none absolute -top-24 right-0 size-80 rounded-full bg-plasma-600/30 blur-[100px]" />
-            <div aria-hidden className="pointer-events-none absolute bottom-0 -left-20 size-80 rounded-full bg-electric-600/30 blur-[100px]" />
+            <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-40" />
+            <div aria-hidden className="pointer-events-none absolute -top-24 right-0 size-80 rounded-full bg-electric-600/10 blur-[110px]" />
 
-            <div className="relative flex min-h-full flex-col px-6 pt-24 pb-10">
+            <div className="relative flex min-h-full flex-col px-5 pt-20 pb-8">
               <motion.ul
                 initial="hidden"
                 animate="show"
@@ -160,12 +159,12 @@ export function Navbar() {
                     <a
                       href={isHome ? link.href : `/${link.href}`}
                       onClick={(e) => handleNav(e, link.href)}
-                      className="group flex items-baseline gap-4 border-b border-white/[0.07] py-4"
+                      className="group flex items-baseline gap-4 border-b border-white/[0.07] py-3"
                     >
                       <span className="font-mono text-xs text-ink-400">0{i + 1}</span>
                       <span
                         className={cn(
-                          'font-display text-3xl font-medium tracking-tight transition-colors',
+                          'font-display text-2xl font-medium tracking-tight transition-colors',
                           isHome && active === link.href.slice(1) ? 'text-gradient' : 'text-white group-hover:text-electric-300',
                         )}
                       >
@@ -179,7 +178,7 @@ export function Navbar() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0, transition: { delay: 0.5, duration: 0.5, ease } }}
-                className="mt-auto pt-10"
+                className="mt-auto pt-8"
               >
                 <Button size="lg" onClick={onJoin} className="w-full">
                   Join Community <ArrowUpRight className="size-4" />

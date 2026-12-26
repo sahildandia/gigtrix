@@ -28,14 +28,14 @@ export function NetworkCanvas({ className }) {
       canvas.width = w * dpr
       canvas.height = h * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const count = Math.min(90, Math.max(28, Math.floor((w * h) / 16000)))
+      const count = w < 640 ? Math.min(26, Math.max(16, Math.floor((w * h) / 18000))) : Math.min(72, Math.max(28, Math.floor((w * h) / 18000)))
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
         vx: (Math.random() - 0.5) * 0.28,
         vy: (Math.random() - 0.5) * 0.28,
         r: Math.random() * 1.4 + 0.6,
-        hue: Math.random() < 0.5 ? '91,140,255' : Math.random() < 0.7 ? '167,123,255' : '125,249,255',
+        hue: Math.random() < 0.6 ? '244,244,245' : Math.random() < 0.85 ? '251,146,60' : '252,211,77',
       }))
     }
 
@@ -72,8 +72,8 @@ export function NetworkCanvas({ className }) {
           const dy = a.y - b.y
           const d = dx * dx + dy * dy
           if (d < LINK * LINK) {
-            const alpha = (1 - Math.sqrt(d) / LINK) * 0.22
-            ctx.strokeStyle = `rgba(120,140,255,${alpha})`
+            const alpha = (1 - Math.sqrt(d) / LINK) * 0.14
+            ctx.strokeStyle = `rgba(255,255,255,${alpha})`
             ctx.lineWidth = 0.7
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
@@ -81,7 +81,7 @@ export function NetworkCanvas({ className }) {
             ctx.stroke()
           }
         }
-        ctx.fillStyle = `rgba(${a.hue},0.85)`
+        ctx.fillStyle = `rgba(${a.hue},0.55)`
         ctx.beginPath()
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2)
         ctx.fill()

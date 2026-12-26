@@ -14,15 +14,14 @@ export function LogoMark({ className = 'size-9', glow = false }) {
       className={cn(
         'block shrink-0',
         className,
-        glow && 'drop-shadow-[0_6px_24px_rgba(91,92,255,0.55)]',
+        glow && 'drop-shadow-[0_6px_20px_rgba(234,88,12,0.35)]',
       )}
       aria-hidden="true"
     >
       <defs>
         <linearGradient id={`lg-${id}`} x1="6" y1="4" x2="60" y2="62" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#2F6BFF" />
-          <stop offset="0.55" stopColor="#5B5CFF" />
-          <stop offset="1" stopColor="#9B4DFF" />
+          <stop stopColor="#F97316" />
+          <stop offset="1" stopColor="#EA580C" />
         </linearGradient>
         <linearGradient id={`hl-${id}`} x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
           <stop stopColor="#fff" stopOpacity="0.35" />
@@ -39,7 +38,7 @@ export function LogoMark({ className = 'size-9', glow = false }) {
         strokeLinejoin="round"
       />
       <circle cx="44.5" cy="21.5" r="4.5" fill="#fff" />
-      <circle cx="33" cy="33" r="3.6" fill="#7DF9FF" />
+      <circle cx="33" cy="33" r="3.6" fill="#FEF3C7" />
     </svg>
   )
 }
@@ -59,8 +58,8 @@ export function Logo({ tone = 'light', className, markClassName = 'size-8 sm:siz
           className={cn(
             'inline-block bg-clip-text text-transparent',
             tone === 'light'
-              ? 'bg-[linear-gradient(100deg,#7aa5ff_0%,#8f7bff_55%,#c08bff_100%)]'
-              : 'bg-[linear-gradient(100deg,#1e50e6_0%,#5b5cff_50%,#7433f0_100%)]',
+              ? 'bg-[linear-gradient(100deg,#fdba74_0%,#f97316_100%)]'
+              : 'bg-[linear-gradient(100deg,#c2410c_0%,#ea580c_100%)]',
           )}
         >
           Trix

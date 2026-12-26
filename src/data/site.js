@@ -11,9 +11,8 @@ export const site = {
   description:
     'A vibrant community where students, developers, innovators and creators connect to learn, collaborate, build projects, participate in hackathons, explore opportunities and grow together.',
 
-  // TODO: replace with the official addresses
-  email: 'hello@gigtrix.com',
-  partnershipsEmail: 'partners@gigtrix.com',
+  email: 'officialgigtrix@gmail.com',
+  partnershipsEmail: 'officialgigtrix@gmail.com',
 
   /**
    * Where the "Join Community" buttons lead.

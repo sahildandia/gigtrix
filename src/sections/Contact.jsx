@@ -62,7 +62,7 @@ function validate(data) {
 }
 
 const fieldBase =
-  'w-full rounded-2xl border bg-white/[0.04] px-4 py-3 text-[0.95rem] text-white placeholder:text-ink-500 outline-none transition-all duration-300 focus:bg-white/[0.07] focus:ring-2'
+  'w-full rounded-xl border bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-ink-500 outline-none transition-all duration-300 focus:bg-white/[0.07] focus:ring-2 sm:rounded-2xl sm:text-[0.95rem]'
 
 export function Contact() {
   const [form, setForm] = useState(initialForm)
@@ -165,13 +165,13 @@ export function Contact() {
   const isPartnership = form.type === 'partnership'
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-ink-950 py-24 text-white sm:py-32">
+    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-ink-950 py-16 text-white sm:py-24 lg:py-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-40" />
-      <div aria-hidden className="pointer-events-none absolute top-1/4 -left-40 size-[32rem] rounded-full bg-electric-600/20 blur-[130px]" />
-      <div aria-hidden className="pointer-events-none absolute right-[-10rem] bottom-0 size-[32rem] rounded-full bg-plasma-600/20 blur-[130px]" />
+      <div aria-hidden className="pointer-events-none absolute top-1/4 -left-40 size-[32rem] rounded-full bg-electric-600/[0.09] blur-[130px]" />
+      <div aria-hidden className="pointer-events-none absolute right-[-10rem] bottom-0 size-[32rem] rounded-full bg-plasma-600/[0.07] blur-[130px]" />
 
       <Container className="relative">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left column — contact details */}
           <div className="lg:col-span-5">
             <SectionHeading
@@ -187,37 +187,57 @@ export function Contact() {
             />
 
             <Reveal delay={0.12} className="mt-10 space-y-4">
-              <a
-                href={`mailto:${site.email}`}
-                className="group glass flex items-center justify-between rounded-3xl p-5 transition-all duration-300 hover:border-electric-400/40 hover:bg-white/[0.07]"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand shadow-glow sm:size-12">
-                    <Mail className="size-5 text-white" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-mono text-[0.68rem] tracking-[0.18em] text-ink-400 uppercase">General inquiries</p>
-                    <p className="mt-0.5 truncate text-sm font-medium text-white sm:text-base">{site.email}</p>
-                  </div>
-                </div>
-                <ArrowUpRight className="size-5 text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-              </a>
+              {site.partnershipsEmail && site.partnershipsEmail !== site.email ? (
+                <>
+                  <a
+                    href={`mailto:${site.email}`}
+                    className="group glass flex items-center justify-between rounded-2xl p-4 transition-all duration-300 hover:border-electric-400/40 hover:bg-white/[0.07] sm:rounded-3xl sm:p-5"
+                  >
+                    <div className="flex items-center gap-4">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand shadow-glow sm:size-12">
+                        <Mail className="size-5 text-white" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-mono text-[0.68rem] tracking-[0.18em] text-ink-400 uppercase">General inquiries</p>
+                        <p className="mt-0.5 truncate text-sm font-medium text-white sm:text-base">{site.email}</p>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="size-5 text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                  </a>
 
-              <a
-                href={`mailto:${site.partnershipsEmail}`}
-                className="group glass flex items-center justify-between rounded-3xl p-5 transition-all duration-300 hover:border-plasma-400/40 hover:bg-white/[0.07]"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-plasma-500 to-electric-500 shadow-glow sm:size-12">
-                    <Handshake className="size-5 text-white" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-mono text-[0.68rem] tracking-[0.18em] text-ink-400 uppercase">Partnerships &amp; sponsors</p>
-                    <p className="mt-0.5 truncate text-sm font-medium text-white sm:text-base">{site.partnershipsEmail}</p>
+                  <a
+                    href={`mailto:${site.partnershipsEmail}`}
+                    className="group glass flex items-center justify-between rounded-2xl p-4 transition-all duration-300 hover:border-plasma-400/40 hover:bg-white/[0.07] sm:rounded-3xl sm:p-5"
+                  >
+                    <div className="flex items-center gap-4">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-plasma-500 to-electric-500 shadow-glow sm:size-12">
+                        <Handshake className="size-5 text-white" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-mono text-[0.68rem] tracking-[0.18em] text-ink-400 uppercase">Partnerships &amp; sponsors</p>
+                        <p className="mt-0.5 truncate text-sm font-medium text-white sm:text-base">{site.partnershipsEmail}</p>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="size-5 text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                  </a>
+                </>
+              ) : (
+                <a
+                  href={`mailto:${site.email}`}
+                  className="group glass flex items-center justify-between rounded-2xl p-4 transition-all duration-300 hover:border-electric-400/40 hover:bg-white/[0.07] sm:rounded-3xl sm:p-5"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand shadow-glow sm:size-12">
+                      <Mail className="size-5 text-white" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-mono text-[0.68rem] tracking-[0.18em] text-ink-400 uppercase">General &amp; partnership inquiries</p>
+                      <p className="mt-0.5 truncate text-sm font-medium text-white sm:text-base">{site.email}</p>
+                    </div>
                   </div>
-                </div>
-                <ArrowUpRight className="size-5 text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-              </a>
+                  <ArrowUpRight className="size-5 text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                </a>
+              )}
             </Reveal>
 
             <Reveal delay={0.18} className="mt-10">
@@ -244,9 +264,9 @@ export function Contact() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="border-gradient glass relative overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-10"
+              className="border-gradient glass relative overflow-hidden rounded-3xl p-5 sm:rounded-[2rem] sm:p-8 lg:p-10"
             >
-              <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-electric-600/20 blur-[90px]" />
+              <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-electric-600/[0.1] blur-[90px]" />
 
               <div className="relative">
                 {/* Inquiry type selector */}
@@ -264,7 +284,7 @@ export function Contact() {
                           type="button"
                           onClick={() => update('type', t.id)}
                           className={cn(
-                            'inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium transition-all sm:text-sm',
+                            'inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-medium transition-all sm:px-3.5 sm:text-sm',
                             active
                               ? 'bg-brand text-white shadow-glow'
                               : 'border border-white/10 bg-white/[0.03] text-ink-300 hover:border-white/25 hover:text-white',

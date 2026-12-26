@@ -20,9 +20,9 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-ink-950 text-ink-300">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric-500/50 to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-electric-600/15 blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-electric-600/[0.08] blur-[120px]" />
 
-      <Container className="relative pt-20 pb-10">
+      <Container className="relative pt-14 pb-8 sm:pt-20 sm:pb-10">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo />
@@ -77,18 +77,20 @@ export function Footer() {
                     <Mail className="size-4 text-electric-400" /> {site.email}
                   </a>
                 </li>
-                <li>
-                  <a href={`mailto:${site.partnershipsEmail}`} className="inline-flex items-center gap-2 transition hover:text-white">
-                    <ArrowUpRight className="size-4 text-plasma-400" /> {site.partnershipsEmail}
-                  </a>
-                </li>
+                {site.partnershipsEmail && site.partnershipsEmail !== site.email && (
+                  <li>
+                    <a href={`mailto:${site.partnershipsEmail}`} className="inline-flex items-center gap-2 transition hover:text-white">
+                      <ArrowUpRight className="size-4 text-plasma-400" /> {site.partnershipsEmail}
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
           </nav>
         </div>
 
         {/* Oversized wordmark */}
-        <div aria-hidden className="pointer-events-none mt-12 select-none overflow-hidden sm:mt-16">
+        <div aria-hidden className="pointer-events-none mt-8 select-none overflow-hidden sm:mt-14">
           <p className="bg-gradient-to-b from-white/[0.09] to-transparent bg-clip-text pb-2 text-center font-display text-[21vw] leading-[1.02] font-semibold tracking-[-0.055em] text-transparent sm:text-[18vw] lg:text-[15rem]">
             GigTrix
           </p>
