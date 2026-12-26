@@ -20,7 +20,7 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-ink-950 text-ink-300">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric-500/50 to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-electric-600/[0.08] blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-white/[0.03] blur-[120px]" />
 
       <Container className="relative pt-14 pb-8 sm:pt-20 sm:pb-10">
         <div className="grid gap-12 lg:grid-cols-12">

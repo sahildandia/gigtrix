@@ -98,7 +98,7 @@ export function Community() {
   return (
     <section id="community" aria-labelledby="community-title" className="relative overflow-hidden bg-ink-950 py-16 sm:py-24 lg:py-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-40" />
-      <div aria-hidden className="pointer-events-none absolute top-0 right-0 size-[34rem] rounded-full bg-electric-600/[0.08] blur-[140px]" />
+      <div aria-hidden className="pointer-events-none absolute top-0 right-0 size-[34rem] rounded-full bg-white/[0.035] blur-[140px]" />
 
       <Container className="relative">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
@@ -143,7 +143,7 @@ export function Community() {
         {/* Benefits + CTA */}
         <Reveal className="mt-6">
           <div className="border-gradient relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 p-5 sm:rounded-[2rem] sm:p-10 lg:p-14">
-            <div aria-hidden className="absolute -right-24 -bottom-24 size-96 rounded-full bg-brand opacity-15 blur-[100px]" />
+            <div aria-hidden className="absolute -right-24 -bottom-24 size-96 rounded-full bg-white/[0.035] blur-[100px]" />
             <div aria-hidden className="absolute top-0 right-0 hidden h-full w-1/2 bg-dots opacity-30 mask-radial lg:block" />
             <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
               <div className="lg:col-span-5">

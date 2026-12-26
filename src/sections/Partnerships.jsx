@@ -72,8 +72,7 @@ export function Partnerships() {
         {/* Ways to collaborate */}
         <div className="relative mt-6 overflow-hidden rounded-3xl bg-ink-950 p-5 sm:rounded-[2rem] sm:p-10 lg:p-12">
           <div aria-hidden className="absolute inset-0 bg-grid mask-radial opacity-40" />
-          <div aria-hidden className="absolute -top-32 left-1/4 size-96 rounded-full bg-electric-600/[0.1] blur-[110px]" />
-          <div aria-hidden className="absolute -right-20 -bottom-32 size-96 rounded-full bg-plasma-600/[0.08] blur-[110px]" />
+          <div aria-hidden className="absolute -top-32 left-1/2 size-[28rem] -translate-x-1/2 rounded-full bg-white/[0.035] blur-[110px]" />
 
           <div className="relative">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

@@ -216,7 +216,7 @@ export function Events() {
           <Reveal delay={0.1} className="mt-10 sm:mt-12">
             <div className="relative overflow-hidden rounded-3xl bg-ink-950 px-5 py-10 text-center text-white shadow-card sm:rounded-[2rem] sm:px-12 sm:py-16">
               <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid opacity-40 mask-radial" />
-              <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 size-80 -translate-x-1/2 rounded-full bg-brand opacity-15 blur-[100px]" />
+              <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 size-80 -translate-x-1/2 rounded-full bg-white/[0.04] blur-[100px]" />
 
               <div className="relative mx-auto max-w-2xl">
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 font-mono text-[0.7rem] font-medium tracking-[0.18em] text-electric-300 uppercase">

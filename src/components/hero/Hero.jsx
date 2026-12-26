@@ -29,13 +29,12 @@ function Word({ children, i, gradient }) {
 
 export function Hero() {
   return (
-    <section id="home" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-ink-950 pt-22 pb-14 sm:pt-32 sm:pb-20 lg:pt-36">
+    <section id="home" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-ink-950 pt-20 pb-12 sm:pt-28 sm:pb-16 lg:pt-36 lg:pb-20">
       {/* Background layers */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-grid mask-radial opacity-50" />
-        <NetworkCanvas className="absolute inset-0 size-full opacity-50 sm:opacity-70" />
-        <div className="absolute -top-40 left-[10%] size-[36rem] animate-aurora rounded-full bg-electric-600/[0.12] blur-[140px]" />
-        <div className="absolute top-20 right-[-10%] size-[32rem] animate-aurora rounded-full bg-plasma-600/[0.08] blur-[140px] [animation-delay:-6s]" />
+        <div className="absolute inset-0 bg-grid mask-radial opacity-45" />
+        <NetworkCanvas className="absolute inset-0 hidden size-full opacity-50 sm:block" />
+        <div className="absolute -top-48 left-1/2 h-[34rem] w-[52rem] -translate-x-1/2 rounded-full bg-white/[0.04] blur-[140px]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink-950 to-transparent" />
       </div>
 
@@ -51,11 +50,13 @@ export function Hero() {
               <button
                 type="button"
                 onClick={() => scrollToHash('#about')}
-                className="group inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pr-3 pl-1.5 text-xs text-ink-300 backdrop-blur transition hover:border-white/20 hover:text-white sm:gap-3 sm:pr-4 sm:text-sm"
+                className="group inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-ink-300 backdrop-blur transition hover:border-white/20 hover:text-white sm:gap-2.5 sm:px-3.5 sm:text-sm"
               >
-                <span className="shrink-0 rounded-full bg-brand px-2 py-0.5 font-mono text-[0.64rem] font-semibold tracking-wider text-white uppercase sm:px-2.5 sm:text-[0.68rem]">
+                <span className="size-1.5 shrink-0 rounded-full bg-electric-500" />
+                <span className="shrink-0 font-mono text-[0.68rem] font-semibold tracking-wider text-electric-400 uppercase">
                   GigTrix
                 </span>
+                <span aria-hidden className="h-3 w-px shrink-0 bg-white/15" />
                 <span className="truncate">{site.tagline}</span>
                 <ArrowRight className="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
               </button>
@@ -113,7 +114,7 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 1 }}
-              className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-ink-400 sm:mt-10 sm:gap-x-6 sm:gap-y-3 sm:text-sm"
+              className="mt-6 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs text-ink-400 sm:mt-10 sm:gap-x-6 sm:gap-y-3 sm:text-sm"
             >
               {['Students', 'Developers', 'Designers', 'Innovators', 'Creators'].map((t) => (
                 <span key={t} className="inline-flex items-center gap-2">
@@ -125,7 +126,7 @@ export function Hero() {
           </div>
 
           {/* Visual */}
-          <div className="relative lg:col-span-5">
+          <div className="relative hidden lg:col-span-5 lg:block">
             <HeroVisual />
           </div>
         </div>
@@ -135,7 +136,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease, delay: 0.9 }}
         >
-          <Stats className="mt-10 sm:mt-16 lg:mt-12" />
+          <Stats className="mt-8 sm:mt-14 lg:mt-12" />
         </motion.div>
       </Container>
     </section>

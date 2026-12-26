@@ -101,10 +101,12 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <Button size="sm" onClick={onJoin} className="hidden h-10 px-5 sm:inline-flex">
-              Join Community
-              <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Button>
+            <div className="hidden sm:block">
+              <Button size="sm" onClick={onJoin}>
+                Join Community
+                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Button>
+            </div>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -142,7 +144,6 @@ export function Navbar() {
             className="fixed inset-0 -z-10 min-h-[100dvh] overflow-y-auto bg-ink-950 lg:hidden"
           >
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-40" />
-            <div aria-hidden className="pointer-events-none absolute -top-24 right-0 size-80 rounded-full bg-electric-600/10 blur-[110px]" />
 
             <div className="relative flex min-h-full flex-col px-5 pt-20 pb-8">
               <motion.ul

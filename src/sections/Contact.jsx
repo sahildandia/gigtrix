@@ -167,8 +167,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-ink-950 py-16 text-white sm:py-24 lg:py-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-40" />
-      <div aria-hidden className="pointer-events-none absolute top-1/4 -left-40 size-[32rem] rounded-full bg-electric-600/[0.09] blur-[130px]" />
-      <div aria-hidden className="pointer-events-none absolute right-[-10rem] bottom-0 size-[32rem] rounded-full bg-plasma-600/[0.07] blur-[130px]" />
+      <div aria-hidden className="pointer-events-none absolute top-1/4 left-1/2 h-[32rem] w-[52rem] -translate-x-1/2 rounded-full bg-white/[0.03] blur-[130px]" />
 
       <Container className="relative">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -266,7 +265,7 @@ export function Contact() {
               noValidate
               className="border-gradient glass relative overflow-hidden rounded-3xl p-5 sm:rounded-[2rem] sm:p-8 lg:p-10"
             >
-              <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-electric-600/[0.1] blur-[90px]" />
+              <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-white/[0.03] blur-[90px]" />
 
               <div className="relative">
                 {/* Inquiry type selector */}

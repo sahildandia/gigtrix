@@ -60,7 +60,7 @@ export function About() {
             <Reveal>
               <article className="group relative overflow-hidden rounded-3xl bg-ink-950 p-6 text-white shadow-card sm:rounded-4xl sm:p-10">
                 <div aria-hidden className="absolute inset-0 bg-dots opacity-35 mask-radial" />
-                <div aria-hidden className="absolute -top-24 -right-24 size-64 rounded-full bg-brand opacity-15 blur-[80px] transition-opacity duration-700 group-hover:opacity-25" />
+                <div aria-hidden className="absolute -top-24 -right-24 size-64 rounded-full bg-white/[0.04] blur-[80px] transition-opacity duration-700 group-hover:opacity-80" />
                 <div className="relative">
                   <div className="flex items-center justify-between">
                     <span className="grid size-12 place-items-center rounded-2xl bg-brand shadow-glow">

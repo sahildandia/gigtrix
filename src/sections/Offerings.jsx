@@ -12,7 +12,7 @@ export function Offerings() {
   return (
     <section id="opportunities" aria-labelledby="offer-title" className="relative overflow-hidden bg-ink-950 py-16 sm:py-24 lg:py-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-40" />
-      <div aria-hidden className="pointer-events-none absolute top-1/3 left-1/2 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-electric-700/[0.09] blur-[140px]" />
+      <div aria-hidden className="pointer-events-none absolute top-1/3 left-1/2 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-white/[0.03] blur-[140px]" />
 
       <Container className="relative">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
