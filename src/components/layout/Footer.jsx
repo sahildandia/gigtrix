@@ -88,8 +88,8 @@ export function Footer() {
         </div>
 
         {/* Oversized wordmark */}
-        <div aria-hidden className="pointer-events-none mt-16 select-none overflow-hidden">
-          <p className="bg-gradient-to-b from-white/[0.09] to-transparent bg-clip-text text-center font-display text-[22vw] leading-[0.8] font-semibold tracking-[-0.06em] text-transparent lg:text-[15rem]">
+        <div aria-hidden className="pointer-events-none mt-12 select-none overflow-hidden sm:mt-16">
+          <p className="bg-gradient-to-b from-white/[0.09] to-transparent bg-clip-text pb-2 text-center font-display text-[21vw] leading-[1.02] font-semibold tracking-[-0.055em] text-transparent sm:text-[18vw] lg:text-[15rem]">
             GigTrix
           </p>
         </div>

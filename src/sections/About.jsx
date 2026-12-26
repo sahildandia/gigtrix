@@ -41,7 +41,7 @@ export function About() {
               variants={stagger}
               initial="hidden"
               whileInView="show"
-              viewport={{ once: true, margin: '-60px' }}
+              viewport={{ once: true, amount: 'some' }}
               className="mt-9 grid gap-3 sm:grid-cols-2"
             >
               {about.values.map((v) => (

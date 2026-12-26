@@ -139,7 +139,7 @@ export function Navbar() {
             animate={{ clipPath: 'circle(150% at calc(100% - 2.6rem) 2.2rem)' }}
             exit={{ clipPath: 'circle(0% at calc(100% - 2.6rem) 2.2rem)' }}
             transition={{ duration: 0.55, ease }}
-            className="fixed inset-0 -z-10 overflow-y-auto bg-ink-950 lg:hidden"
+            className="fixed inset-0 -z-10 min-h-[100dvh] overflow-y-auto bg-ink-950 lg:hidden"
           >
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-60" />
             <div aria-hidden className="pointer-events-none absolute -top-24 right-0 size-80 rounded-full bg-plasma-600/30 blur-[100px]" />
@@ -184,10 +184,10 @@ export function Navbar() {
                 <Button size="lg" onClick={onJoin} className="w-full">
                   Join Community <ArrowUpRight className="size-4" />
                 </Button>
-                <div className="mt-6 flex items-center justify-between">
+                <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <p className="font-mono text-xs tracking-widest text-ink-400 uppercase">{site.tagline}</p>
                   <div className="flex gap-2">
-                    {site.socials.slice(0, 4).map((s) => (
+                    {site.socials.map((s) => (
                       <a
                         key={s.name}
                         href={s.href}

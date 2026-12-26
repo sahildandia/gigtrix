@@ -35,14 +35,14 @@ export function Stats({ className }) {
           <div
             key={s.label}
             className={cn(
-              'relative flex flex-col-reverse px-5 py-6 sm:px-8 sm:py-7',
+              'relative flex flex-col-reverse px-4 py-5 sm:px-8 sm:py-7',
               i % 2 === 1 && 'border-l border-white/[0.07]',
               i >= 2 && 'border-t border-white/[0.07] lg:border-t-0',
               i === 2 && 'lg:border-l',
             )}
           >
-            <dt className="mt-1 text-[0.8rem] text-ink-400 sm:text-sm">{s.label}</dt>
-            <dd className="font-display text-3xl font-semibold tracking-tight text-white sm:text-[2.6rem]">
+            <dt className="mt-1 text-[0.75rem] leading-snug text-ink-400 sm:text-sm">{s.label}</dt>
+            <dd className="font-display text-2xl font-semibold tracking-tight text-white sm:text-[2.6rem]">
               <Counter value={s.value} suffix={s.suffix} />
             </dd>
           </div>

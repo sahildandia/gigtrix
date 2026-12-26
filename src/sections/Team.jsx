@@ -109,7 +109,7 @@ export function Team() {
           variants={stagger}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, amount: 'some' }}
           className={`mx-auto mt-16 grid gap-6 sm:grid-cols-2 ${
             team.length === 3 ? 'max-w-5xl lg:grid-cols-3' : 'lg:grid-cols-4'
           }`}

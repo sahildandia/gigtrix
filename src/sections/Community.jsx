@@ -51,12 +51,11 @@ function CommunityGraph() {
             x2={nodes[b].x}
             y2={nodes[b].y}
             stroke="url(#edge)"
-            strokeWidth="0.35"
-            strokeOpacity="0.55"
-            initial={{ pathLength: 0 }}
-            whileInView={{ pathLength: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, delay: 0.05 * i, ease: 'easeOut' }}
+            strokeWidth="0.45"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 0.6 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.6, delay: 0.03 * i }}
           />
         ))}
         {nodes.map((n, i) => (
@@ -68,10 +67,10 @@ function CommunityGraph() {
             fill={n.core ? 'url(#core)' : n.label ? '#1c2648' : '#47527a'}
             stroke={n.label ? 'rgba(141,180,255,0.6)' : 'none'}
             strokeWidth="0.4"
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ type: 'spring', stiffness: 200, damping: 14, delay: 0.3 + i * 0.05 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.4, delay: 0.08 + i * 0.03 }}
           />
         ))}
       </svg>
@@ -116,7 +115,7 @@ export function Community() {
               description="GigTrix is where curious minds find their people. Learn from peers, collaborate across disciplines and grow a network that lasts well beyond graduation."
             />
           </div>
-          <Reveal delay={0.1} className="mx-auto w-full max-w-md pt-6 lg:max-w-lg">
+          <Reveal delay={0.1} className="mx-auto w-full max-w-[19rem] pt-6 sm:max-w-md lg:max-w-lg">
             <CommunityGraph />
           </Reveal>
         </div>
@@ -125,7 +124,7 @@ export function Community() {
           variants={stagger}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, amount: 'some' }}
           className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
           {community.reasons.map((r) => (

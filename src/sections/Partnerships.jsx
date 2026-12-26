@@ -49,7 +49,7 @@ export function Partnerships() {
             variants={stagger}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, margin: '-60px' }}
+            viewport={{ once: true, amount: 'some' }}
             className="mt-6 grid overflow-hidden rounded-[2rem] border border-ink-950/[0.07] bg-ink-950/[0.07] sm:grid-cols-2 lg:grid-cols-3"
             style={{ gap: '1px' }}
           >
@@ -89,7 +89,7 @@ export function Partnerships() {
               variants={stagger}
               initial="hidden"
               whileInView="show"
-              viewport={{ once: true, margin: '-60px' }}
+              viewport={{ once: true, amount: 'some' }}
               className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
             >
               {partnershipTypes.map((t, i) => (

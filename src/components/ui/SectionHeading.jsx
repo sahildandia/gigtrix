@@ -16,7 +16,7 @@ export function SectionHeading({ index, eyebrow, title, description, align = 'le
       <Reveal delay={0.05}>
         <h2
           className={cn(
-            'mt-5 text-[2.1rem] leading-[1.08] font-semibold sm:text-5xl lg:text-[3.4rem]',
+            'mt-4 text-[1.9rem] leading-[1.12] font-semibold sm:mt-5 sm:text-5xl sm:leading-[1.08] lg:text-[3.4rem]',
             dark ? 'text-white' : 'text-ink-950',
           )}
         >

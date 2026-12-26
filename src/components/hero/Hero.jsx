@@ -29,7 +29,7 @@ function Word({ children, i, gradient }) {
 
 export function Hero() {
   return (
-    <section id="home" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-ink-950 pt-28 sm:pt-32 lg:pt-36">
+    <section id="home" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-ink-950 pt-24 sm:pt-32 lg:pt-36">
       {/* Background layers */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-grid mask-radial opacity-70" />
@@ -40,7 +40,7 @@ export function Hero() {
       </div>
 
       <Container>
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Copy */}
           <div className="lg:col-span-7">
             <motion.div
@@ -51,19 +51,19 @@ export function Hero() {
               <button
                 type="button"
                 onClick={() => scrollToHash('#about')}
-                className="group inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pr-4 pl-1.5 text-sm text-ink-300 backdrop-blur transition hover:border-white/20 hover:text-white"
+                className="group inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pr-3 pl-1.5 text-xs text-ink-300 backdrop-blur transition hover:border-white/20 hover:text-white sm:gap-3 sm:pr-4 sm:text-sm"
               >
-                <span className="rounded-full bg-brand px-2.5 py-0.5 font-mono text-[0.68rem] font-semibold tracking-wider text-white uppercase">
+                <span className="shrink-0 rounded-full bg-brand px-2 py-0.5 font-mono text-[0.64rem] font-semibold tracking-wider text-white uppercase sm:px-2.5 sm:text-[0.68rem]">
                   GigTrix
                 </span>
-                {site.tagline}
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                <span className="truncate">{site.tagline}</span>
+                <ArrowRight className="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
               </button>
             </motion.div>
 
             <h1
               id="hero-title"
-              className="mt-7 text-[2.9rem] leading-[1.02] font-semibold tracking-[-0.045em] text-white sm:text-6xl md:text-7xl xl:text-[5.4rem]"
+              className="mt-6 text-[2.35rem] leading-[1.06] font-semibold tracking-[-0.04em] text-white sm:mt-7 sm:text-6xl sm:leading-[1.02] md:text-7xl xl:text-[5.4rem]"
             >
               <span className="block">
                 {line1.map((w, i) => (
@@ -113,7 +113,7 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 1 }}
-              className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-ink-400"
+              className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-ink-400 sm:mt-10 sm:gap-x-6 sm:gap-y-3 sm:text-sm"
             >
               {['Students', 'Developers', 'Designers', 'Innovators', 'Creators'].map((t) => (
                 <span key={t} className="inline-flex items-center gap-2">
@@ -135,7 +135,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease, delay: 0.9 }}
         >
-          <Stats className="mt-16 lg:mt-12" />
+          <Stats className="mt-12 sm:mt-16 lg:mt-12" />
         </motion.div>
       </Container>
     </section>

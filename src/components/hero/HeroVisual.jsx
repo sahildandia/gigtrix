@@ -52,8 +52,8 @@ function Ring({ size, duration, reverse, chips }) {
               style={{ transform: `translate(-50%, -50%) rotate(${-angle}deg)` }}
             >
               <div style={{ animation: `${counter} ${duration}s linear infinite` }}>
-                <div className="glass grid size-11 place-items-center rounded-2xl shadow-[0_8px_30px_-8px_rgba(47,107,255,0.5)] sm:size-12">
-                  <Ico className={`size-5 ${tint}`} strokeWidth={1.75} />
+                <div className="glass grid size-8 place-items-center rounded-xl shadow-[0_6px_24px_-8px_rgba(47,107,255,0.5)] sm:size-11 sm:rounded-2xl lg:size-12">
+                  <Ico className={`size-3.5 sm:size-5 ${tint}`} strokeWidth={1.75} />
                 </div>
               </div>
             </div>
@@ -77,15 +77,15 @@ function Avatar({ i }) {
 /** Hero illustration: a GigTrix orbit with floating community UI fragments. */
 export function HeroVisual() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[34rem]">
+    <div className="relative mx-auto aspect-square w-full max-w-[19rem] pb-6 sm:max-w-[26rem] sm:pb-0 lg:max-w-[34rem]">
       {/* glow core */}
-      <div aria-hidden className="absolute inset-[18%] rounded-full bg-brand opacity-30 blur-[80px]" />
+      <div aria-hidden className="absolute inset-[18%] rounded-full bg-brand opacity-30 blur-[60px] sm:blur-[80px]" />
 
       <motion.div
         initial={{ opacity: 0, scale: 0.85 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.4, ease, delay: 0.2 }}
-        className="absolute inset-[6%]"
+        className="absolute inset-[8%] sm:inset-[6%]"
         aria-hidden
       >
         {rings.map((r) => (
@@ -94,10 +94,10 @@ export function HeroVisual() {
 
         {/* Core */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-          <div className="relative grid size-24 place-items-center rounded-[1.75rem] sm:size-28">
-            <span className="absolute inset-0 animate-pulse-ring rounded-[1.75rem] bg-electric-500/30" />
-            <div className="glass border-gradient grid size-full place-items-center rounded-[1.75rem] shadow-glow-lg">
-              <LogoMark className="size-14 sm:size-16" glow />
+          <div className="relative grid size-[4.5rem] place-items-center rounded-2xl sm:size-24 sm:rounded-[1.75rem] lg:size-28">
+            <span className="absolute inset-0 animate-pulse-ring rounded-2xl bg-electric-500/30 sm:rounded-[1.75rem]" />
+            <div className="glass border-gradient grid size-full place-items-center rounded-2xl shadow-glow-lg sm:rounded-[1.75rem]">
+              <LogoMark className="size-10 sm:size-14 lg:size-16" glow />
             </div>
           </div>
         </div>
@@ -129,21 +129,21 @@ export function HeroVisual() {
 
       {/* Floating fragment — team card */}
       <motion.div
-        initial={{ opacity: 0, x: 30 }}
-        animate={{ opacity: 1, x: 0 }}
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease, delay: 1.1 }}
-        className="absolute right-0 bottom-[14%] lg:-right-6"
+        className="absolute -bottom-2 left-1/2 w-max -translate-x-1/2 sm:right-0 sm:bottom-[14%] sm:left-auto sm:translate-x-0 lg:-right-6"
         aria-hidden
       >
-        <div className="glass animate-float-delayed flex items-center gap-3 rounded-2xl py-3 pr-4 pl-3 shadow-2xl shadow-ink-950/50">
+        <div className="glass animate-float-delayed flex items-center gap-2.5 rounded-2xl py-2.5 pr-3.5 pl-2.5 shadow-2xl shadow-ink-950/50 sm:gap-3 sm:py-3 sm:pr-4 sm:pl-3">
           <div className="flex -space-x-2">
             {[0, 1, 2, 3].map((i) => (
               <Avatar key={i} i={i} />
             ))}
           </div>
-          <div>
-            <p className="text-[0.78rem] font-semibold text-white">Team formed</p>
-            <p className="text-[0.7rem] text-ink-400">Ready to build</p>
+          <div className="whitespace-nowrap">
+            <p className="text-[0.74rem] font-semibold text-white sm:text-[0.78rem]">Team formed</p>
+            <p className="text-[0.65rem] text-ink-400 sm:text-[0.7rem]">Ready to build</p>
           </div>
         </div>
       </motion.div>

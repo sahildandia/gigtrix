@@ -192,12 +192,12 @@ export function Contact() {
                 className="group glass flex items-center justify-between rounded-3xl p-5 transition-all duration-300 hover:border-electric-400/40 hover:bg-white/[0.07]"
               >
                 <div className="flex items-center gap-4">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-brand shadow-glow">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand shadow-glow sm:size-12">
                     <Mail className="size-5 text-white" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-mono text-[0.68rem] tracking-[0.18em] text-ink-400 uppercase">General inquiries</p>
-                    <p className="mt-0.5 text-base font-medium text-white">{site.email}</p>
+                    <p className="mt-0.5 truncate text-sm font-medium text-white sm:text-base">{site.email}</p>
                   </div>
                 </div>
                 <ArrowUpRight className="size-5 text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
@@ -208,12 +208,12 @@ export function Contact() {
                 className="group glass flex items-center justify-between rounded-3xl p-5 transition-all duration-300 hover:border-plasma-400/40 hover:bg-white/[0.07]"
               >
                 <div className="flex items-center gap-4">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-plasma-500 to-electric-500 shadow-glow">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-plasma-500 to-electric-500 shadow-glow sm:size-12">
                     <Handshake className="size-5 text-white" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-mono text-[0.68rem] tracking-[0.18em] text-ink-400 uppercase">Partnerships &amp; sponsors</p>
-                    <p className="mt-0.5 text-base font-medium text-white">{site.partnershipsEmail}</p>
+                    <p className="mt-0.5 truncate text-sm font-medium text-white sm:text-base">{site.partnershipsEmail}</p>
                   </div>
                 </div>
                 <ArrowUpRight className="size-5 text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
