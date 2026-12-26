@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   GigTrix Design System — tokens
+   See DESIGN_SYSTEM.md for usage guidance.
+   ========================================================================= */
+@theme {
+  /* Typography */
+  --font-display: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Ink — deep navy/black surfaces */
+  --color-ink-950: #050816;
+  --color-ink-900: #0a1024;
+  --color-ink-800: #111a36;
+  --color-ink-700: #1c2648;
+  --color-ink-600: #2a3560;
+  --color-ink-500: #47527a;
+  --color-ink-400: #7480a6;
+  --color-ink-300: #a7b0cc;
+
+  /* Electric — primary accent */
+  --color-electric-200: #bcd3ff;
+  --color-electric-300: #8db4ff;
+  --color-electric-400: #5b8cff;
+  --color-electric-500: #2f6bff;
+  --color-electric-600: #1e50e6;
+  --color-electric-700: #1a3fb8;
+
+  /* Plasma — secondary accent (purple) */
+  --color-plasma-200: #e2d1ff;
+  --color-plasma-300: #c9a8ff;
+  --color-plasma-400: #a77bff;
+  --color-plasma-500: #8b4dff;
+  --color-plasma-600: #7433f0;
+  --color-plasma-700: #5b22c4;
+
+  /* Volt — spark highlight, used sparingly */
+  --color-volt-300: #b3fcff;
+  --color-volt-400: #7df9ff;
+  --color-volt-500: #2ee6f5;
+
+  /* Mist — light surfaces */
+  --color-mist-50: #f7f8fc;
+  --color-mist-100: #eef1f9;
+  --color-mist-200: #e1e6f2;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --shadow-glow: 0 0 0 1px rgb(91 140 255 / 0.25), 0 10px 40px -10px rgb(47 107 255 / 0.55);
+  --shadow-glow-lg: 0 0 0 1px rgb(139 77 255 / 0.25), 0 30px 80px -20px rgb(91 92 255 / 0.55);
+  --shadow-card: 0 1px 2px rgb(10 16 36 / 0.04), 0 12px 32px -12px rgb(10 16 36 / 0.12);
+  --shadow-card-hover: 0 1px 2px rgb(10 16 36 / 0.06), 0 28px 60px -20px rgb(47 107 255 / 0.28);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-delayed: float 8s ease-in-out 1.5s infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-spin-reverse: spin-reverse 60s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-out-expo) infinite;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes spin-reverse {
+    to { transform: rotate(-360deg); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.7; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+  @keyframes shimmer {
+    from { background-position: 0% 50%; }
+    to { background-position: 200% 50%; }
+  }
+  @keyframes aurora {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
+    100% { transform: translate3d(-3%, 4%, 0) scale(0.96); }
+  }
+}
+
+/* Always-emitted keyframes (used from inline styles) */
+@keyframes gx-spin { to { transform: rotate(360deg); } }
+@keyframes gx-spin-reverse { to { transform: rotate(-360deg); } }
+
+/* =========================================================================
+   Base
+   ========================================================================= */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  section[id] { scroll-margin-top: 5.5rem; }
+  ::selection { background: rgb(91 92 255 / 0.35); color: #fff; }
+  :focus-visible {
+    outline: 2px solid var(--color-electric-400);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* =========================================================================
+   Utilities — brand signatures
+   ========================================================================= */
+
+/* Signature gradient: Electric → Indigo → Plasma */
+@utility bg-brand {
+  background-image: linear-gradient(115deg, #2f6bff 0%, #5b5cff 50%, #9b4dff 100%);
+}
+@utility bg-brand-soft {
+  background-image: linear-gradient(115deg, rgb(47 107 255 / 0.12), rgb(155 77 255 / 0.12));
+}
+@utility text-gradient {
+  background-image: linear-gradient(100deg, #7aa5ff 0%, #8f7bff 45%, #c08bff 75%, #7df9ff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility text-gradient-dark {
+  background-image: linear-gradient(100deg, #1e50e6 0%, #5b5cff 45%, #7433f0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glass surfaces */
+@utility glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.025));
+  border: 1px solid rgb(255 255 255 / 0.09);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+@utility glass-light {
+  background: rgb(255 255 255 / 0.72);
+  border: 1px solid rgb(10 16 36 / 0.07);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* Blueprint grid, faded with a radial mask */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+@utility bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(10 16 36 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 16 36 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+@utility bg-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+@utility bg-dots-light {
+  background-image: radial-gradient(rgb(10 16 36 / 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+@utility mask-radial {
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* 1px gradient border on any rounded element (uses ::before) */
+@utility border-gradient {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(140deg, rgb(125 165 255 / 0.55), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.04) 60%, rgb(167 123 255 / 0.5));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* Mouse-follow spotlight (paired with SpotlightCard which sets --mx/--my) */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(91 120 255 / 0.16), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out-expo);
+    pointer-events: none;
+    z-index: -1;
+  }
+  &:hover::after { opacity: 1; }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}

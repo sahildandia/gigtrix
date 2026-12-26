@@ -1,0 +1,10 @@
+{
+  "name": "GigTrix — Tech Community",
+  "short_name": "GigTrix",
+  "description": "Connect. Create. Collaborate.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050816",
+  "theme_color": "#050816",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
