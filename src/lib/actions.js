@@ -1,29 +1,65 @@
 import { site } from '../data/site'
 
 export const INQUIRY_EVENT = 'gigtrix:inquiry'
+export const NAVIGATE_EVENT = 'gigtrix:navigate'
 
-/** Smooth-scroll to an in-page anchor like "#about". Works from any route. */
+let pendingInquiry = null
+
+const HASH_TO_ROUTE = {
+  home: '/',
+  about: '/about',
+  opportunities: '/opportunities',
+  events: '/events',
+  community: '/community',
+  ambassador: '/ambassador',
+  partnerships: '/partnerships',
+  contact: '/contact',
+}
+
+/** Read and clear any queued inquiry prefill (used when landing on /contact). */
+export function consumePendingInquiry() {
+  const data = pendingInquiry
+  pendingInquiry = null
+  return data
+}
+
+/** Navigate to a route inside the SPA via react-router. */
+export function navigateTo(path) {
+  window.dispatchEvent(new CustomEvent(NAVIGATE_EVENT, { detail: { path } }))
+}
+
+/** Smooth-scroll to an in-page anchor like "#about", or route to its dedicated page. */
 export function scrollToHash(hash) {
   const id = hash.replace(/^#/, '')
   const el = document.getElementById(id)
   if (el) {
     el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    history.replaceState(null, '', `#${id}`)
     return true
   }
-  // Not on the home page (e.g. /privacy) — navigate home with the hash.
-  window.location.href = `/#${id}`
+  const route = HASH_TO_ROUTE[id]
+  if (route) {
+    navigateTo(route)
+    return false
+  }
+  navigateTo(`/#${id}`)
   return false
 }
 
 /**
- * Open the contact section with a pre-selected inquiry type.
+ * Open the contact page/section with a pre-selected inquiry type.
  * @param {'general'|'membership'|'partnership'|'event'|'speaking'} type
  * @param {string} [subject]
  */
 export function openContact(type = 'general', subject = '') {
-  window.dispatchEvent(new CustomEvent(INQUIRY_EVENT, { detail: { type, subject } }))
-  scrollToHash('#contact')
+  const detail = { type, subject }
+  const el = document.getElementById('contact')
+  if (el) {
+    window.dispatchEvent(new CustomEvent(INQUIRY_EVENT, { detail }))
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    return
+  }
+  pendingInquiry = detail
+  navigateTo('/contact')
 }
 
 /** "Join Community" behaviour — external invite if configured, otherwise the contact form. */

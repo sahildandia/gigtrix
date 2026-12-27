@@ -3,21 +3,19 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { navLinks, site } from '../../data/site'
-import { joinCommunity, scrollToHash } from '../../lib/actions'
+import { joinCommunity } from '../../lib/actions'
 import { cn } from '../../lib/cn'
-import { useScrolled, useScrollSpy } from '../../hooks/useScrollSpy'
+import { useScrolled } from '../../hooks/useScrollSpy'
 import { Button } from '../ui/Button'
 import { Logo } from '../ui/Logo'
 import { SocialIcon } from '../ui/SocialIcon'
 
-const ids = navLinks.map((l) => l.href.slice(1))
 const ease = [0.16, 1, 0.3, 1]
 
 export function Navbar() {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
   const scrolled = useScrolled()
-  const active = useScrollSpy(ids, isHome)
   const [open, setOpen] = useState(false)
 
   // Lock body scroll while the mobile menu is open; close on Escape.
@@ -31,13 +29,7 @@ export function Navbar() {
     }
   }, [open])
 
-  const handleNav = (e, href) => {
-    if (!isHome) return // let the browser navigate to /#section
-    e.preventDefault()
-    setOpen(false)
-    // wait for the menu exit animation to release scroll-lock
-    setTimeout(() => scrollToHash(href), open ? 260 : 0)
-  }
+  const closeMenu = () => setOpen(false)
 
   const onJoin = () => {
     setOpen(false)
@@ -63,7 +55,7 @@ export function Navbar() {
         >
           <Link
             to="/"
-            onClick={(e) => isHome && handleNav(e, '#home')}
+            onClick={closeMenu}
             aria-label={`${site.name} — home`}
             className="relative z-10 shrink-0"
           >
@@ -73,16 +65,14 @@ export function Navbar() {
           {/* Desktop links */}
           <ul className="hidden items-center gap-0.5 rounded-full border border-white/[0.08] bg-white/[0.03] p-1 lg:flex">
             {navLinks.map((link) => {
-              const id = link.href.slice(1)
-              const isActive = isHome && active === id
+              const isActive = pathname === link.href
               return (
                 <li key={link.href}>
-                  <a
-                    href={isHome ? link.href : `/${link.href}`}
-                    onClick={(e) => handleNav(e, link.href)}
-                    aria-current={isActive ? 'true' : undefined}
+                  <Link
+                    to={link.href}
+                    aria-current={isActive ? 'page' : undefined}
                     className={cn(
-                      'relative block rounded-full px-3.5 py-1.5 text-[0.875rem] font-medium transition-colors xl:px-4',
+                      'relative block whitespace-nowrap rounded-full px-2.5 py-1.5 text-[0.83rem] font-medium transition-colors xl:px-3.5 xl:text-[0.875rem]',
                       isActive ? 'text-white' : 'text-ink-300 hover:text-white',
                     )}
                   >
@@ -94,7 +84,7 @@ export function Navbar() {
                       />
                     )}
                     <span className="relative">{link.label}</span>
-                  </a>
+                  </Link>
                 </li>
               )
             })}
@@ -157,21 +147,21 @@ export function Navbar() {
                     key={link.href}
                     variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } } }}
                   >
-                    <a
-                      href={isHome ? link.href : `/${link.href}`}
-                      onClick={(e) => handleNav(e, link.href)}
+                    <Link
+                      to={link.href}
+                      onClick={closeMenu}
                       className="group flex items-baseline gap-4 border-b border-white/[0.07] py-3"
                     >
                       <span className="font-mono text-xs text-ink-400">0{i + 1}</span>
                       <span
                         className={cn(
                           'font-display text-2xl font-medium tracking-tight transition-colors',
-                          isHome && active === link.href.slice(1) ? 'text-gradient' : 'text-white group-hover:text-electric-300',
+                          pathname === link.href ? 'text-gradient' : 'text-white group-hover:text-electric-300',
                         )}
                       >
                         {link.label}
                       </span>
-                    </a>
+                    </Link>
                   </motion.li>
                 ))}
               </motion.ul>

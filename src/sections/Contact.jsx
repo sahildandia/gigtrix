@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   ArrowUpRight,
+  Award,
   CircleAlert,
   CircleCheck,
   Handshake,
@@ -14,7 +15,7 @@ import {
   Users,
 } from 'lucide-react'
 import { site } from '../data/site'
-import { INQUIRY_EVENT } from '../lib/actions'
+import { consumePendingInquiry, INQUIRY_EVENT } from '../lib/actions'
 import { cn } from '../lib/cn'
 import { Button } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
@@ -25,6 +26,7 @@ import { SocialIcon } from '../components/ui/SocialIcon'
 const inquiryTypes = [
   { id: 'general', label: 'General', icon: MessageSquare },
   { id: 'membership', label: 'Join community', icon: Users },
+  { id: 'ambassador', label: 'Ambassador', icon: Award },
   { id: 'partnership', label: 'Partnership', icon: Handshake },
   { id: 'event', label: 'Event / collab', icon: Ticket },
   { id: 'speaking', label: 'Speak / mentor', icon: Sparkles },
@@ -70,10 +72,10 @@ export function Contact() {
   const [status, setStatus] = useState('idle') // idle | submitting | sent | mailto | error
   const [serverError, setServerError] = useState('')
 
-  // Listen for pre-filled inquiry triggers from navbar, cards, footer, etc.
+  // Apply any pre-filled inquiry queued before navigating to /contact, and listen for live triggers.
   useEffect(() => {
-    const onInquiry = (e) => {
-      const { type = 'general', subject = '' } = e.detail || {}
+    const apply = (detail) => {
+      const { type = 'general', subject = '' } = detail || {}
       setForm((prev) => ({
         ...prev,
         type,
@@ -83,6 +85,11 @@ export function Contact() {
       setStatus('idle')
       setServerError('')
     }
+
+    const pending = consumePendingInquiry()
+    if (pending) apply(pending)
+
+    const onInquiry = (e) => apply(e.detail)
     window.addEventListener(INQUIRY_EVENT, onInquiry)
     return () => window.removeEventListener(INQUIRY_EVENT, onInquiry)
   }, [])

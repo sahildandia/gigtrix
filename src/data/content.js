@@ -223,3 +223,206 @@ export const focusAreas = [
   'IoT & Hardware',
   'Competitive Programming',
 ]
+
+/* -------------------------- Campus Ambassador ---------------------------- */
+export const ambassador = {
+  /** Set to false to switch all CTAs to a paused/hold state. */
+  applicationsOpen: true,
+  /** Paste a Google Form / Luma / Typeform URL to open directly, or leave '' to use /contact. */
+  applyUrl: '',
+  cohortLabel: '2026–27 Cohort',
+  duration: '6 Months',
+  weeklyHours: '2–3 hrs / week',
+  monthlyTarget: {
+    referrals: 10,
+    label: '10 Verified Referrals / Mo',
+  },
+  stats: [
+    { value: '15+', label: 'College Campuses' },
+    { value: '500+', label: 'Students Reached' },
+    { value: '6 Mo', label: 'Program Duration' },
+    { value: '100% Free', label: 'Leadership Program' },
+  ],
+  pillars: [
+    {
+      icon: 'badgeCheck',
+      tag: 'Official Status',
+      title: 'Verified Ambassador Badge',
+      text: 'Earn an official GigTrix Campus Ambassador title and shareable recognition for your LinkedIn and portfolio.',
+    },
+    {
+      icon: 'trendingUp',
+      tag: 'Skill Growth',
+      title: 'Leadership Experience',
+      text: 'Build real-world leadership, public speaking, outreach, and event management experience on your campus.',
+    },
+    {
+      icon: 'network',
+      tag: 'Networking',
+      title: 'Cross-Campus Network',
+      text: 'Connect with student leads, developers, mentors, and founders across partner colleges and communities.',
+    },
+    {
+      icon: 'award',
+      tag: 'Verified Credential',
+      title: 'Certificates & LOR',
+      text: 'Unlock verified Certificates of Excellence and performance-based Letters of Recommendation.',
+    },
+    {
+      icon: 'sparkles',
+      tag: 'VIP Access',
+      title: 'Priority Access',
+      text: 'Get early invitations to GigTrix hackathons, mentor sessions, speaker events, and beta initiatives.',
+    },
+    {
+      icon: 'users',
+      tag: 'Campus Lead',
+      title: 'Build Your Campus Chapter',
+      text: 'Lead a student tech circle at your college, host meetups, and help peers discover real opportunities.',
+    },
+  ],
+  rewards: [
+    {
+      icon: 'trophy',
+      title: 'Top Ambassador Spotlight',
+      text: 'Monthly recognition for the highest-impact campus leads across GigTrix.',
+    },
+    {
+      icon: 'gift',
+      title: 'Exclusive Goodies & Swag',
+      text: 'Branded GigTrix T-shirts, stickers, notebooks, and milestone kits for top performers.',
+    },
+    {
+      icon: 'fileBadge',
+      title: 'Certificates of Excellence',
+      text: 'Verified digital certificates celebrating your leadership and community contributions.',
+    },
+    {
+      icon: 'fileText',
+      title: 'Letter of Recommendation',
+      text: 'Performance-based LORs to strengthen internship, fellowship, and higher-ed applications.',
+    },
+    {
+      icon: 'star',
+      title: 'Social Media Features',
+      text: 'Get spotlighted on GigTrix’s official LinkedIn and Instagram channels.',
+    },
+    {
+      icon: 'ticket',
+      title: 'Priority Event Invites',
+      text: 'Reserved seats and early access for workshops, hackathons, and networking meetups.',
+    },
+    {
+      icon: 'zap',
+      title: 'Milestone Rewards',
+      text: 'Surprise vouchers and special perks for ambassadors who consistently hit goals.',
+    },
+    {
+      icon: 'rocket',
+      title: 'Early Tool Access',
+      text: 'Try new GigTrix community programs, resources, and initiatives before public launch.',
+    },
+  ],
+  responsibilities: [
+    {
+      title: 'Represent GigTrix on Campus',
+      text: 'Be the go-to point of contact for GigTrix updates, programs, and student collaborations at your college.',
+    },
+    {
+      title: 'Onboard Fellow Students',
+      text: 'Introduce peers to our tech community, WhatsApp hub, and curated learning opportunities.',
+    },
+    {
+      title: 'Promote Events & Hackathons',
+      text: 'Share upcoming webinars, workshops, competitions, and student programs within campus groups.',
+    },
+    {
+      title: 'Support New Members',
+      text: 'Help first-time learners and builders feel welcome, connected, and ready to collaborate.',
+    },
+    {
+      title: 'Complete Monthly Activities',
+      text: 'Participate in simple monthly outreach tasks and coordinate with the core GigTrix team.',
+    },
+  ],
+  criteria: [
+    {
+      title: 'Verified Student Referrals',
+      text: 'Help at least 10 unique students from your campus join and engage with the GigTrix community each month.',
+    },
+    {
+      title: 'Active Community Tasks',
+      text: 'Complete the lightweight promotional and event-sharing tasks shared by the core team each month.',
+    },
+  ],
+  steps: [
+    { step: '01', title: 'Join Community', text: 'Become an active member of the GigTrix community.' },
+    { step: '02', title: 'Apply Online', text: 'Submit a quick application with your college details.' },
+    { step: '03', title: 'Profile Review', text: 'Our team reviews your application within 2–4 days.' },
+    { step: '04', title: 'Short Call / Check', text: 'A brief intro to align on goals and campus plans.' },
+    { step: '05', title: 'Selection Email', text: 'Receive your official acceptance and welcome kit.' },
+    { step: '06', title: 'Onboarding', text: 'Get started, lead your campus, and unlock rewards.' },
+  ],
+  eligibility: [
+    {
+      icon: 'graduationCap',
+      title: 'College Student',
+      text: 'Undergraduate, postgraduate, or diploma student from any recognized college or university.',
+    },
+    {
+      icon: 'users',
+      title: 'Community Member',
+      text: 'Joined the official GigTrix community and excited to grow with fellow builders.',
+    },
+    {
+      icon: 'messageSquare',
+      title: 'Communication Skills',
+      text: 'Comfortable speaking with peers, clubs, and student groups on campus.',
+    },
+    {
+      icon: 'share2',
+      title: 'Social Presence',
+      text: 'Active on WhatsApp and LinkedIn to share events and opportunities.',
+    },
+    {
+      icon: 'flame',
+      title: 'Leadership Drive',
+      text: 'Passionate about technology, innovation, and helping others succeed.',
+    },
+    {
+      icon: 'clock',
+      title: 'Time Commitment',
+      text: 'Can dedicate around 2–3 hours per week to ambassador activities.',
+    },
+  ],
+  faqs: [
+    {
+      q: 'Is there any registration or program fee?',
+      a: 'No — the GigTrix Campus Ambassador Program is 100% free for all eligible students. We never charge fees to apply or participate.',
+    },
+    {
+      q: 'What is the program duration and activity policy?',
+      a: 'Each cohort runs for 6 months. Active ambassadors who meet monthly goals receive full recognition, certificates, and perks; inactive spots may be reassigned to waiting students.',
+    },
+    {
+      q: 'Can first-year or diploma students apply?',
+      a: 'Yes! Students from any year (1st–4th year UG, PG, or Diploma) and any branch are welcome to apply as long as they are enthusiastic about tech and community.',
+    },
+    {
+      q: 'Can multiple ambassadors belong to the same college?',
+      a: 'Yes, based on campus size and merit, multiple students from the same college can be selected to collaborate together as a campus team.',
+    },
+    {
+      q: 'What happens if I miss a monthly target?',
+      a: 'There is no penalty — you simply continue as a regular GigTrix Community Member and are always welcome to apply again for the next cohort.',
+    },
+    {
+      q: 'Will I receive an official certificate and LOR?',
+      a: 'Yes! Ambassadors who stay active and complete their monthly milestones earn a verified Certificate of Excellence, and top performers receive a Letter of Recommendation.',
+    },
+    {
+      q: 'How do I apply?',
+      a: 'Click “Apply Now” on this page to send your details (college name, year, LinkedIn profile, and why you’d like to lead GigTrix on your campus). Our team will get back to you within 2–4 days.',
+    },
+  ],
+}

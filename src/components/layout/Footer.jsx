@@ -1,21 +1,13 @@
 import { ArrowUp, ArrowUpRight, Mail } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { navLinks, site } from '../../data/site'
-import { joinCommunity, openContact, scrollToHash } from '../../lib/actions'
+import { joinCommunity, openContact } from '../../lib/actions'
 import { Container } from '../ui/Container'
 import { Logo } from '../ui/Logo'
 import { SocialIcon } from '../ui/SocialIcon'
 
 export function Footer() {
-  const { pathname } = useLocation()
-  const isHome = pathname === '/'
   const year = new Date().getFullYear()
-
-  const nav = (e, href) => {
-    if (!isHome) return
-    e.preventDefault()
-    scrollToHash(href)
-  }
 
   return (
     <footer className="relative overflow-hidden bg-ink-950 text-ink-300">
@@ -52,9 +44,9 @@ export function Footer() {
               <ul className="mt-5 space-y-3 text-sm">
                 {navLinks.map((l) => (
                   <li key={l.href}>
-                    <a href={isHome ? l.href : `/${l.href}`} onClick={(e) => nav(e, l.href)} className="transition hover:text-white">
+                    <Link to={l.href} className="transition hover:text-white">
                       {l.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -63,7 +55,8 @@ export function Footer() {
               <h3 className="font-mono text-[0.7rem] font-medium tracking-[0.18em] text-ink-400 uppercase">Get involved</h3>
               <ul className="mt-5 space-y-3 text-sm">
                 <li><button type="button" onClick={joinCommunity} className="transition hover:text-white">Join the community</button></li>
-                <li><a href={isHome ? '#events' : '/#events'} onClick={(e) => nav(e, '#events')} className="transition hover:text-white">Upcoming events</a></li>
+                <li><Link to="/ambassador" className="transition hover:text-white">Campus Ambassador</Link></li>
+                <li><Link to="/events" className="transition hover:text-white">Upcoming events</Link></li>
                 <li><button type="button" onClick={() => openContact('partnership')} className="transition hover:text-white">Partner with us</button></li>
                 <li><button type="button" onClick={() => openContact('event', 'Event collaboration')} className="transition hover:text-white">Host an event</button></li>
                 <li><button type="button" onClick={() => openContact('speaking', 'Speaking / mentoring')} className="transition hover:text-white">Speak or mentor</button></li>

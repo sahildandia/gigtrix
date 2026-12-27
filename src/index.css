@@ -94,6 +94,10 @@
 /* Always-emitted keyframes (used from inline styles) */
 @keyframes gx-spin { to { transform: rotate(360deg); } }
 @keyframes gx-spin-reverse { to { transform: rotate(-360deg); } }
+@keyframes gx-marquee-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
 
 /* =========================================================================
    Base

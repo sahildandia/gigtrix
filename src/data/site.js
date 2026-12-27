@@ -44,11 +44,12 @@ export const stats = {
 }
 
 export const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Opportunities', href: '#opportunities' },
-  { label: 'Events', href: '#events' },
-  { label: 'Community', href: '#community' },
-  { label: 'Partnerships', href: '#partnerships' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Opportunities', href: '/opportunities' },
+  { label: 'Events', href: '/events' },
+  { label: 'Community', href: '/community' },
+  { label: 'Ambassador', href: '/ambassador' },
+  { label: 'Partnerships', href: '/partnerships' },
+  { label: 'Contact', href: '/contact' },
 ]
