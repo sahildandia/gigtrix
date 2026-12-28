@@ -133,10 +133,14 @@ export async function reviewApplication(appId, status, adminId) {
       .single()
     if (error) throw error
     if (status === 'approved' && app.user_id) {
-      await updateProfile(app.user_id, {
-        role: 'ambassador',
-        referral_code: genCode('GT'),
-      })
+      const applicant = await fetchProfileById(app.user_id)
+      // Never downgrade an admin account when approving an ambassador application
+      if (applicant && applicant.role !== 'admin') {
+        await updateProfile(app.user_id, {
+          role: 'ambassador',
+          referral_code: applicant.referral_code || genCode('GT'),
+        })
+      }
     }
     return app
   }

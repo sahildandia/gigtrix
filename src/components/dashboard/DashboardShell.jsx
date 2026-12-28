@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Award, Database, Home, LayoutDashboard, LogOut, Menu, RotateCcw, X } from 'lucide-react'
+import { Award, Database, Home, LayoutDashboard, LogOut, Menu, RotateCcw, ShieldCheck, X } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { isSupabaseConfigured } from '../../lib/supabase'
 import { resetDemoDB } from '../../lib/dataService'
@@ -169,6 +169,16 @@ export function DashboardShell({
 
       {/* Footer links */}
       <div className="space-y-1 border-t border-white/[0.07] p-3">
+        {profile?.role === 'admin' && pathname !== '/dashboard/admin' && (
+          <Link
+            to="/dashboard/admin"
+            onClick={() => setSidebarOpen(false)}
+            className="flex items-center gap-3 rounded-xl border border-emerald-400/25 bg-emerald-500/10 px-3.5 py-2 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/20 hover:text-white"
+          >
+            <ShieldCheck className="size-4" />
+            Admin Dashboard
+          </Link>
+        )}
         {(profile?.role === 'ambassador' || profile?.role === 'admin') && pathname !== '/dashboard/ambassador' && (
           <Link
             to="/dashboard/ambassador"
