@@ -205,7 +205,12 @@ export function StudentDashboard() {
     { id: 'saved', label: 'Saved Items', icon: Bookmark, badge: savedIds.length },
     { id: 'achievements', label: 'Points & Badges', icon: Trophy },
     { id: 'certificates', label: 'Certificates', icon: FileBadge2, badge: certificates.length },
-    { id: 'ambassador', label: 'Apply Ambassador', icon: Award },
+    {
+      id: 'ambassador',
+      label: profile?.role === 'ambassador' ? 'Ambassador Hub' : 'Apply Ambassador',
+      icon: Award,
+      badge: profile?.role === 'ambassador' ? 'Active' : undefined,
+    },
     { id: 'profile', label: 'Profile & Projects', icon: User },
   ]
 

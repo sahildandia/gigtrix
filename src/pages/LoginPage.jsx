@@ -22,7 +22,6 @@ import { Button } from '../components/ui/Button'
 
 function roleHome(role) {
   if (role === 'admin') return '/dashboard/admin'
-  if (role === 'ambassador') return '/dashboard/ambassador'
   return '/dashboard/student'
 }
 

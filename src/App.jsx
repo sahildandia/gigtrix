@@ -59,7 +59,6 @@ function DashboardRedirect() {
   }
   if (!profile) return <Navigate to="/login" replace />
   if (profile.role === 'admin') return <Navigate to="/dashboard/admin" replace />
-  if (profile.role === 'ambassador') return <Navigate to="/dashboard/ambassador" replace />
   return <Navigate to="/dashboard/student" replace />
 }
 

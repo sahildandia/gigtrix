@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { Database, Home, LogOut, Menu, RotateCcw, X } from 'lucide-react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Award, Database, Home, LayoutDashboard, LogOut, Menu, RotateCcw, X } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { isSupabaseConfigured } from '../../lib/supabase'
 import { resetDemoDB } from '../../lib/dataService'
@@ -21,6 +21,7 @@ export function DashboardShell({
 }) {
   const { profile, signOut, demoSignInAsRole } = useAuth()
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   const handleSignOut = async () => {
@@ -168,6 +169,26 @@ export function DashboardShell({
 
       {/* Footer links */}
       <div className="space-y-1 border-t border-white/[0.07] p-3">
+        {(profile?.role === 'ambassador' || profile?.role === 'admin') && pathname !== '/dashboard/ambassador' && (
+          <Link
+            to="/dashboard/ambassador"
+            onClick={() => setSidebarOpen(false)}
+            className="flex items-center gap-3 rounded-xl border border-electric-400/25 bg-electric-500/10 px-3.5 py-2 text-sm font-medium text-electric-300 transition hover:bg-electric-500/20 hover:text-white"
+          >
+            <Award className="size-4" />
+            Ambassador Dashboard
+          </Link>
+        )}
+        {pathname === '/dashboard/ambassador' && (
+          <Link
+            to="/dashboard/student"
+            onClick={() => setSidebarOpen(false)}
+            className="flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium text-sky-300 transition hover:bg-sky-500/10 hover:text-sky-200"
+          >
+            <LayoutDashboard className="size-4" />
+            Student Dashboard
+          </Link>
+        )}
         <Link
           to="/"
           className="flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm text-ink-400 transition hover:bg-white/[0.05] hover:text-white"
