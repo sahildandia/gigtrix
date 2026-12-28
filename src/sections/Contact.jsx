@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { site } from '../data/site'
 import { consumePendingInquiry, INQUIRY_EVENT } from '../lib/actions'
+import { isSupabaseConfigured, supabase } from '../lib/supabase'
 import { cn } from '../lib/cn'
 import { Button } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
@@ -114,30 +115,18 @@ export function Contact() {
     setStatus('submitting')
     setServerError('')
 
-    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-    const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY
-
-    if (supabaseUrl && supabaseKey) {
+    if (isSupabaseConfigured && supabase) {
       try {
-        const res = await fetch(`${supabaseUrl.replace(/\/$/, '')}/rest/v1/contact_inquiries`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            apikey: supabaseKey,
-            Authorization: `Bearer ${supabaseKey}`,
-            Prefer: 'return=minimal',
-          },
-          body: JSON.stringify({
-            inquiry_type: form.type,
-            name: form.name.trim(),
-            email: form.email.trim(),
-            organization: form.organization.trim() || null,
-            subject: form.subject.trim(),
-            message: form.message.trim(),
-          }),
+        const { error } = await supabase.from('contact_inquiries').insert({
+          inquiry_type: form.type,
+          name: form.name.trim(),
+          email: form.email.trim(),
+          organization: form.organization.trim() || null,
+          subject: form.subject.trim(),
+          message: form.message.trim(),
         })
-        if (!res.ok) {
-          throw new Error(`Submission failed (${res.status}).`)
+        if (error) {
+          throw new Error(error.message || 'Submission failed. Please try again.')
         }
         setStatus('sent')
         setForm({ ...initialForm, type: form.type })

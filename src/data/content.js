@@ -356,12 +356,16 @@ export const ambassador = {
     },
   ],
   steps: [
-    { step: '01', title: 'Join Community', text: 'Become an active member of the GigTrix community.' },
-    { step: '02', title: 'Apply Online', text: 'Submit a quick application with your college details.' },
-    { step: '03', title: 'Profile Review', text: 'Our team reviews your application within 2–4 days.' },
-    { step: '04', title: 'Short Call / Check', text: 'A brief intro to align on goals and campus plans.' },
-    { step: '05', title: 'Selection Email', text: 'Receive your official acceptance and welcome kit.' },
-    { step: '06', title: 'Onboarding', text: 'Get started, lead your campus, and unlock rewards.' },
+    { step: '01', title: 'Read Role & Rewards', text: 'Visit the Ambassador page to explore responsibilities, rules, and perks.' },
+    { step: '02', title: 'Sign In', text: 'Continue with Google or your GigTrix account to start your application.' },
+    { step: '03', title: 'Fill Application', text: 'Enter your name, college, year, phone, LinkedIn/Instagram, and reason for joining.' },
+    { step: '04', title: 'Status: Pending', text: 'Your application status instantly updates to Pending for review.' },
+    { step: '05', title: 'Admin Review', text: 'The GigTrix admin team reviews and approves or rejects your application.' },
+    { step: '06', title: 'Unique Referral Code', text: 'Approved ambassadors receive a unique referral code and Ambassador ID.' },
+    { step: '07', title: 'Dashboard Unlocks', text: 'Access tasks, deadlines, points, referrals, and the live leaderboard.' },
+    { step: '08', title: 'Submit Task Proof', text: 'Complete assigned tasks and upload proof as a link or screenshot.' },
+    { step: '09', title: 'Admin Verification', text: 'Admin verifies your submitted proof and approves your task.' },
+    { step: '10', title: 'Earn Rewards', text: 'Points are added and rewards or certificates unlock when targets are met.' },
   ],
   eligibility: [
     {

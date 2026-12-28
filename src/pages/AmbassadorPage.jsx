@@ -29,8 +29,8 @@ import {
   Zap,
 } from 'lucide-react'
 import { ambassador } from '../data/content'
-import { openContact } from '../lib/actions'
 import { cn } from '../lib/cn'
+import { AmbassadorForm } from '../components/ambassador/AmbassadorForm'
 import { Button } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
 import { LogoMark } from '../components/ui/Logo'
@@ -74,7 +74,7 @@ export function AmbassadorPage() {
     if (ambassador.applyUrl) {
       window.open(ambassador.applyUrl, '_blank', 'noopener,noreferrer')
     } else {
-      openContact('ambassador', `Campus Ambassador Application — ${ambassador.cohortLabel}`)
+      document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }
 
@@ -472,7 +472,7 @@ export function AmbassadorPage() {
         </Container>
       </section>
 
-      {/* ======================== 6-STEP SELECTION PROCESS ======================== */}
+      {/* ======================== 10-STEP AMBASSADOR JOURNEY ======================== */}
       <section id="selection-process" className="relative overflow-hidden bg-ink-950 py-16 text-white sm:py-24">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-35" />
         <Container className="relative">
@@ -480,12 +480,12 @@ export function AmbassadorPage() {
             align="center"
             tone="dark"
             index="03"
-            eyebrow="Application Roadmap"
-            title="Selection Process"
-            description="A quick, transparent 6-step journey from application to official onboarding."
+            eyebrow="Ambassador Journey"
+            title="How It Works"
+            description="A transparent 10-step journey from application to verified rewards and certificates."
           />
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {ambassador.steps.map((s) => (
               <div
                 key={s.step}
@@ -597,6 +597,9 @@ export function AmbassadorPage() {
           </div>
         </Container>
       </section>
+
+      {/* ======================== APPLICATION FORM (SUPABASE) ======================== */}
+      {isOpen && !ambassador.applyUrl && <AmbassadorForm />}
 
       {/* ======================== BOTTOM CTA ======================== */}
       <section className="relative overflow-hidden bg-ink-950 py-16 text-white sm:py-24">

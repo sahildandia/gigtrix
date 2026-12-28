@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, LayoutDashboard, LogIn, Menu, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { navLinks, site } from '../../data/site'
+import { useAuth } from '../../context/AuthContext'
 import { joinCommunity } from '../../lib/actions'
 import { cn } from '../../lib/cn'
 import { useScrolled } from '../../hooks/useScrollSpy'
@@ -14,6 +15,7 @@ const ease = [0.16, 1, 0.3, 1]
 
 export function Navbar() {
   const { pathname } = useLocation()
+  const { profile } = useAuth()
   const isHome = pathname === '/'
   const scrolled = useScrolled()
   const [open, setOpen] = useState(false)
@@ -91,6 +93,22 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
+            <Link
+              to={profile ? '/dashboard' : '/login'}
+              className="hidden h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 text-sm font-medium whitespace-nowrap text-white backdrop-blur-md transition hover:border-white/25 hover:bg-white/[0.1] sm:inline-flex"
+            >
+              {profile ? (
+                <>
+                  <LayoutDashboard className="size-3.5 text-electric-400" />
+                  Dashboard
+                </>
+              ) : (
+                <>
+                  <LogIn className="size-3.5 text-electric-400" />
+                  Login
+                </>
+              )}
+            </Link>
             <div className="hidden sm:block">
               <Button size="sm" onClick={onJoin}>
                 Join Community
@@ -169,8 +187,25 @@ export function Navbar() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0, transition: { delay: 0.5, duration: 0.5, ease } }}
-                className="mt-auto pt-8"
+                className="mt-auto space-y-2.5 pt-8"
               >
+                <Link
+                  to={profile ? '/dashboard' : '/login'}
+                  onClick={closeMenu}
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] text-[0.95rem] font-medium text-white hover:bg-white/[0.12]"
+                >
+                  {profile ? (
+                    <>
+                      <LayoutDashboard className="size-4 text-electric-400" />
+                      Open Dashboard
+                    </>
+                  ) : (
+                    <>
+                      <LogIn className="size-4 text-electric-400" />
+                      Login / Sign Up
+                    </>
+                  )}
+                </Link>
                 <Button size="lg" onClick={onJoin} className="w-full">
                   Join Community <ArrowUpRight className="size-4" />
                 </Button>

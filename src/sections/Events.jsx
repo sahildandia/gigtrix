@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Bell, CalendarDays, Clock, FlaskConical, MapPin, Radio } from 'lucide-react'
-import { eventCategories, events } from '../data/content'
+import { ArrowUpRight, Bell, CalendarDays, Clock, LoaderCircle, MapPin, Radio } from 'lucide-react'
+import { eventCategories } from '../data/content'
 import { joinCommunity, openContact } from '../lib/actions'
+import { isSupabaseConfigured, supabase } from '../lib/supabase'
 import { cn } from '../lib/cn'
 import { Button } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
@@ -107,22 +108,59 @@ function EventCard({ ev }) {
 
 export function Events() {
   const [active, setActive] = useState('all')
+  const [events, setEvents] = useState([])
+  const [loading, setLoading] = useState(isSupabaseConfigured)
+
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) {
+      setLoading(false)
+      return
+    }
+    let cancelled = false
+    supabase
+      .from('events')
+      .select('id, category, title, event_date, duration, mode, location, description, tags, cta, link')
+      .eq('is_published', true)
+      .order('event_date', { ascending: true })
+      .then(({ data, error }) => {
+        if (cancelled) return
+        if (!error && Array.isArray(data)) {
+          setEvents(
+            data.map((row) => ({
+              id: row.id,
+              category: row.category,
+              title: row.title,
+              date: row.event_date,
+              duration: row.duration,
+              mode: row.mode,
+              location: row.location,
+              description: row.description,
+              tags: row.tags || [],
+              cta: row.cta || 'Register',
+              link: row.link,
+            })),
+          )
+        }
+        setLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const counts = useMemo(() => {
     const c = { all: events.length }
     events.forEach((e) => (c[e.category] = (c[e.category] ?? 0) + 1))
     return c
-  }, [])
+  }, [events])
 
   const list = useMemo(
     () =>
       events
         .filter((e) => active === 'all' || e.category === active)
         .sort((a, b) => a.date.localeCompare(b.date)),
-    [active],
+    [active, events],
   )
-
-  const hasDemo = events.some((e) => e.isDemo)
 
   return (
     <section id="events" aria-labelledby="events-title" className="relative overflow-hidden bg-mist-50 py-16 text-ink-950 sm:py-24 lg:py-28">
@@ -141,18 +179,15 @@ export function Events() {
             }
             description="Hackathons, workshops, webinars, competitions, internships and student programs — all in one place."
           />
-          {hasDemo && (
-            <Reveal delay={0.15}>
-              <p className="inline-flex max-w-sm items-start gap-2.5 rounded-2xl border border-amber-500/25 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-                <FlaskConical className="mt-0.5 size-4 shrink-0" />
-                Showing demo listings. Real events will appear here as they’re announced.
-              </p>
-            </Reveal>
-          )}
         </div>
 
-        {/* Filters & Grid or Empty Showcase */}
-        {events.length > 0 ? (
+        {/* Filters & Grid or Loading / Empty Showcase */}
+        {loading ? (
+          <div className="mt-12 flex items-center justify-center rounded-3xl border border-ink-950/[0.07] bg-white py-20 text-ink-500 shadow-card">
+            <LoaderCircle className="mr-3 size-5 animate-spin text-electric-500" />
+            <span className="text-sm font-medium">Loading upcoming events...</span>
+          </div>
+        ) : events.length > 0 ? (
           <>
             <Reveal delay={0.1}>
               <div
