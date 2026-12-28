@@ -486,6 +486,20 @@ export function AdminDashboard() {
                           {app.email} · {app.college} · {app.year}
                         </p>
                         <p className="mt-2 text-xs leading-relaxed text-ink-400">{app.motivation}</p>
+                        {(app.clubs || app.events_led) && (
+                          <div className="mt-2.5 flex flex-wrap gap-3 text-xs text-ink-300">
+                            {app.clubs && (
+                              <span>
+                                <strong className="text-ink-200">Clubs:</strong> {app.clubs}
+                              </span>
+                            )}
+                            {app.events_led && (
+                              <span>
+                                <strong className="text-ink-200">Events Led:</strong> {app.events_led}
+                              </span>
+                            )}
+                          </div>
+                        )}
                       </div>
                       {app.status === 'pending' && (
                         <div className="flex shrink-0 gap-2">

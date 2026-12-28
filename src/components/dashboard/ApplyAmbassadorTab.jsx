@@ -34,6 +34,8 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
     year: profile?.year || '',
     city: '',
     linkedin_url: profile?.linkedin_url || '',
+    clubs: '',
+    events_led: '',
     motivation: '',
   })
   const [errors, setErrors] = useState({})
@@ -120,6 +122,8 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
         year: form.year.trim(),
         city: form.city.trim(),
         linkedin_url: form.linkedin_url.trim() || '',
+        clubs: form.clubs.trim(),
+        events_led: form.events_led.trim(),
         motivation: form.motivation.trim(),
         cohort: ambassador.cohortLabel,
         status: 'pending',
@@ -383,6 +387,35 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
             placeholder="https://www.linkedin.com/in/... or https://instagram.com/..."
             className={fieldCls}
           />
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="st-amb-clubs" className="mb-1.5 block text-xs font-medium text-ink-300">
+              Clubs / Communities You&apos;re Part Of (optional)
+            </label>
+            <textarea
+              id="st-amb-clubs"
+              rows={2}
+              value={form.clubs}
+              onChange={(e) => set('clubs', e.target.value)}
+              placeholder="e.g. Coding Club, GDSC, E-Cell, Robotics Society..."
+              className={fieldCls}
+            />
+          </div>
+          <div>
+            <label htmlFor="st-amb-events" className="mb-1.5 block text-xs font-medium text-ink-300">
+              Events You&apos;ve Led or Organized (optional)
+            </label>
+            <textarea
+              id="st-amb-events"
+              rows={2}
+              value={form.events_led}
+              onChange={(e) => set('events_led', e.target.value)}
+              placeholder="e.g. TechFest 2026 Coordinator, Hackathon Lead..."
+              className={fieldCls}
+            />
+          </div>
         </div>
 
         <div>

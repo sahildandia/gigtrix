@@ -63,6 +63,8 @@ export function AmbassadorForm() {
     course_year: '',
     city: '',
     linkedin_url: '',
+    clubs: '',
+    events_led: '',
     motivation: '',
   })
   const [errors, setErrors] = useState({})
@@ -169,6 +171,8 @@ export function AmbassadorForm() {
         year: form.course_year.trim(),
         city: form.city.trim(),
         linkedin_url: form.linkedin_url.trim() || '',
+        clubs: form.clubs.trim(),
+        events_led: form.events_led.trim(),
         motivation: form.motivation.trim(),
         cohort: ambassador.cohortLabel,
         status: 'pending',
@@ -447,6 +451,35 @@ export function AmbassadorForm() {
                     placeholder="https://www.linkedin.com/in/... or https://instagram.com/..."
                     className={cn(inputCls, 'border-ink-950/10')}
                   />
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="amb-clubs" className="mb-1.5 block text-xs font-semibold text-ink-700">
+                      Clubs / Communities You&apos;re Part Of (optional)
+                    </label>
+                    <textarea
+                      id="amb-clubs"
+                      rows={2}
+                      value={form.clubs}
+                      onChange={(e) => set('clubs', e.target.value)}
+                      placeholder="e.g. Coding Club, GDSC, E-Cell, Robotics Society..."
+                      className={cn(inputCls, 'border-ink-950/10')}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="amb-events" className="mb-1.5 block text-xs font-semibold text-ink-700">
+                      Events You&apos;ve Led or Organized (optional)
+                    </label>
+                    <textarea
+                      id="amb-events"
+                      rows={2}
+                      value={form.events_led}
+                      onChange={(e) => set('events_led', e.target.value)}
+                      placeholder="e.g. TechFest 2026 Coordinator, Hackathon Lead..."
+                      className={cn(inputCls, 'border-ink-950/10')}
+                    />
+                  </div>
                 </div>
 
                 <div>

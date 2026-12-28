@@ -124,6 +124,8 @@ create table if not exists public.ambassador_applications (
   college text not null,
   year text not null,
   linkedin_url text not null default '',
+  clubs text not null default '',
+  events_led text not null default '',
   motivation text not null default '',
   status text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
   reviewed_by uuid references public.profiles (id) on delete set null,
