@@ -176,10 +176,20 @@ export function DashboardShell({
             className="flex items-center gap-3 rounded-xl border border-emerald-400/25 bg-emerald-500/10 px-3.5 py-2 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/20 hover:text-white"
           >
             <ShieldCheck className="size-4" />
-            Admin Dashboard
+            Student Admin
           </Link>
         )}
-        {(profile?.role === 'ambassador' || profile?.role === 'admin') && pathname !== '/dashboard/ambassador' && (
+        {profile?.role === 'admin' && pathname !== '/dashboard/admin/ambassadors' && (
+          <Link
+            to="/dashboard/admin/ambassadors"
+            onClick={() => setSidebarOpen(false)}
+            className="flex items-center gap-3 rounded-xl border border-electric-400/25 bg-electric-500/10 px-3.5 py-2 text-sm font-medium text-electric-300 transition hover:bg-electric-500/20 hover:text-white"
+          >
+            <Award className="size-4" />
+            Ambassador Admin
+          </Link>
+        )}
+        {profile?.role === 'ambassador' && pathname !== '/dashboard/ambassador' && (
           <Link
             to="/dashboard/ambassador"
             onClick={() => setSidebarOpen(false)}

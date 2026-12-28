@@ -80,7 +80,7 @@ export function AmbassadorDashboard() {
     if (!profile?.id) return
     setLoading(true)
     try {
-      const [allProfiles, myRefs, allTasks, mySubs, allRewards, anns, certs] = await Promise.all([
+      const results = await Promise.allSettled([
         fetchProfiles(),
         fetchReferrals(profile.id),
         fetchTasks(),
@@ -89,13 +89,19 @@ export function AmbassadorDashboard() {
         fetchAnnouncements('ambassadors'),
         fetchCertificates(profile.id),
       ])
-      setProfiles(allProfiles)
-      setReferrals(myRefs)
-      setTasks(allTasks)
-      setSubmissions(mySubs)
-      setRewards(allRewards)
-      setAnnouncements(anns)
-      setCertificates(certs)
+      const [rProfiles, rRefs, rTasks, rSubs, rRewards, rAnns, rCerts] = results
+      if (rProfiles.status === 'fulfilled') setProfiles(rProfiles.value)
+      if (rRefs.status === 'fulfilled') setReferrals(rRefs.value)
+      if (rTasks.status === 'fulfilled') setTasks(rTasks.value)
+      if (rSubs.status === 'fulfilled') setSubmissions(rSubs.value)
+      if (rRewards.status === 'fulfilled') setRewards(rRewards.value)
+      if (rAnns.status === 'fulfilled') setAnnouncements(rAnns.value)
+      if (rCerts.status === 'fulfilled') setCertificates(rCerts.value)
+
+      const failed = results.find((r) => r.status === 'rejected')
+      if (failed) {
+        console.error('AmbassadorDashboard load error:', failed.reason)
+      }
     } finally {
       setLoading(false)
     }
@@ -104,6 +110,13 @@ export function AmbassadorDashboard() {
   useEffect(() => {
     loadAll()
   }, [loadAll])
+
+  // Refresh tasks & submissions immediately whenever opening Weekly Tasks tab
+  useEffect(() => {
+    if (activeTab !== 'tasks' || !profile?.id) return
+    fetchTasks().then(setTasks).catch((err) => console.error('Tasks load error:', err))
+    fetchSubmissions(profile.id).then(setSubmissions).catch(() => {})
+  }, [activeTab, profile?.id])
 
   useEffect(() => {
     if (!profile) return
@@ -478,51 +491,59 @@ export function AmbassadorDashboard() {
           {/* ================= TASKS & PROOF UPLOAD ================= */}
           {activeTab === 'tasks' && (
             <div className="space-y-6">
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {tasks.map((task) => {
-                  const mySub = submissions.find((s) => s.task_id === task.id)
-                  return (
-                    <div
-                      key={task.id}
-                      className="flex flex-col rounded-3xl border border-white/[0.08] bg-ink-900/90 p-5"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 font-mono text-[0.65rem] text-ink-300">
-                          {task.week_label}
-                        </span>
-                        <span className="font-mono text-xs font-semibold text-electric-300">
-                          +{task.points} pts
-                        </span>
-                      </div>
-                      <h3 className="mt-3 font-display text-base font-semibold text-white">{task.title}</h3>
-                      <p className="mt-1.5 flex-1 text-xs leading-relaxed text-ink-400">
-                        {task.description}
-                      </p>
-                      <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
-                        <span className="text-[0.7rem] text-ink-400">
-                          Due: <span className="text-ink-200">{task.deadline || 'Open'}</span>
-                        </span>
-                        {mySub ? (
-                          <StatusBadge status={mySub.status} />
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => setProofTaskId(task.id)}
-                            className="text-xs font-medium text-electric-300 hover:underline"
-                          >
-                            Submit Proof →
-                          </button>
+              {tasks.length === 0 ? (
+                <EmptyState
+                  icon={ClipboardList}
+                  title="No tasks assigned yet"
+                  description="New weekly tasks created by the admin team will appear here automatically."
+                />
+              ) : (
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {tasks.map((task) => {
+                    const mySub = submissions.find((s) => s.task_id === task.id)
+                    return (
+                      <div
+                        key={task.id}
+                        className="flex flex-col rounded-3xl border border-white/[0.08] bg-ink-900/90 p-5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 font-mono text-[0.65rem] text-ink-300">
+                            {task.week_label}
+                          </span>
+                          <span className="font-mono text-xs font-semibold text-electric-300">
+                            +{task.points} pts
+                          </span>
+                        </div>
+                        <h3 className="mt-3 font-display text-base font-semibold text-white">{task.title}</h3>
+                        <p className="mt-1.5 flex-1 text-xs leading-relaxed text-ink-400">
+                          {task.description}
+                        </p>
+                        <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
+                          <span className="text-[0.7rem] text-ink-400">
+                            Due: <span className="text-ink-200">{task.deadline || 'Open'}</span>
+                          </span>
+                          {mySub ? (
+                            <StatusBadge status={mySub.status} />
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setProofTaskId(task.id)}
+                              className="text-xs font-medium text-electric-300 hover:underline"
+                            >
+                              Submit Proof →
+                            </button>
+                          )}
+                        </div>
+                        {mySub?.admin_note && (
+                          <p className="mt-2 rounded-lg bg-white/[0.03] p-2 text-[0.7rem] text-ink-300">
+                            Admin note: {mySub.admin_note}
+                          </p>
                         )}
                       </div>
-                      {mySub?.admin_note && (
-                        <p className="mt-2 rounded-lg bg-white/[0.03] p-2 text-[0.7rem] text-ink-300">
-                          Admin note: {mySub.admin_note}
-                        </p>
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
+                    )
+                  })}
+                </div>
+              )}
 
               {/* Proof Upload Form */}
               <form

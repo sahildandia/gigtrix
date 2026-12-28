@@ -124,6 +124,14 @@ function AppLayout() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/dashboard/admin/ambassadors"
+          element={
+            <ProtectedRoute allowedRoles={['admin']}>
+              <AdminDashboard initialMode="ambassadors" />
+            </ProtectedRoute>
+          }
+        />
         <Route path="*" element={<Home />} />
       </Routes>
       {!isDashboard && <Footer />}

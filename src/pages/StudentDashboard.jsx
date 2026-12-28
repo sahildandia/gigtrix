@@ -307,9 +307,19 @@ export function StudentDashboard() {
                     return (
                       <div
                         key={opp.id}
-                        className="flex flex-col rounded-3xl border border-white/[0.08] bg-ink-900/90 p-5 transition hover:border-electric-400/30"
+                        className="flex flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/90 transition hover:border-electric-400/30"
                       >
-                        <div className="flex items-start justify-between gap-2">
+                        {opp.banner_url && (
+                          <div className="h-40 w-full overflow-hidden border-b border-white/[0.06] bg-ink-950">
+                            <img
+                              src={opp.banner_url}
+                              alt={opp.title}
+                              className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                            />
+                          </div>
+                        )}
+                        <div className="flex flex-1 flex-col p-5">
+                          <div className="flex items-start justify-between gap-2">
                           <span className="rounded-full border border-electric-400/25 bg-electric-500/10 px-2.5 py-0.5 font-mono text-[0.65rem] font-medium text-electric-300 capitalize">
                             {opp.category}
                           </span>
@@ -355,6 +365,7 @@ export function StudentDashboard() {
                             Apply
                             <ExternalLink className="size-3.5" />
                           </Button>
+                        </div>
                         </div>
                       </div>
                     )

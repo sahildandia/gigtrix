@@ -204,6 +204,7 @@ create table if not exists public.opportunities (
   stipend_or_prize text not null default '',
   deadline date,
   apply_url text not null,
+  banner_url text not null default '',
   description text not null default '',
   tags text[] not null default '{}',
   is_featured boolean not null default false,

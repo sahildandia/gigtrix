@@ -13,7 +13,9 @@ import {
   FileBadge2,
   FileSpreadsheet,
   Flag,
+  ImagePlus,
   LayoutDashboard,
+  LoaderCircle,
   Megaphone,
   Pencil,
   Plus,
@@ -23,6 +25,7 @@ import {
   UserCheck,
   UserMinus,
   Users,
+  X,
   XCircle,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
@@ -49,15 +52,18 @@ import {
   reviewSubmission,
   updateOpportunity,
   updateReferralStatus,
+  uploadAsset,
 } from '../lib/dataService'
 import { DashboardShell } from '../components/dashboard/DashboardShell'
+import { AdminAmbassadorInspector } from '../components/dashboard/AdminAmbassadorInspector'
 import { CertificateModal } from '../components/dashboard/CertificateModal'
 import { EmptyState, StatCard, StatusBadge } from '../components/dashboard/StatusBadge'
 import { Button } from '../components/ui/Button'
 
-export function AdminDashboard() {
+export function AdminDashboard({ initialMode = 'students' }) {
   const { profile } = useAuth()
-  const [activeTab, setActiveTab] = useState('summary')
+  const [adminMode, setAdminMode] = useState(initialMode) // 'students' | 'ambassadors'
+  const [activeTab, setActiveTab] = useState(initialMode === 'ambassadors' ? 'ambassadors' : 'summary')
   const [profiles, setProfiles] = useState([])
   const [applications, setApplications] = useState([])
   const [referrals, setReferrals] = useState([])
@@ -79,6 +85,7 @@ export function AdminDashboard() {
 
   // Opportunity form
   const [editingOppId, setEditingOppId] = useState(null)
+  const [uploadingBanner, setUploadingBanner] = useState(false)
   const [oppForm, setOppForm] = useState({
     title: '',
     organization: '',
@@ -87,6 +94,7 @@ export function AdminDashboard() {
     stipend_or_prize: '',
     deadline: '',
     apply_url: '',
+    banner_url: '',
     description: '',
     tags: '',
   })
@@ -107,6 +115,11 @@ export function AdminDashboard() {
     setToast(msg)
     setTimeout(() => setToast(''), 3200)
   }
+
+  useEffect(() => {
+    setAdminMode(initialMode)
+    setActiveTab(initialMode === 'ambassadors' ? 'ambassadors' : 'summary')
+  }, [initialMode])
 
   const loadAll = useCallback(async () => {
     setLoading(true)
@@ -266,6 +279,26 @@ export function AdminDashboard() {
     notify(status === 'approved' ? `Approved! +${task?.points || 0} pts awarded.` : 'Submission rejected.')
   }
 
+  const handleBannerUpload = async (e) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    if (!file.type.startsWith('image/')) {
+      notify('Please select an image file (PNG, JPG, WebP).')
+      return
+    }
+    setUploadingBanner(true)
+    try {
+      const url = await uploadAsset('opportunity-banners', profile?.id || 'admin', file)
+      setOppForm((prev) => ({ ...prev, banner_url: url }))
+      notify('Banner uploaded!')
+    } catch (err) {
+      notify(err?.message || 'Could not upload banner image.')
+    } finally {
+      setUploadingBanner(false)
+    }
+  }
+
   const handleSaveOpportunity = async (e) => {
     e.preventDefault()
     const payload = {
@@ -276,6 +309,7 @@ export function AdminDashboard() {
       stipend_or_prize: oppForm.stipend_or_prize.trim(),
       deadline: oppForm.deadline || null,
       apply_url: oppForm.apply_url.trim(),
+      banner_url: oppForm.banner_url.trim(),
       description: oppForm.description.trim(),
       tags: oppForm.tags.split(',').map((t) => t.trim()).filter(Boolean),
     }
@@ -295,6 +329,7 @@ export function AdminDashboard() {
       stipend_or_prize: '',
       deadline: '',
       apply_url: '',
+      banner_url: '',
       description: '',
       tags: '',
     })
@@ -311,6 +346,7 @@ export function AdminDashboard() {
       stipend_or_prize: o.stipend_or_prize || '',
       deadline: o.deadline || '',
       apply_url: o.apply_url || '',
+      banner_url: o.banner_url || '',
       description: o.description || '',
       tags: (o.tags || []).join(', '),
     })
@@ -348,35 +384,83 @@ export function AdminDashboard() {
     notify('Announcement published!')
   }
 
-  const navItems = [
+  const switchAdminMode = (mode) => {
+    setAdminMode(mode)
+    setActiveTab(mode === 'ambassadors' ? 'ambassadors' : 'summary')
+  }
+
+  const studentNavItems = [
     { id: 'summary', label: 'Summary', icon: LayoutDashboard },
-    { id: 'applications', label: 'Applications', icon: UserCheck, badge: pendingApps.length },
-    { id: 'ambassadors', label: 'Ambassadors', icon: Award, badge: ambassadors.length },
-    { id: 'tasks', label: 'Tasks', icon: ClipboardList },
-    { id: 'submissions', label: 'Submissions', icon: CheckCircle2, badge: pendingSubs.length },
-    { id: 'referrals', label: 'Referrals Check', icon: ShieldAlert, badge: duplicateEmails.size },
-    { id: 'leaderboard', label: 'Points & Ranks', icon: Trophy },
+    { id: 'students', label: 'Students', icon: Users, badge: students.length },
     { id: 'opportunities', label: 'Opportunities', icon: Briefcase },
     { id: 'certificates', label: 'Certificates', icon: FileBadge2 },
     { id: 'announcements', label: 'Announcements', icon: Megaphone },
     { id: 'reports', label: 'Reports & Excel', icon: FileSpreadsheet },
   ]
 
+  const ambassadorNavItems = [
+    { id: 'ambassadors', label: 'Ambassador Overview', icon: Award, badge: ambassadors.length },
+    { id: 'applications', label: 'Applications', icon: UserCheck, badge: pendingApps.length },
+    { id: 'tasks', label: 'Tasks', icon: ClipboardList, badge: tasks.length },
+    { id: 'submissions', label: 'Submissions', icon: CheckCircle2, badge: pendingSubs.length },
+    { id: 'referrals', label: 'Referrals Check', icon: ShieldAlert, badge: duplicateEmails.size },
+    { id: 'leaderboard', label: 'Points & Ranks', icon: Trophy },
+    { id: 'certificates', label: 'Certificates', icon: FileBadge2 },
+    { id: 'announcements', label: 'Announcements', icon: Megaphone },
+    { id: 'reports', label: 'Reports & Excel', icon: FileSpreadsheet },
+  ]
+
+  const navItems = adminMode === 'ambassadors' ? ambassadorNavItems : studentNavItems
+
   return (
     <DashboardShell
-      title="Admin Command Center"
-      subtitle="Manage students, ambassadors, tasks, proofs, referrals, opportunities & reports"
-      roleLabel="Admin"
-      roleBadgeClass="border-emerald-400/30 bg-emerald-500/10 text-emerald-300"
+      title={adminMode === 'ambassadors' ? 'Ambassador Admin Dashboard' : 'Student Admin Dashboard'}
+      subtitle={
+        adminMode === 'ambassadors'
+          ? 'Manage ambassadors, applications, tasks, proofs, referrals & leaderboard'
+          : 'Manage students, opportunities, banners, certificates, announcements & reports'
+      }
+      roleLabel={adminMode === 'ambassadors' ? 'Ambassador Admin' : 'Student Admin'}
+      roleBadgeClass={
+        adminMode === 'ambassadors'
+          ? 'border-electric-400/30 bg-electric-500/10 text-electric-300'
+          : 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
+      }
       navItems={navItems}
       activeTab={activeTab}
       onTabChange={setActiveTab}
       onRefresh={loadAll}
       headerActions={
-        <Button size="sm" onClick={handleExportExcel}>
-          <FileSpreadsheet className="size-4" />
-          <span className="hidden sm:inline">Export Excel</span>
-        </Button>
+        <div className="flex items-center gap-2">
+          <div className="inline-flex rounded-xl border border-white/10 bg-ink-950/80 p-1">
+            <button
+              type="button"
+              onClick={() => switchAdminMode('students')}
+              className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition sm:px-3 ${
+                adminMode === 'students'
+                  ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/30'
+                  : 'text-ink-400 hover:text-white'
+              }`}
+            >
+              Student Admin
+            </button>
+            <button
+              type="button"
+              onClick={() => switchAdminMode('ambassadors')}
+              className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition sm:px-3 ${
+                adminMode === 'ambassadors'
+                  ? 'bg-electric-500/20 text-electric-200 ring-1 ring-electric-400/30'
+                  : 'text-ink-400 hover:text-white'
+              }`}
+            >
+              Ambassador Admin
+            </button>
+          </div>
+          <Button size="sm" onClick={handleExportExcel}>
+            <FileSpreadsheet className="size-4" />
+            <span className="hidden sm:inline">Export Excel</span>
+          </Button>
+        </div>
       }
     >
       {toast && (
@@ -468,6 +552,61 @@ export function AdminDashboard() {
             </div>
           )}
 
+          {/* ================= STUDENTS DIRECTORY ================= */}
+          {activeTab === 'students' && (
+            <div className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="font-display text-lg font-semibold text-white">
+                    Registered Students ({students.length})
+                  </h2>
+                  <p className="text-xs text-ink-400">
+                    All regular student members registered on GigTrix.
+                  </p>
+                </div>
+                <Button size="sm" variant="glass" onClick={() => switchAdminMode('ambassadors')}>
+                  <Award className="size-4 text-electric-400" />
+                  Open Ambassador Admin
+                </Button>
+              </div>
+              {students.length === 0 ? (
+                <div className="mt-5">
+                  <EmptyState icon={Users} title="No students yet" />
+                </div>
+              ) : (
+                <div className="mt-5 overflow-x-auto">
+                  <table className="w-full min-w-[600px] text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-white/[0.08] font-mono text-[0.65rem] tracking-wider text-ink-400 uppercase">
+                        <th className="pb-3">Student</th>
+                        <th className="pb-3">College</th>
+                        <th className="pb-3">Year</th>
+                        <th className="pb-3">Points</th>
+                        <th className="pb-3 text-right">Certificates</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/[0.05]">
+                      {students.map((s) => (
+                        <tr key={s.id} className="hover:bg-white/[0.02]">
+                          <td className="py-3">
+                            <p className="font-medium text-white">{s.full_name}</p>
+                            <p className="text-xs text-ink-400">{s.email}</p>
+                          </td>
+                          <td className="py-3 text-xs text-ink-300">{s.college || '—'}</td>
+                          <td className="py-3 text-xs text-ink-300">{s.year || '—'}</td>
+                          <td className="py-3 font-mono text-sm text-white">{s.points || 0}</td>
+                          <td className="py-3 text-right font-mono text-xs text-emerald-300">
+                            {certificates.filter((c) => c.user_id === s.id).length}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* ================= APPLICATIONS ================= */}
           {activeTab === 'applications' && (
             <div className="space-y-4">
@@ -518,46 +657,23 @@ export function AdminDashboard() {
             </div>
           )}
 
-          {/* ================= AMBASSADORS ================= */}
+          {/* ================= AMBASSADORS COMMAND DASHBOARD ================= */}
           {activeTab === 'ambassadors' && (
-            <div className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
-              <h2 className="font-display text-lg font-semibold text-white">Active Ambassadors ({ambassadors.length})</h2>
-              <div className="mt-4 overflow-x-auto">
-                <table className="w-full min-w-[600px] text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-white/[0.08] font-mono text-[0.65rem] tracking-wider text-ink-400 uppercase">
-                      <th className="pb-3">Name</th>
-                      <th className="pb-3">College</th>
-                      <th className="pb-3">Ref Code</th>
-                      <th className="pb-3">Points</th>
-                      <th className="pb-3 text-right">Action</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/[0.05]">
-                    {ambassadors.map((a) => (
-                      <tr key={a.id}>
-                        <td className="py-3">
-                          <p className="font-medium text-white">{a.full_name}</p>
-                          <p className="text-xs text-ink-400">{a.email}</p>
-                        </td>
-                        <td className="py-3 text-ink-300">{a.college}</td>
-                        <td className="py-3 font-mono text-xs text-electric-300">{a.referral_code}</td>
-                        <td className="py-3 font-mono text-white">{a.points || 0}</td>
-                        <td className="py-3 text-right">
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveAmbassador(a.id)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-xs font-medium text-rose-300 hover:bg-rose-500/20"
-                          >
-                            <UserMinus className="size-3.5" /> Remove
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <AdminAmbassadorInspector
+              ambassadors={ambassadors}
+              referrals={referrals}
+              submissions={submissions}
+              tasks={tasks}
+              certificates={certificates}
+              duplicateEmails={duplicateEmails}
+              onAdjustPoints={async (id, delta) => {
+                await adjustUserPoints(id, delta)
+                await loadAll()
+                notify(`Updated points by ${delta > 0 ? `+${delta}` : delta}.`)
+              }}
+              onRemoveAmbassador={handleRemoveAmbassador}
+              onPreviewCert={setPreviewCert}
+            />
           )}
 
           {/* ================= TASKS ================= */}
@@ -862,9 +978,55 @@ export function AdminDashboard() {
                   <input required type="url" placeholder="Apply / Register URL" value={oppForm.apply_url} onChange={(e) => setOppForm({ ...oppForm, apply_url: e.target.value })} className="rounded-xl border border-white/10 bg-ink-950/70 px-3.5 py-2 text-sm text-white lg:col-span-2" />
                   <input type="text" placeholder="Tags (comma separated)" value={oppForm.tags} onChange={(e) => setOppForm({ ...oppForm, tags: e.target.value })} className="rounded-xl border border-white/10 bg-ink-950/70 px-3.5 py-2 text-sm text-white" />
                   <textarea rows={2} placeholder="Short description" value={oppForm.description} onChange={(e) => setOppForm({ ...oppForm, description: e.target.value })} className="rounded-xl border border-white/10 bg-ink-950/70 px-3.5 py-2 text-sm text-white sm:col-span-2 lg:col-span-3" />
+
+                  {/* Event / Opportunity Banner Upload */}
+                  <div className="sm:col-span-2 lg:col-span-3">
+                    <p className="mb-2 text-xs font-medium text-ink-300">Event Banner (optional)</p>
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                      <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 bg-ink-950/60 px-4 py-2.5 text-xs font-medium text-ink-200 transition hover:border-electric-400/50 hover:text-white">
+                        {uploadingBanner ? (
+                          <LoaderCircle className="size-4 animate-spin text-electric-400" />
+                        ) : (
+                          <ImagePlus className="size-4 text-electric-400" />
+                        )}
+                        {uploadingBanner ? 'Uploading...' : 'Upload Banner Image'}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={handleBannerUpload}
+                          disabled={uploadingBanner}
+                          className="sr-only"
+                        />
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="Or paste banner image URL"
+                        value={oppForm.banner_url}
+                        onChange={(e) => setOppForm({ ...oppForm, banner_url: e.target.value })}
+                        className="flex-1 rounded-xl border border-white/10 bg-ink-950/70 px-3.5 py-2 text-sm text-white"
+                      />
+                    </div>
+                    {oppForm.banner_url && (
+                      <div className="relative mt-3 inline-block overflow-hidden rounded-2xl border border-white/10">
+                        <img
+                          src={oppForm.banner_url}
+                          alt="Banner preview"
+                          className="h-32 w-60 object-cover"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setOppForm({ ...oppForm, banner_url: '' })}
+                          aria-label="Remove banner"
+                          className="absolute top-2 right-2 grid size-7 place-items-center rounded-full bg-ink-950/80 text-white hover:bg-rose-600"
+                        >
+                          <X className="size-3.5" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
                 <div className="mt-4 flex gap-2">
-                  <Button type="submit" size="sm">
+                  <Button type="submit" size="sm" disabled={uploadingBanner}>
                     <Plus className="size-4" /> {editingOppId ? 'Save Changes' : 'Add Opportunity'}
                   </Button>
                   {editingOppId && (
@@ -878,11 +1040,20 @@ export function AdminDashboard() {
               <div className="space-y-3">
                 {opportunities.map((o) => (
                   <div key={o.id} className="flex flex-col justify-between gap-3 rounded-2xl border border-white/[0.08] bg-ink-900/80 p-4 sm:flex-row sm:items-center">
-                    <div>
-                      <p className="font-display text-sm font-semibold text-white">{o.title}</p>
-                      <p className="text-xs text-ink-400">
-                        {o.organization} · <span className="capitalize">{o.category}</span> · {o.stipend_or_prize || 'Free'}
-                      </p>
+                    <div className="flex items-center gap-3.5">
+                      {o.banner_url && (
+                        <img
+                          src={o.banner_url}
+                          alt={o.title}
+                          className="h-14 w-24 shrink-0 rounded-xl border border-white/10 object-cover"
+                        />
+                      )}
+                      <div>
+                        <p className="font-display text-sm font-semibold text-white">{o.title}</p>
+                        <p className="text-xs text-ink-400">
+                          {o.organization} · <span className="capitalize">{o.category}</span> · {o.stipend_or_prize || 'Free'}
+                        </p>
+                      </div>
                     </div>
                     <div className="flex shrink-0 gap-2">
                       <button
