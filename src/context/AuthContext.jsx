@@ -99,7 +99,7 @@ export function AuthProvider({ children }) {
     return { user: { id: match.id, email: match.email }, profile: match }
   }
 
-  const signUp = async ({ email, password, fullName, college, year, referredBy }) => {
+  const signUp = async ({ email, password, fullName, college, year, whatsapp, referredBy }) => {
     if (isSupabaseConfigured && supabase) {
       const { data, error } = await supabase.auth.signUp({
         email,
@@ -109,6 +109,7 @@ export function AuthProvider({ children }) {
             full_name: fullName,
             college,
             year,
+            whatsapp: whatsapp || '',
             referred_by: referredBy || '',
           },
         },
@@ -125,6 +126,7 @@ export function AuthProvider({ children }) {
       role: 'student',
       college: college.trim() || 'Campus Partner',
       year: year || '1st Year',
+      whatsapp: whatsapp || '',
       avatar_url: '',
       referral_code: `GT-${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
       referred_by: referredBy || '',

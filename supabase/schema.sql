@@ -16,6 +16,7 @@ create table if not exists public.profiles (
   role text not null default 'student' check (role in ('student', 'ambassador', 'admin')),
   college text not null default '',
   year text not null default '',
+  whatsapp text not null default '',
   avatar_url text not null default '',
   referral_code text unique,
   referred_by text,

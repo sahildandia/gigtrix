@@ -538,3 +538,27 @@ export async function fetchRewards() {
   }
   return [...loadDemoDB().rewards].sort((a, b) => a.points_required - b.points_required)
 }
+
+/* =========================================================================
+   CONTACT INQUIRIES
+   ========================================================================= */
+export async function fetchContactInquiries() {
+  if (isSupabaseConfigured) {
+    const { data, error } = await supabase
+      .from('contact_inquiries')
+      .select('*')
+      .order('created_at', { ascending: false })
+    if (error) throw error
+    return data || []
+  }
+  return []
+}
+
+export async function deleteContactInquiry(id) {
+  if (isSupabaseConfigured) {
+    const { error } = await supabase.from('contact_inquiries').delete().eq('id', id)
+    if (error) throw error
+    return true
+  }
+  return false
+}

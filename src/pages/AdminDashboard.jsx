@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import * as XLSX from 'xlsx'
 import {
   AlertTriangle,
+  ArrowLeft,
   Award,
   Bell,
   Briefcase,
@@ -10,6 +11,7 @@ import {
   Clock,
   Download,
   ExternalLink,
+  Eye,
   FileBadge2,
   FileSpreadsheet,
   Flag,
@@ -17,6 +19,8 @@ import {
   LayoutDashboard,
   LoaderCircle,
   Megaphone,
+  MessageCircle,
+  MessageSquare,
   Pencil,
   Plus,
   ShieldAlert,
@@ -35,12 +39,14 @@ import {
   createOpportunity,
   createTask,
   deleteAnnouncement,
+  deleteContactInquiry,
   deleteOpportunity,
   deleteReferral,
   deleteTask,
   fetchAnnouncements,
   fetchApplications,
   fetchCertificates,
+  fetchContactInquiries,
   fetchOpportunities,
   fetchProfiles,
   fetchReferrals,
@@ -56,6 +62,7 @@ import {
 } from '../lib/dataService'
 import { DashboardShell } from '../components/dashboard/DashboardShell'
 import { AdminAmbassadorInspector } from '../components/dashboard/AdminAmbassadorInspector'
+import { AdminStudentInspector } from '../components/dashboard/AdminStudentInspector'
 import { CertificateModal } from '../components/dashboard/CertificateModal'
 import { EmptyState, StatCard, StatusBadge } from '../components/dashboard/StatusBadge'
 import { Button } from '../components/ui/Button'
@@ -72,9 +79,11 @@ export function AdminDashboard({ initialMode = 'students' }) {
   const [opportunities, setOpportunities] = useState([])
   const [announcements, setAnnouncements] = useState([])
   const [certificates, setCertificates] = useState([])
+  const [inquiries, setInquiries] = useState([])
   const [loading, setLoading] = useState(true)
   const [toast, setToast] = useState('')
   const [previewCert, setPreviewCert] = useState(null)
+  const [selectedAppId, setSelectedAppId] = useState(null)
 
   // Task form
   const [taskTitle, setTaskTitle] = useState('')
@@ -124,7 +133,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
   const loadAll = useCallback(async () => {
     setLoading(true)
     try {
-      const [p, a, r, t, s, o, ann, c] = await Promise.all([
+      const results = await Promise.allSettled([
         fetchProfiles(),
         fetchApplications(),
         fetchReferrals(),
@@ -133,15 +142,18 @@ export function AdminDashboard({ initialMode = 'students' }) {
         fetchOpportunities(),
         fetchAnnouncements(),
         fetchCertificates(),
+        fetchContactInquiries(),
       ])
-      setProfiles(p)
-      setApplications(a)
-      setReferrals(r)
-      setTasks(t)
-      setSubmissions(s)
-      setOpportunities(o)
-      setAnnouncements(ann)
-      setCertificates(c)
+      const [p, a, r, t, s, o, ann, c, inq] = results
+      if (p.status === 'fulfilled') setProfiles(p.value)
+      if (a.status === 'fulfilled') setApplications(a.value)
+      if (r.status === 'fulfilled') setReferrals(r.value)
+      if (t.status === 'fulfilled') setTasks(t.value)
+      if (s.status === 'fulfilled') setSubmissions(s.value)
+      if (o.status === 'fulfilled') setOpportunities(o.value)
+      if (ann.status === 'fulfilled') setAnnouncements(ann.value)
+      if (c.status === 'fulfilled') setCertificates(c.value)
+      if (inq.status === 'fulfilled') setInquiries(inq.value)
     } finally {
       setLoading(false)
     }
@@ -393,6 +405,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
     { id: 'summary', label: 'Summary', icon: LayoutDashboard },
     { id: 'students', label: 'Students', icon: Users, badge: students.length },
     { id: 'opportunities', label: 'Opportunities', icon: Briefcase },
+    { id: 'inquiries', label: 'Inquiries', icon: MessageSquare, badge: inquiries.length },
     { id: 'certificates', label: 'Certificates', icon: FileBadge2 },
     { id: 'announcements', label: 'Announcements', icon: Megaphone },
     { id: 'reports', label: 'Reports & Excel', icon: FileSpreadsheet },
@@ -554,108 +567,274 @@ export function AdminDashboard({ initialMode = 'students' }) {
 
           {/* ================= STUDENTS DIRECTORY ================= */}
           {activeTab === 'students' && (
-            <div className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 className="font-display text-lg font-semibold text-white">
-                    Registered Students ({students.length})
-                  </h2>
-                  <p className="text-xs text-ink-400">
-                    All regular student members registered on GigTrix.
-                  </p>
-                </div>
-                <Button size="sm" variant="glass" onClick={() => switchAdminMode('ambassadors')}>
-                  <Award className="size-4 text-electric-400" />
-                  Open Ambassador Admin
-                </Button>
-              </div>
-              {students.length === 0 ? (
-                <div className="mt-5">
-                  <EmptyState icon={Users} title="No students yet" />
-                </div>
+            <AdminStudentInspector
+              students={students}
+              certificates={certificates}
+              applications={applications}
+              onOpenAmbassadorAdmin={() => switchAdminMode('ambassadors')}
+              onPreviewCert={setPreviewCert}
+            />
+          )}
+
+          {/* ================= CONTACT INQUIRIES ================= */}
+          {activeTab === 'inquiries' && (
+            <div className="space-y-4">
+              {inquiries.length === 0 ? (
+                <EmptyState
+                  icon={MessageSquare}
+                  title="No contact inquiries yet"
+                  description="Messages submitted from the website Contact form will appear here automatically."
+                />
               ) : (
-                <div className="mt-5 overflow-x-auto">
-                  <table className="w-full min-w-[600px] text-left text-sm">
-                    <thead>
-                      <tr className="border-b border-white/[0.08] font-mono text-[0.65rem] tracking-wider text-ink-400 uppercase">
-                        <th className="pb-3">Student</th>
-                        <th className="pb-3">College</th>
-                        <th className="pb-3">Year</th>
-                        <th className="pb-3">Points</th>
-                        <th className="pb-3 text-right">Certificates</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-white/[0.05]">
-                      {students.map((s) => (
-                        <tr key={s.id} className="hover:bg-white/[0.02]">
-                          <td className="py-3">
-                            <p className="font-medium text-white">{s.full_name}</p>
-                            <p className="text-xs text-ink-400">{s.email}</p>
-                          </td>
-                          <td className="py-3 text-xs text-ink-300">{s.college || '—'}</td>
-                          <td className="py-3 text-xs text-ink-300">{s.year || '—'}</td>
-                          <td className="py-3 font-mono text-sm text-white">{s.points || 0}</td>
-                          <td className="py-3 text-right font-mono text-xs text-emerald-300">
-                            {certificates.filter((c) => c.user_id === s.id).length}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                inquiries.map((inq) => {
+                  const waDigits = String(inq.whatsapp || '').replace(/[^\d]/g, '')
+                  return (
+                    <div key={inq.id} className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-5">
+                      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="rounded-full border border-electric-400/25 bg-electric-500/10 px-2.5 py-0.5 font-mono text-[0.65rem] font-medium text-electric-300 uppercase">
+                              {inq.inquiry_type}
+                            </span>
+                            <h3 className="font-display text-base font-semibold text-white">
+                              {inq.subject}
+                            </h3>
+                            <span className="font-mono text-[0.65rem] text-ink-500">
+                              {String(inq.created_at || '').slice(0, 10)}
+                            </span>
+                          </div>
+                          <p className="mt-1.5 text-xs text-ink-300">
+                            <strong className="text-white">{inq.name}</strong> · {inq.email}
+                            {inq.organization ? ` · ${inq.organization}` : ''}
+                          </p>
+                          {inq.whatsapp && (
+                            <p className="mt-1 text-xs text-emerald-300">
+                              WhatsApp:{' '}
+                              <a
+                                href={`https://wa.me/${waDigits}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-mono underline underline-offset-2 hover:text-emerald-200"
+                              >
+                                {inq.whatsapp}
+                              </a>
+                            </p>
+                          )}
+                          <p className="mt-2.5 whitespace-pre-line text-sm leading-relaxed text-ink-300">
+                            {inq.message}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await deleteContactInquiry(inq.id)
+                            await loadAll()
+                            notify('Inquiry deleted.')
+                          }}
+                          className="shrink-0 rounded-lg border border-rose-500/25 bg-rose-500/10 p-2 text-rose-300 hover:bg-rose-500/20"
+                          aria-label="Delete inquiry"
+                        >
+                          <Trash2 className="size-4" />
+                        </button>
+                      </div>
+                    </div>
+                  )
+                })
               )}
             </div>
           )}
 
           {/* ================= APPLICATIONS ================= */}
-          {activeTab === 'applications' && (
-            <div className="space-y-4">
-              {applications.length === 0 ? (
-                <EmptyState icon={UserCheck} title="No applications yet" />
-              ) : (
-                applications.map((app) => (
-                  <div key={app.id} className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-5">
-                    <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+          {activeTab === 'applications' && (() => {
+            const inspectedApp = applications.find((a) => a.id === selectedAppId) || null
+            if (inspectedApp) {
+              const waDigits = String(inspectedApp.whatsapp || '').replace(/[^\d]/g, '')
+              return (
+                <div className="space-y-6">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedAppId(null)}
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-ink-300 transition hover:bg-white/[0.08] hover:text-white"
+                  >
+                    <ArrowLeft className="size-3.5" />
+                    Back to All Applications
+                  </button>
+
+                  <div className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
+                    <div className="flex flex-col justify-between gap-4 border-b border-white/[0.07] pb-5 sm:flex-row sm:items-start">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-display text-base font-semibold text-white">{app.full_name}</h3>
-                          <StatusBadge status={app.status} />
+                          <h2 className="font-display text-2xl font-semibold text-white">
+                            {inspectedApp.full_name}
+                          </h2>
+                          <StatusBadge status={inspectedApp.status} />
                         </div>
-                        <p className="mt-1 text-xs text-ink-300">
-                          {app.email} · {app.college} · {app.year}
+                        <p className="mt-1 text-sm text-ink-300">{inspectedApp.email}</p>
+                        <p className="mt-1 font-mono text-[0.68rem] text-ink-500">
+                          Cohort: {inspectedApp.cohort || '2026–27 Cohort'} · Applied:{' '}
+                          {String(inspectedApp.created_at || '').slice(0, 10) || '—'}
                         </p>
-                        <p className="mt-2 text-xs leading-relaxed text-ink-400">{app.motivation}</p>
-                        {(app.clubs || app.events_led) && (
-                          <div className="mt-2.5 flex flex-wrap gap-3 text-xs text-ink-300">
-                            {app.clubs && (
-                              <span>
-                                <strong className="text-ink-200">Clubs:</strong> {app.clubs}
-                              </span>
-                            )}
-                            {app.events_led && (
-                              <span>
-                                <strong className="text-ink-200">Events Led:</strong> {app.events_led}
-                              </span>
-                            )}
-                          </div>
-                        )}
                       </div>
-                      {app.status === 'pending' && (
+                      {inspectedApp.status === 'pending' && (
                         <div className="flex shrink-0 gap-2">
-                          <Button size="sm" onClick={() => handleAppDecision(app.id, 'approved')}>
+                          <Button
+                            size="sm"
+                            onClick={async () => {
+                              await handleAppDecision(inspectedApp.id, 'approved')
+                              setSelectedAppId(null)
+                            }}
+                          >
                             <CheckCircle2 className="size-4" /> Approve
                           </Button>
-                          <Button size="sm" variant="glass" onClick={() => handleAppDecision(app.id, 'rejected')}>
+                          <Button
+                            size="sm"
+                            variant="glass"
+                            onClick={async () => {
+                              await handleAppDecision(inspectedApp.id, 'rejected')
+                              setSelectedAppId(null)
+                            }}
+                          >
                             <XCircle className="size-4 text-rose-300" /> Reject
                           </Button>
                         </div>
                       )}
                     </div>
+
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      <div className="rounded-2xl border border-white/[0.06] bg-ink-950/60 p-4">
+                        <p className="font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">WhatsApp / Phone</p>
+                        {waDigits ? (
+                          <a
+                            href={`https://wa.me/${waDigits}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1 inline-flex items-center gap-1.5 font-mono text-sm font-medium text-emerald-300 hover:underline"
+                          >
+                            <MessageCircle className="size-4" /> {inspectedApp.whatsapp}
+                          </a>
+                        ) : (
+                          <p className="mt-1 text-sm text-ink-400">Not provided</p>
+                        )}
+                      </div>
+                      <div className="rounded-2xl border border-white/[0.06] bg-ink-950/60 p-4">
+                        <p className="font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">College / University</p>
+                        <p className="mt-1 text-sm font-medium text-white">{inspectedApp.college || '—'}</p>
+                      </div>
+                      <div className="rounded-2xl border border-white/[0.06] bg-ink-950/60 p-4">
+                        <p className="font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">Course &amp; Year</p>
+                        <p className="mt-1 text-sm font-medium text-white">{inspectedApp.year || '—'}</p>
+                      </div>
+                      <div className="rounded-2xl border border-white/[0.06] bg-ink-950/60 p-4">
+                        <p className="font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">City</p>
+                        <p className="mt-1 text-sm font-medium text-white">{inspectedApp.city || 'Not provided'}</p>
+                      </div>
+                      <div className="rounded-2xl border border-white/[0.06] bg-ink-950/60 p-4 sm:col-span-2">
+                        <p className="font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">LinkedIn / Instagram</p>
+                        {inspectedApp.linkedin_url ? (
+                          <a
+                            href={inspectedApp.linkedin_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1 inline-flex items-center gap-1.5 break-all text-sm text-electric-300 hover:underline"
+                          >
+                            {inspectedApp.linkedin_url} <ExternalLink className="size-3.5 shrink-0" />
+                          </a>
+                        ) : (
+                          <p className="mt-1 text-sm text-ink-400">Not provided</p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                      <div className="rounded-2xl border border-white/[0.06] bg-ink-950/60 p-4">
+                        <p className="font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">
+                          Clubs / Communities
+                        </p>
+                        <p className="mt-1.5 whitespace-pre-line text-sm text-ink-200">
+                          {inspectedApp.clubs || 'Not provided'}
+                        </p>
+                      </div>
+                      <div className="rounded-2xl border border-white/[0.06] bg-ink-950/60 p-4">
+                        <p className="font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">
+                          Events Led / Organized
+                        </p>
+                        <p className="mt-1.5 whitespace-pre-line text-sm text-ink-200">
+                          {inspectedApp.events_led || 'Not provided'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 rounded-2xl border border-white/[0.06] bg-ink-950/60 p-4">
+                      <p className="font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">
+                        Reason for Joining
+                      </p>
+                      <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-ink-200">
+                        {inspectedApp.motivation || '—'}
+                      </p>
+                    </div>
                   </div>
-                ))
-              )}
-            </div>
-          )}
+                </div>
+              )
+            }
+
+            return (
+              <div className="space-y-4">
+                {applications.length === 0 ? (
+                  <EmptyState icon={UserCheck} title="No applications yet" />
+                ) : (
+                  applications.map((app) => (
+                    <div key={app.id} className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-5">
+                      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="font-display text-base font-semibold text-white">{app.full_name}</h3>
+                            <StatusBadge status={app.status} />
+                          </div>
+                          <p className="mt-1 text-xs text-ink-300">
+                            {app.email} · {app.college} · {app.year}
+                          </p>
+                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-400">{app.motivation}</p>
+                          {(app.clubs || app.events_led) && (
+                            <div className="mt-2.5 flex flex-wrap gap-3 text-xs text-ink-300">
+                              {app.clubs && (
+                                <span>
+                                  <strong className="text-ink-200">Clubs:</strong> {app.clubs}
+                                </span>
+                              )}
+                              {app.events_led && (
+                                <span>
+                                  <strong className="text-ink-200">Events Led:</strong> {app.events_led}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                        <div className="flex shrink-0 flex-wrap gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedAppId(app.id)}
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-electric-400/30 bg-electric-500/10 px-3 py-1.5 text-xs font-medium text-electric-300 transition hover:bg-electric-500/20"
+                          >
+                            <Eye className="size-3.5" /> Inspect
+                          </button>
+                          {app.status === 'pending' && (
+                            <>
+                              <Button size="sm" onClick={() => handleAppDecision(app.id, 'approved')}>
+                                <CheckCircle2 className="size-4" /> Approve
+                              </Button>
+                              <Button size="sm" variant="glass" onClick={() => handleAppDecision(app.id, 'rejected')}>
+                                <XCircle className="size-4 text-rose-300" /> Reject
+                              </Button>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            )
+          })()}
 
           {/* ================= AMBASSADORS COMMAND DASHBOARD ================= */}
           {activeTab === 'ambassadors' && (

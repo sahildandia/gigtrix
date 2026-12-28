@@ -37,6 +37,7 @@ export function LoginPage() {
   const [fullName, setFullName] = useState('')
   const [college, setCollege] = useState('')
   const [year, setYear] = useState('2nd Year')
+  const [whatsapp, setWhatsapp] = useState('')
   const [referredBy, setReferredBy] = useState(refFromUrl)
   const [showPw, setShowPw] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -59,7 +60,7 @@ export function LoginPage() {
         const res = await signIn({ email, password })
         navigate(roleHome(res.profile?.role), { replace: true })
       } else {
-        const res = await signUp({ email, password, fullName, college, year, referredBy })
+        const res = await signUp({ email, password, fullName, college, year, whatsapp: whatsapp.trim(), referredBy })
         if (res.needsConfirmation) {
           setInfo('Account created! Please check your email inbox to confirm your address before signing in.')
           setMode('signin')
@@ -231,6 +232,20 @@ export function LoginPage() {
                           <option value="Postgraduate">Postgraduate</option>
                         </select>
                       </div>
+                    </div>
+
+                    <div>
+                      <label className="mb-1.5 block text-xs font-medium text-ink-300">
+                        WhatsApp Number
+                      </label>
+                      <input
+                        required
+                        type="tel"
+                        value={whatsapp}
+                        onChange={(e) => setWhatsapp(e.target.value)}
+                        placeholder="+91 98765 43210"
+                        className="w-full rounded-xl border border-white/10 bg-ink-950/70 px-3.5 py-2.5 text-sm text-white placeholder:text-ink-500 focus:border-electric-400 focus:outline-none"
+                      />
                     </div>
                   </>
                 )}

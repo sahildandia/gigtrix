@@ -37,6 +37,7 @@ const initialForm = {
   type: 'general',
   name: '',
   email: '',
+  whatsapp: '',
   organization: '',
   subject: '',
   message: '',
@@ -121,6 +122,7 @@ export function Contact() {
           inquiry_type: form.type,
           name: form.name.trim(),
           email: form.email.trim(),
+          whatsapp: form.whatsapp.trim(),
           organization: form.organization.trim() || null,
           subject: form.subject.trim(),
           message: form.message.trim(),
@@ -144,6 +146,7 @@ export function Contact() {
       `Inquiry type: ${inquiryTypes.find((t) => t.id === form.type)?.label || form.type}`,
       `Name: ${form.name.trim()}`,
       `Email: ${form.email.trim()}`,
+      form.whatsapp.trim() ? `WhatsApp: ${form.whatsapp.trim()}` : null,
       form.organization.trim() ? `Organisation: ${form.organization.trim()}` : null,
       '',
       form.message.trim(),
@@ -357,6 +360,25 @@ export function Contact() {
 
                 <div className="mt-5 grid gap-5 sm:grid-cols-2">
                   <div>
+                    <label htmlFor="contact-whatsapp" className="mb-2 block text-sm font-medium text-ink-300">
+                      WhatsApp Number <span className="text-ink-500">(optional)</span>
+                    </label>
+                    <input
+                      id="contact-whatsapp"
+                      name="whatsapp"
+                      type="tel"
+                      autoComplete="tel"
+                      value={form.whatsapp}
+                      onChange={(e) => update('whatsapp', e.target.value)}
+                      placeholder="+91 98765 43210"
+                      className={cn(
+                        fieldBase,
+                        'border-white/10 focus:border-electric-400/60 focus:ring-electric-500/30',
+                      )}
+                    />
+                  </div>
+
+                  <div>
                     <label htmlFor="contact-org" className="mb-2 block text-sm font-medium text-ink-300">
                       Organisation {isPartnership ? <span className="text-electric-400">*</span> : <span className="text-ink-500">(optional)</span>}
                     </label>
@@ -378,28 +400,28 @@ export function Contact() {
                     />
                     {errors.organization && <p className="mt-1.5 text-xs text-rose-300">{errors.organization}</p>}
                   </div>
+                </div>
 
-                  <div>
-                    <label htmlFor="contact-subject" className="mb-2 block text-sm font-medium text-ink-300">
-                      Subject <span className="text-electric-400">*</span>
-                    </label>
-                    <input
-                      id="contact-subject"
-                      name="subject"
-                      type="text"
-                      value={form.subject}
-                      onChange={(e) => update('subject', e.target.value)}
-                      placeholder={isPartnership ? 'e.g. Hackathon sponsorship' : 'How can we help?'}
-                      aria-invalid={Boolean(errors.subject)}
-                      className={cn(
-                        fieldBase,
-                        errors.subject
-                          ? 'border-rose-400/60 focus:ring-rose-400/40'
-                          : 'border-white/10 focus:border-electric-400/60 focus:ring-electric-500/30',
-                      )}
-                    />
-                    {errors.subject && <p className="mt-1.5 text-xs text-rose-300">{errors.subject}</p>}
-                  </div>
+                <div className="mt-5">
+                  <label htmlFor="contact-subject" className="mb-2 block text-sm font-medium text-ink-300">
+                    Subject <span className="text-electric-400">*</span>
+                  </label>
+                  <input
+                    id="contact-subject"
+                    name="subject"
+                    type="text"
+                    value={form.subject}
+                    onChange={(e) => update('subject', e.target.value)}
+                    placeholder={isPartnership ? 'e.g. Hackathon sponsorship' : 'How can we help?'}
+                    aria-invalid={Boolean(errors.subject)}
+                    className={cn(
+                      fieldBase,
+                      errors.subject
+                        ? 'border-rose-400/60 focus:ring-rose-400/40'
+                        : 'border-white/10 focus:border-electric-400/60 focus:ring-electric-500/30',
+                    )}
+                  />
+                  {errors.subject && <p className="mt-1.5 text-xs text-rose-300">{errors.subject}</p>}
                 </div>
 
                 <div className="mt-5">
