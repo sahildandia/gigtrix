@@ -230,7 +230,7 @@ export const ambassador = {
   applicationsOpen: true,
   /** Paste a Google Form / Luma / Typeform URL to open directly, or leave '' to use /contact. */
   applyUrl: '',
-  cohortLabel: '2026–27 Cohort',
+  cohortLabel: '2027–28 Cohort',
   duration: '6 Months',
   weeklyHours: '2–3 hrs / week',
   monthlyTarget: {
@@ -362,10 +362,10 @@ export const ambassador = {
     { step: '04', title: 'Status: Pending', text: 'Your application status instantly updates to Pending for review.' },
     { step: '05', title: 'Admin Review', text: 'The GigTrix admin team reviews and approves or rejects your application.' },
     { step: '06', title: 'Unique Referral Code', text: 'Approved ambassadors receive a unique referral code and Ambassador ID.' },
-    { step: '07', title: 'Dashboard Unlocks', text: 'Access tasks, deadlines, points, referrals, and the live leaderboard.' },
+    { step: '07', title: 'Dashboard Unlocks', text: 'Access tasks, deadlines, GigBits, referrals, and the live leaderboard.' },
     { step: '08', title: 'Submit Task Proof', text: 'Complete assigned tasks and upload proof as a link or screenshot.' },
     { step: '09', title: 'Admin Verification', text: 'Admin verifies your submitted proof and approves your task.' },
-    { step: '10', title: 'Earn Rewards', text: 'Points are added and rewards or certificates unlock when targets are met.' },
+    { step: '10', title: 'Earn Rewards', text: 'GigBits are added and rewards or certificates unlock when targets are met.' },
   ],
   eligibility: [
     {

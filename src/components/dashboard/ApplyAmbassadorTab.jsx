@@ -172,7 +172,7 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm text-ink-300">
           Your referral code and Ambassador Dashboard are active. Start sharing your link and
-          completing tasks to earn points and rewards.
+          completing tasks to earn GigBits and rewards.
         </p>
 
         {profile.referral_code && (

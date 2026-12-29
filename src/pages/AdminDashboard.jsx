@@ -111,7 +111,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
   // Certificate form
   const [certUserId, setCertUserId] = useState('')
   const [certRecipient, setCertRecipient] = useState('')
-  const [certTitle, setCertTitle] = useState('Official Campus Ambassador — 2026–27')
+  const [certTitle, setCertTitle] = useState('Official Campus Ambassador — 2027–28')
   const [certCategory, setCertCategory] = useState('Ambassador')
 
   // Announcement form
@@ -218,7 +218,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
         'Verified Referrals': c.verifiedRefs,
         'Pending Referrals': c.pendingRefs,
         'Flagged/Fake Referrals': c.flaggedRefs,
-        'Total Points': c.totalPoints,
+        'Total GigBits': c.totalPoints,
       })),
     )
     const ambSheet = XLSX.utils.json_to_sheet(
@@ -229,7 +229,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
         College: a.college,
         Year: a.year,
         'Referral Code': a.referral_code,
-        Points: a.points || 0,
+        GigBits: a.points || 0,
       })),
     )
     const refSheet = XLSX.utils.json_to_sheet(
@@ -240,7 +240,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
         Code: r.referral_code,
         Status: r.status,
         Duplicate: duplicateEmails.has(String(r.referred_email || '').toLowerCase()) ? 'YES' : 'NO',
-        'Points Awarded': r.points_awarded || 0,
+        'GigBits Awarded': r.points_awarded || 0,
       })),
     )
     XLSX.utils.book_append_sheet(wb, reportSheet, 'College Report')
@@ -288,7 +288,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
         : 'Verified & approved!'
     await reviewSubmission(sub.id, status, note, task?.points || 0, profile?.id)
     await loadAll()
-    notify(status === 'approved' ? `Approved! +${task?.points || 0} pts awarded.` : 'Submission rejected.')
+    notify(status === 'approved' ? `Approved! +${task?.points || 0} GigBits awarded.` : 'Submission rejected.')
   }
 
   const handleBannerUpload = async (e) => {
@@ -417,7 +417,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
     { id: 'tasks', label: 'Tasks', icon: ClipboardList, badge: tasks.length },
     { id: 'submissions', label: 'Submissions', icon: CheckCircle2, badge: pendingSubs.length },
     { id: 'referrals', label: 'Referrals Check', icon: ShieldAlert, badge: duplicateEmails.size },
-    { id: 'leaderboard', label: 'Points & Ranks', icon: Trophy },
+    { id: 'leaderboard', label: 'GigBits & Ranks', icon: Trophy },
     { id: 'certificates', label: 'Certificates', icon: FileBadge2 },
     { id: 'announcements', label: 'Announcements', icon: Megaphone },
     { id: 'reports', label: 'Reports & Excel', icon: FileSpreadsheet },
@@ -556,7 +556,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                     {collegeReports.slice(0, 4).map((c) => (
                       <div key={c.college} className="flex items-center justify-between rounded-xl bg-white/[0.03] px-4 py-3">
                         <span className="truncate font-medium text-white">{c.college}</span>
-                        <span className="font-mono text-xs text-electric-300">{c.totalPoints} pts</span>
+                        <span className="font-mono text-xs text-electric-300">{c.totalPoints} GigBits</span>
                       </div>
                     ))}
                   </div>
@@ -671,7 +671,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                         </div>
                         <p className="mt-1 text-sm text-ink-300">{inspectedApp.email}</p>
                         <p className="mt-1 font-mono text-[0.68rem] text-ink-500">
-                          Cohort: {inspectedApp.cohort || '2026–27 Cohort'} · Applied:{' '}
+                          Cohort: {inspectedApp.cohort || '2027–28 Cohort'} · Applied:{' '}
                           {String(inspectedApp.created_at || '').slice(0, 10) || '—'}
                         </p>
                       </div>
@@ -848,7 +848,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
               onAdjustPoints={async (id, delta) => {
                 await adjustUserPoints(id, delta)
                 await loadAll()
-                notify(`Updated points by ${delta > 0 ? `+${delta}` : delta}.`)
+                notify(`Updated GigBits by ${delta > 0 ? `+${delta}` : delta}.`)
               }}
               onRemoveAmbassador={handleRemoveAmbassador}
               onPreviewCert={setPreviewCert}
@@ -882,7 +882,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                     min="0"
                     value={taskPoints}
                     onChange={(e) => setTaskPoints(e.target.value)}
-                    placeholder="Points"
+                    placeholder="GigBits"
                     className="rounded-xl border border-white/10 bg-ink-950/70 px-3.5 py-2.5 text-sm text-white"
                   />
                   <textarea
@@ -909,7 +909,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                   <div key={t.id} className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-ink-900/80 p-5">
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs text-electric-300">{t.week_label} · +{t.points} pts</span>
+                        <span className="font-mono text-xs text-electric-300">{t.week_label} · +{t.points} GigBits</span>
                         <button
                           type="button"
                           onClick={async () => {
@@ -950,7 +950,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                             <StatusBadge status={sub.status} />
                           </div>
                           <p className="mt-1 text-xs text-ink-300">
-                            By {amb?.full_name || 'Ambassador'} ({amb?.college || '—'}) · Reward: +{task?.points || 0} pts
+                            By {amb?.full_name || 'Ambassador'} ({amb?.college || '—'}) · Reward: +{task?.points || 0} GigBits
                           </p>
                           <p className="mt-2 text-xs text-ink-400">{sub.proof_note}</p>
                           {sub.proof_url && (
@@ -1035,7 +1035,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                                 onClick={async () => {
                                   await updateReferralStatus(r.id, 'verified', '', 50)
                                   await loadAll()
-                                  notify('Referral verified (+50 pts).')
+                                  notify('Referral verified (+50 GigBits).')
                                 }}
                                 className="rounded-lg bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-emerald-300 hover:bg-emerald-500/25"
                               >
@@ -1078,7 +1078,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
           {/* ================= POINTS & LEADERBOARD ================= */}
           {activeTab === 'leaderboard' && (
             <div className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
-              <h2 className="font-display text-lg font-semibold text-white">Points &amp; Leaderboard Control</h2>
+              <h2 className="font-display text-lg font-semibold text-white">GigBits &amp; Leaderboard Control</h2>
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[580px] text-left text-sm">
                   <thead>
@@ -1086,7 +1086,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                       <th className="pb-3">Rank</th>
                       <th className="pb-3">Name</th>
                       <th className="pb-3">Role</th>
-                      <th className="pb-3">Points</th>
+                      <th className="pb-3">GigBits</th>
                       <th className="pb-3 text-right">Adjust</th>
                     </tr>
                   </thead>
@@ -1107,7 +1107,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                               onClick={async () => {
                                 await adjustUserPoints(u.id, 25)
                                 await loadAll()
-                                notify(`+25 pts to ${u.full_name}`)
+                                notify(`+25 GigBits to ${u.full_name}`)
                               }}
                               className="rounded-lg bg-emerald-500/15 px-2.5 py-1 font-mono text-xs text-emerald-300 hover:bg-emerald-500/25"
                             >
@@ -1118,7 +1118,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                               onClick={async () => {
                                 await adjustUserPoints(u.id, -25)
                                 await loadAll()
-                                notify(`-25 pts from ${u.full_name}`)
+                                notify(`-25 GigBits from ${u.full_name}`)
                               }}
                               className="rounded-lg bg-rose-500/15 px-2.5 py-1 font-mono text-xs text-rose-300 hover:bg-rose-500/25"
                             >
@@ -1380,7 +1380,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                       <th className="pb-3 text-center">Verified Refs</th>
                       <th className="pb-3 text-center">Pending</th>
                       <th className="pb-3 text-center">Flagged</th>
-                      <th className="pb-3 text-right">Points</th>
+                      <th className="pb-3 text-right">GigBits</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/[0.05]">

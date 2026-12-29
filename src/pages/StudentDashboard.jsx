@@ -23,6 +23,7 @@ import { useAuth } from '../context/AuthContext'
 import {
   fetchCertificates,
   fetchOpportunities,
+  fetchProfiles,
   fetchSavedOpportunityIds,
   toggleSavedOpportunity,
   updateProfile,
@@ -51,6 +52,7 @@ export function StudentDashboard() {
   const [opportunities, setOpportunities] = useState([])
   const [savedIds, setSavedIds] = useState([])
   const [certificates, setCertificates] = useState([])
+  const [leaderboard, setLeaderboard] = useState([])
   const [loading, setLoading] = useState(true)
   const [toast, setToast] = useState('')
   const [selectedCert, setSelectedCert] = useState(null)
@@ -79,14 +81,23 @@ export function StudentDashboard() {
     if (!profile?.id) return
     setLoading(true)
     try {
-      const [opps, saved, certs] = await Promise.all([
+      const results = await Promise.allSettled([
         fetchOpportunities(),
         fetchSavedOpportunityIds(profile.id),
         fetchCertificates(profile.id),
+        fetchProfiles(),
       ])
-      setOpportunities(opps)
-      setSavedIds(saved)
-      setCertificates(certs)
+      const [rOpps, rSaved, rCerts, rProfiles] = results
+      if (rOpps.status === 'fulfilled') setOpportunities(rOpps.value)
+      if (rSaved.status === 'fulfilled') setSavedIds(rSaved.value)
+      if (rCerts.status === 'fulfilled') setCertificates(rCerts.value)
+      if (rProfiles.status === 'fulfilled') {
+        setLeaderboard(
+          (rProfiles.value || [])
+            .filter((p) => p.role !== 'admin')
+            .sort((a, b) => (b.points || 0) - (a.points || 0)),
+        )
+      }
     } finally {
       setLoading(false)
     }
@@ -203,7 +214,7 @@ export function StudentDashboard() {
   const navItems = [
     { id: 'opportunities', label: 'Opportunities', icon: Compass, badge: opportunities.length },
     { id: 'saved', label: 'Saved Items', icon: Bookmark, badge: savedIds.length },
-    { id: 'achievements', label: 'Points & Badges', icon: Trophy },
+    { id: 'achievements', label: 'Leaderboard', icon: Trophy },
     { id: 'certificates', label: 'Certificates', icon: FileBadge2, badge: certificates.length },
     {
       id: 'ambassador',
@@ -257,7 +268,7 @@ export function StudentDashboard() {
                 />
                 <StatCard
                   icon={Trophy}
-                  label="My Points"
+                  label="My GigBits"
                   value={profile?.points || 0}
                   accent="text-emerald-300 bg-emerald-500/10 border-emerald-400/20"
                 />
@@ -375,11 +386,11 @@ export function StudentDashboard() {
             </div>
           )}
 
-          {/* ================= POINTS & BADGES ================= */}
+          {/* ================= LEADERBOARD ================= */}
           {activeTab === 'achievements' && (
             <div className="space-y-6">
               <div className="grid gap-4 sm:grid-cols-3">
-                <StatCard icon={Trophy} label="Total Points" value={profile?.points || 0} />
+                <StatCard icon={Trophy} label="Total GigBits" value={profile?.points || 0} />
                 <StatCard
                   icon={Sparkles}
                   label="Badges Earned"
@@ -392,6 +403,58 @@ export function StudentDashboard() {
                   value={certificates.length}
                   accent="text-emerald-300 bg-emerald-500/10 border-emerald-400/20"
                 />
+              </div>
+
+              <div className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="font-display text-lg font-semibold text-white">Community Leaderboard</h2>
+                    <p className="text-xs text-ink-400">Ranked by verified GigBits across GigTrix members.</p>
+                  </div>
+                  <span className="rounded-full border border-electric-400/25 bg-electric-500/10 px-3 py-1 font-mono text-[0.68rem] text-electric-300">
+                    Your Rank: {leaderboard.findIndex((p) => p.id === profile?.id) >= 0 ? `#${leaderboard.findIndex((p) => p.id === profile?.id) + 1}` : '—'}
+                  </span>
+                </div>
+                {leaderboard.length === 0 ? (
+                  <p className="mt-4 text-xs text-ink-400">No members ranked yet.</p>
+                ) : (
+                  <div className="mt-4 overflow-x-auto">
+                    <table className="w-full min-w-[500px] text-left text-sm">
+                      <thead>
+                        <tr className="border-b border-white/[0.08] font-mono text-[0.65rem] tracking-wider text-ink-400 uppercase">
+                          <th className="pb-2.5">Rank</th>
+                          <th className="pb-2.5">Member</th>
+                          <th className="pb-2.5">College</th>
+                          <th className="pb-2.5 text-right">GigBits</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/[0.05]">
+                        {leaderboard.map((member, idx) => {
+                          const isMe = member.id === profile?.id
+                          return (
+                            <tr key={member.id} className={cn(isMe && 'bg-electric-500/[0.06]')}>
+                              <td className="py-3 font-mono text-xs font-semibold text-ink-300">#{idx + 1}</td>
+                              <td className="py-3">
+                                <p className="font-medium text-white">
+                                  {member.full_name || 'Member'}
+                                  {isMe && (
+                                    <span className="ml-2 rounded-full bg-electric-500/20 px-2 py-0.5 font-mono text-[0.6rem] text-electric-300">
+                                      You
+                                    </span>
+                                  )}
+                                </p>
+                              </td>
+                              <td className="py-3 text-xs text-ink-300">{member.college || '—'}</td>
+                              <td className="py-3 text-right font-mono text-sm font-semibold text-emerald-300">
+                                {member.points || 0}
+                              </td>
+                            </tr>
+                          )
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </div>
 
               <div className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">

@@ -140,7 +140,7 @@ export function AdminAmbassadorInspector({
 
         {/* Stat Strip */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard icon={Trophy} label="Total Points" value={selected.points || 0} />
+          <StatCard icon={Trophy} label="Total GigBits" value={selected.points || 0} />
           <StatCard
             icon={Users}
             label="Referrals"
@@ -171,7 +171,7 @@ export function AdminAmbassadorInspector({
                     <th className="pb-2.5">Student</th>
                     <th className="pb-2.5">College</th>
                     <th className="pb-2.5">Status</th>
-                    <th className="pb-2.5 text-right">Points</th>
+                    <th className="pb-2.5 text-right">GigBits</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/[0.05]">
@@ -235,7 +235,7 @@ export function AdminAmbassadorInspector({
                         </a>
                       )}
                       <span className="font-mono text-xs text-emerald-300">
-                        +{s.points_awarded || 0} pts
+                        +{s.points_awarded || 0} GigBits
                       </span>
                     </div>
                   </div>
@@ -299,7 +299,7 @@ export function AdminAmbassadorInspector({
           value={summary.approvedSubs}
           subtext={`${summary.pendingSubs} pending review`}
         />
-        <StatCard icon={Trophy} label="Total Points Awarded" value={summary.totalPoints} />
+        <StatCard icon={Trophy} label="Total GigBits Awarded" value={summary.totalPoints} />
       </div>
 
       <div className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
@@ -309,7 +309,7 @@ export function AdminAmbassadorInspector({
               Ambassador Admin Dashboard ({filtered.length})
             </h2>
             <p className="text-xs text-ink-400">
-              Dedicated control view for everything about Campus Ambassadors — referrals, task proofs, points &amp; certificates.
+              Dedicated control view for everything about Campus Ambassadors — referrals, task proofs, GigBits &amp; certificates.
             </p>
           </div>
           <div className="relative w-full sm:w-64">
@@ -342,7 +342,7 @@ export function AdminAmbassadorInspector({
                   <th className="pb-3">Ref Code</th>
                   <th className="pb-3">Referrals</th>
                   <th className="pb-3">Tasks</th>
-                  <th className="pb-3">Points</th>
+                  <th className="pb-3">GigBits</th>
                   <th className="pb-3 text-right">Actions</th>
                 </tr>
               </thead>

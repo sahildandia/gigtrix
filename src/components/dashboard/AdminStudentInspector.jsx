@@ -131,7 +131,7 @@ export function AdminStudentInspector({
 
         {/* Stat Strip */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard icon={Trophy} label="Total Points" value={selected.points || 0} />
+          <StatCard icon={Trophy} label="Total GigBits" value={selected.points || 0} />
           <StatCard icon={FileBadge2} label="Certificates" value={myCerts.length} />
           <StatCard icon={Sparkles} label="Skills" value={skills.length} />
           <StatCard icon={FolderGit2} label="Projects" value={projects.length} />
@@ -307,7 +307,7 @@ export function AdminStudentInspector({
                 <th className="pb-3">WhatsApp</th>
                 <th className="pb-3">College</th>
                 <th className="pb-3">Year</th>
-                <th className="pb-3">Points</th>
+                <th className="pb-3">GigBits</th>
                 <th className="pb-3 text-right">Action</th>
               </tr>
             </thead>

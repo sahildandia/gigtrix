@@ -382,7 +382,7 @@ export const INITIAL_DEMO_STATE = {
   announcements: [
     {
       id: 'ann-1',
-      title: 'Welcome to the 2026–27 GigTrix Dashboard!',
+      title: 'Welcome to the 2027–28 GigTrix Dashboard!',
       body: 'All Campus Ambassadors can now track verified referrals, submit weekly task proofs, and download official certificates right from this portal.',
       audience: 'all',
       priority: 'important',
@@ -412,7 +412,7 @@ export const INITIAL_DEMO_STATE = {
       certificate_code: 'GT-CERT-2026-8412',
       user_id: 'amb-1',
       recipient_name: 'Arjun Mehta',
-      title: 'Official Campus Ambassador — 2026–27',
+      title: 'Official Campus Ambassador — 2027–28',
       category: 'Ambassador',
       issue_date: addDays(-10),
     },
@@ -434,7 +434,7 @@ export const INITIAL_DEMO_STATE = {
       description: 'Official digital badge & community spotlight',
       points_required: 100,
       icon: 'award',
-      rules: 'Reach 100 verified points through approved tasks or verified referrals.',
+      rules: 'Reach 100 verified GigBits through approved tasks or verified referrals.',
       sort_order: 1,
     },
     {
@@ -461,7 +461,7 @@ export const INITIAL_DEMO_STATE = {
       description: 'Signed LOR from the GigTrix core leadership team',
       points_required: 800,
       icon: 'fileText',
-      rules: '800+ points with zero flagged/fake referrals during the cohort.',
+      rules: '800+ GigBits with zero flagged/fake referrals during the cohort.',
       sort_order: 4,
     },
     {
@@ -470,7 +470,7 @@ export const INITIAL_DEMO_STATE = {
       description: '1:1 mentorship + priority pass to flagship hackathons',
       points_required: 1200,
       icon: 'trophy',
-      rules: 'Top-performing campus leaders across the full 2026–27 cohort.',
+      rules: 'Top-performing campus leaders across the full 2027–28 cohort.',
       sort_order: 5,
     },
   ],

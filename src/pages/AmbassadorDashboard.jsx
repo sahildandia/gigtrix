@@ -281,7 +281,7 @@ export function AmbassadorDashboard() {
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <StatCard
                   icon={Trophy}
-                  label="Total Points"
+                  label="Total GigBits"
                   value={myPoints}
                   subtext={`Leaderboard Rank ${myRank}`}
                 />
@@ -323,7 +323,7 @@ export function AmbassadorDashboard() {
                     </div>
                     <div className="text-left sm:text-right">
                       <p className="font-display text-2xl font-semibold text-white">
-                        {myPoints} <span className="text-sm font-normal text-ink-400">/ {nextReward.points_required} pts</span>
+                        {myPoints} <span className="text-sm font-normal text-ink-400">/ {nextReward.points_required} GigBits</span>
                       </p>
                       <p className="text-xs text-emerald-300">
                         {myPoints >= nextReward.points_required
@@ -449,7 +449,7 @@ export function AmbassadorDashboard() {
                       <EmptyState
                         icon={Users}
                         title="No referrals yet"
-                        description="Share your referral link or QR code on campus to start earning points."
+                        description="Share your referral link or QR code on campus to start earning GigBits."
                       />
                     </div>
                   ) : (
@@ -460,7 +460,7 @@ export function AmbassadorDashboard() {
                             <th className="pb-3">Student</th>
                             <th className="pb-3">College</th>
                             <th className="pb-3">Status</th>
-                            <th className="pb-3 text-right">Points</th>
+                            <th className="pb-3 text-right">GigBits</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-white/[0.05]">
@@ -511,7 +511,7 @@ export function AmbassadorDashboard() {
                             {task.week_label}
                           </span>
                           <span className="font-mono text-xs font-semibold text-electric-300">
-                            +{task.points} pts
+                            +{task.points} GigBits
                           </span>
                         </div>
                         <h3 className="mt-3 font-display text-base font-semibold text-white">{task.title}</h3>
@@ -566,7 +566,7 @@ export function AmbassadorDashboard() {
                       <option value="">Choose a weekly task...</option>
                       {tasks.map((t) => (
                         <option key={t.id} value={t.id}>
-                          {t.week_label}: {t.title} (+{t.points} pts)
+                          {t.week_label}: {t.title} (+{t.points} GigBits)
                         </option>
                       ))}
                     </select>
@@ -640,7 +640,7 @@ export function AmbassadorDashboard() {
                             )}
                           </div>
                           <div className="flex shrink-0 items-center gap-3">
-                            <span className="font-mono text-xs text-emerald-300">+{sub.points_awarded || 0} pts</span>
+                            <span className="font-mono text-xs text-emerald-300">+{sub.points_awarded || 0} GigBits</span>
                             <StatusBadge status={sub.status} />
                           </div>
                         </div>
@@ -681,7 +681,7 @@ export function AmbassadorDashboard() {
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
                             <h3 className="font-display text-base font-semibold text-white">{r.title}</h3>
-                            <StatusBadge status={unlocked ? 'approved' : 'pending'} label={unlocked ? 'Unlocked' : `${r.points_required} pts`} />
+                            <StatusBadge status={unlocked ? 'approved' : 'pending'} label={unlocked ? 'Unlocked' : `${r.points_required} GigBits`} />
                           </div>
                           <p className="mt-1 text-sm text-ink-300">{r.description}</p>
                           <p className="mt-2 text-xs text-ink-400">
@@ -715,7 +715,7 @@ export function AmbassadorDashboard() {
                       <th className="pb-3">Rank</th>
                       <th className="pb-3">Ambassador</th>
                       <th className="pb-3">College</th>
-                      <th className="pb-3 text-right">Points</th>
+                      <th className="pb-3 text-right">GigBits</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/[0.05]">

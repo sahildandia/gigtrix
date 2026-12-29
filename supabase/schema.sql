@@ -509,7 +509,7 @@ insert into public.opportunities (title, organization, category, mode, stipend_o
 on conflict do nothing;
 
 insert into public.announcements (title, body, audience, priority) values
-  ('Welcome to the 2026–27 GigTrix Dashboard!', 'All Campus Ambassadors can now track verified referrals, submit weekly task proofs, and download official certificates directly from this portal.', 'all', 'important'),
+  ('Welcome to the 2027–28 GigTrix Dashboard!', 'All Campus Ambassadors can now track verified referrals, submit weekly task proofs, and download official certificates directly from this portal.', 'all', 'important'),
   ('Week 1 Task Deadline Extended', 'You now have 3 extra days to upload proof for the Campus Drive Poster task. Make sure your screenshot shows timestamps clearly.', 'ambassadors', 'normal'),
   ('New Internships & Buildathon Added', 'Check out the Opportunities tab to bookmark and apply to the latest Razorpay internship and the ₹5L Smart India Buildathon.', 'students', 'normal')
 on conflict do nothing;

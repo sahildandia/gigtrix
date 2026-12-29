@@ -188,7 +188,7 @@ export function AmbassadorPage() {
                       </div>
                     </div>
                     <span className="rounded-full border border-electric-400/30 bg-electric-500/10 px-2.5 py-1 font-mono text-[0.65rem] font-medium text-electric-300">
-                      2026–27
+                      2027–28
                     </span>
                   </div>
 
