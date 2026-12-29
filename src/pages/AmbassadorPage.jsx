@@ -79,9 +79,9 @@ export function AmbassadorPage() {
   }
 
   return (
-    <main className="bg-ink-950 pt-16 lg:pt-20">
+    <main className="overflow-x-clip bg-ink-950 pt-16 lg:pt-20">
       {/* ======================== HERO & PASS PREVIEW ======================== */}
-      <section className="relative overflow-hidden bg-ink-950 py-14 text-white sm:py-20 lg:py-24">
+      <section className="relative overflow-hidden bg-ink-950 py-12 text-white sm:py-20 lg:py-24">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-40" />
         <div
           aria-hidden
@@ -93,13 +93,13 @@ export function AmbassadorPage() {
         />
 
         <Container className="relative">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
             {/* Left column */}
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <Reveal>
                 <span
                   className={cn(
-                    'inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[0.7rem] font-medium tracking-[0.14em] uppercase',
+                    'inline-flex max-w-full items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[0.65rem] font-medium tracking-[0.1em] uppercase sm:px-3.5 sm:text-[0.7rem] sm:tracking-[0.14em]',
                     isOpen
                       ? 'border-electric-400/30 bg-electric-500/10 text-electric-300'
                       : 'border-amber-400/30 bg-amber-500/10 text-amber-300',
@@ -107,25 +107,27 @@ export function AmbassadorPage() {
                 >
                   <span
                     className={cn(
-                      'size-2 rounded-full',
+                      'size-2 shrink-0 rounded-full',
                       isOpen ? 'animate-pulse bg-electric-400' : 'bg-amber-400',
                     )}
                   />
-                  {isOpen
-                    ? `Applications Open • ${ambassador.cohortLabel}`
-                    : 'Applications Paused • Next Cohort Soon'}
+                  <span className="truncate">
+                    {isOpen
+                      ? `Applications Open • ${ambassador.cohortLabel}`
+                      : 'Applications Paused • Next Cohort Soon'}
+                  </span>
                 </span>
               </Reveal>
 
               <Reveal delay={0.08}>
-                <h1 className="mt-6 text-[2.3rem] leading-[1.06] font-semibold tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
+                <h1 className="mt-5 text-[1.9rem] leading-[1.08] font-semibold tracking-[-0.03em] text-white sm:mt-6 sm:text-5xl lg:text-6xl">
                   Become a GigTrix{' '}
                   <span className="text-gradient">Campus Ambassador</span>
                 </h1>
               </Reveal>
 
               <Reveal delay={0.14}>
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-300 sm:text-lg">
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-300 sm:mt-5 sm:text-lg">
                   Represent GigTrix at your college, build a thriving student tech community, gain
                   real-world leadership experience, and help peers discover hackathons, workshops,
                   and career opportunities.
@@ -167,47 +169,47 @@ export function AmbassadorPage() {
             </div>
 
             {/* Right column — Credential Pass Preview */}
-            <Reveal delay={0.16} className="lg:col-span-5">
-              <div className="relative mx-auto max-w-md">
+            <Reveal delay={0.16} className="min-w-0 lg:col-span-5">
+              <div className="relative mx-auto w-full max-w-md pt-3 pb-3">
                 {/* Floating top-right chip */}
-                <div className="absolute -top-4 right-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-plasma-400/30 bg-ink-900/95 px-3 py-1 font-mono text-[0.65rem] font-medium tracking-wider text-plasma-300 uppercase shadow-glow backdrop-blur">
-                  <Sparkles className="size-3" /> Ambassador Spotlight
+                <div className="absolute top-0 right-2 z-10 inline-flex items-center gap-1.5 rounded-full border border-plasma-400/30 bg-ink-900/95 px-2.5 py-1 font-mono text-[0.6rem] font-medium tracking-wider text-plasma-300 uppercase shadow-glow backdrop-blur sm:right-3 sm:px-3 sm:text-[0.65rem]">
+                  <Sparkles className="size-3 shrink-0" /> Ambassador Spotlight
                 </div>
 
-                <SpotlightCard className="border-gradient glass rounded-3xl p-6 shadow-glow-lg sm:p-7">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <LogoMark className="size-10 shrink-0" />
-                      <div>
-                        <p className="font-mono text-[0.62rem] tracking-[0.18em] text-ink-400 uppercase">
+                <SpotlightCard className="border-gradient glass w-full rounded-3xl p-4 shadow-glow-lg sm:p-7">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                      <LogoMark className="size-9 shrink-0 sm:size-10" />
+                      <div className="min-w-0">
+                        <p className="truncate font-mono text-[0.58rem] tracking-[0.14em] text-ink-400 uppercase sm:text-[0.62rem] sm:tracking-[0.18em]">
                           Official Credential
                         </p>
-                        <p className="font-display text-sm font-semibold text-white">
+                        <p className="truncate font-display text-xs font-semibold text-white sm:text-sm">
                           Campus Ambassador Pass
                         </p>
                       </div>
                     </div>
-                    <span className="rounded-full border border-electric-400/30 bg-electric-500/10 px-2.5 py-1 font-mono text-[0.65rem] font-medium text-electric-300">
+                    <span className="shrink-0 rounded-full border border-electric-400/30 bg-electric-500/10 px-2 py-0.5 font-mono text-[0.6rem] font-medium text-electric-300 sm:px-2.5 sm:py-1 sm:text-[0.65rem]">
                       2027–28
                     </span>
                   </div>
 
-                  <div className="mt-6 flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4">
-                    <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand text-white shadow-glow">
-                      <ShieldCheck className="size-6" />
+                  <div className="mt-5 flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3.5 sm:mt-6 sm:gap-4 sm:p-4">
+                    <div className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand text-white shadow-glow sm:size-12">
+                      <ShieldCheck className="size-5 sm:size-6" />
                     </div>
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <p className="truncate font-display text-base font-semibold text-white">
+                        <p className="truncate font-display text-sm font-semibold text-white sm:text-base">
                           Verified Campus Lead
                         </p>
                         <BadgeCheck className="size-4 shrink-0 text-electric-400" />
                       </div>
-                      <p className="truncate text-xs text-ink-400">
+                      <p className="truncate text-[0.7rem] text-ink-400 sm:text-xs">
                         Student Leadership Circle · Partner Campus
                       </p>
-                      <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[0.65rem] font-medium text-emerald-300 ring-1 ring-emerald-500/20">
-                        <span className="size-1.5 rounded-full bg-emerald-400" />
+                      <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[0.6rem] font-medium text-emerald-300 ring-1 ring-emerald-500/20 sm:text-[0.65rem]">
+                        <span className="size-1.5 shrink-0 rounded-full bg-emerald-400" />
                         Active Ambassador Status
                       </span>
                     </div>
@@ -215,9 +217,9 @@ export function AmbassadorPage() {
 
                   {/* Milestone progress */}
                   <div className="mt-5">
-                    <div className="flex items-center justify-between text-xs">
+                    <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="text-ink-400">Monthly Milestone</span>
-                      <span className="font-mono font-medium text-emerald-300">
+                      <span className="shrink-0 font-mono text-[0.7rem] font-medium text-emerald-300 sm:text-xs">
                         {ambassador.monthlyTarget.referrals} / {ambassador.monthlyTarget.referrals} Unlocked
                       </span>
                     </div>
@@ -227,7 +229,7 @@ export function AmbassadorPage() {
                   </div>
 
                   {/* Mini perks */}
-                  <div className="mt-6 grid grid-cols-3 gap-2.5">
+                  <div className="mt-5 grid grid-cols-3 gap-2 sm:mt-6 sm:gap-2.5">
                     {[
                       { label: 'Certificate', icon: 'fileBadge', cls: 'text-electric-300 bg-electric-500/10 border-electric-400/20' },
                       { label: 'LOR Access', icon: 'fileText', cls: 'text-plasma-300 bg-plasma-500/10 border-plasma-400/20' },
@@ -235,18 +237,18 @@ export function AmbassadorPage() {
                     ].map((perk) => (
                       <div
                         key={perk.label}
-                        className={cn('flex flex-col items-center gap-1.5 rounded-2xl border px-2 py-3 text-center', perk.cls)}
+                        className={cn('flex min-w-0 flex-col items-center gap-1.5 rounded-2xl border px-1.5 py-2.5 text-center sm:px-2 sm:py-3', perk.cls)}
                       >
-                        <AmbassadorIcon name={perk.icon} className="size-4" />
-                        <span className="text-[0.7rem] font-medium text-white">{perk.label}</span>
+                        <AmbassadorIcon name={perk.icon} className="size-4 shrink-0" />
+                        <span className="truncate text-[0.65rem] font-medium text-white sm:text-[0.7rem]">{perk.label}</span>
                       </div>
                     ))}
                   </div>
                 </SpotlightCard>
 
                 {/* Floating bottom-left pill */}
-                <div className="absolute -bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-ink-900/95 px-3 py-1 font-mono text-[0.65rem] text-ink-300 shadow-lg backdrop-blur">
-                  <BadgeCheck className="size-3.5 text-electric-400" /> Shareable Verified Profile
+                <div className="absolute bottom-0 left-2 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-ink-900/95 px-2.5 py-1 font-mono text-[0.6rem] text-ink-300 shadow-lg backdrop-blur sm:left-3 sm:px-3 sm:text-[0.65rem]">
+                  <BadgeCheck className="size-3.5 shrink-0 text-electric-400" /> Shareable Verified Profile
                 </div>
               </div>
             </Reveal>
