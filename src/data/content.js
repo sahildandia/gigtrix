@@ -357,7 +357,7 @@ export const ambassador = {
   ],
   steps: [
     { step: '01', title: 'Read Role & Rewards', text: 'Visit the Ambassador page to explore responsibilities, rules, and perks.' },
-    { step: '02', title: 'Sign In', text: 'Continue with Google or your GigTrix account to start your application.' },
+    { step: '02', title: 'Sign In', text: 'Sign in with your GigTrix account to start your application.' },
     { step: '03', title: 'Fill Application', text: 'Enter your name, college, year, phone, LinkedIn/Instagram, and reason for joining.' },
     { step: '04', title: 'Status: Pending', text: 'Your application status instantly updates to Pending for review.' },
     { step: '05', title: 'Admin Review', text: 'The GigTrix admin team reviews and approves or rejects your application.' },

@@ -36,23 +36,11 @@ function validate(v) {
   return err
 }
 
-function GoogleIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-4 shrink-0" aria-hidden="true">
-      <path d="M22.5 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-7.9Z" fill="#4285F4" />
-      <path d="M12 23c3 0 5.5-1 7.3-2.7l-3.5-2.7c-1 .7-2.2 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9A11 11 0 0 0 12 23Z" fill="#34A853" />
-      <path d="M5.7 14.1a6.6 6.6 0 0 1 0-4.2V7H2a11 11 0 0 0 0 10l3.7-2.9Z" fill="#FBBC05" />
-      <path d="M12 5.3c1.6 0 3.1.6 4.2 1.6l3.2-3.2A10.6 10.6 0 0 0 12 1 11 11 0 0 0 2 7l3.7 2.9C6.6 7.3 9.1 5.3 12 5.3Z" fill="#EA4335" />
-    </svg>
-  )
-}
-
 export function AmbassadorForm() {
   const { user, profile, loading: authLoading } = useAuth()
   const [existingApp, setExistingApp] = useState(null)
   const [checkingApp, setCheckingApp] = useState(false)
   const [copied, setCopied] = useState(false)
-  const [oauthError, setOauthError] = useState('')
   const [reapplying, setReapplying] = useState(false)
 
   const [form, setForm] = useState({
@@ -109,23 +97,6 @@ export function AmbassadorForm() {
       cancelled = true
     }
   }, [user, status])
-
-  const handleGoogleSignIn = async () => {
-    setOauthError('')
-    if (!isSupabaseConfigured || !supabase) {
-      setOauthError('Authentication service is not configured.')
-      return
-    }
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: `${window.location.origin}/ambassador#apply`,
-      },
-    })
-    if (error) {
-      setOauthError(error.message || 'Google sign-in is not enabled yet. Please sign in with email.')
-    }
-  }
 
   const copyCode = async () => {
     if (!profile?.referral_code) return
@@ -226,19 +197,11 @@ export function AmbassadorForm() {
                   Sign in to Apply
                 </h3>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-600">
-                  Sign in with Google or your GigTrix account so you can submit your application,
-                  track its status, and unlock your Ambassador Dashboard once approved.
+                  Sign in with your GigTrix account so you can submit your application, track its
+                  status, and unlock your Ambassador Dashboard once approved.
                 </p>
 
                 <div className="mx-auto mt-7 flex max-w-sm flex-col gap-3">
-                  <button
-                    type="button"
-                    onClick={handleGoogleSignIn}
-                    className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full border border-ink-950/15 bg-white px-5 text-sm font-semibold text-ink-900 shadow-xs transition hover:border-ink-950/25 hover:bg-mist-50"
-                  >
-                    <GoogleIcon />
-                    Continue with Google
-                  </button>
                   <Link
                     to="/login"
                     className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink-950 px-5 text-sm font-semibold text-white transition hover:bg-ink-800"
@@ -247,12 +210,6 @@ export function AmbassadorForm() {
                     <ArrowRight className="size-4" />
                   </Link>
                 </div>
-
-                {oauthError && (
-                  <p className="mx-auto mt-4 max-w-md rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-800">
-                    {oauthError}
-                  </p>
-                )}
               </div>
             ) : isAmbassador ? (
               <div className="py-6 text-center">
