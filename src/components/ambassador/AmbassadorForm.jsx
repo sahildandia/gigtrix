@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowRight,
   BadgeCheck,
@@ -8,11 +9,15 @@ import {
   CircleCheck,
   Clock,
   Copy,
+  ExternalLink,
+  FileText,
   LoaderCircle,
   LogIn,
   Send,
+  X,
   XCircle,
 } from 'lucide-react'
+import { AmbassadorAgreementContent } from './AmbassadorAgreementContent'
 import { ambassador } from '../../data/content'
 import { useAuth } from '../../context/AuthContext'
 import { isSupabaseConfigured, supabase } from '../../lib/supabase'
@@ -24,7 +29,7 @@ import { SectionHeading } from '../ui/SectionHeading'
 const inputCls =
   'w-full rounded-xl border bg-white px-4 py-3 text-sm text-ink-950 placeholder:text-ink-400 outline-none transition focus:border-electric-500 focus:ring-2 focus:ring-electric-500/20'
 
-function validate(v) {
+function validate(v, agreed) {
   const err = {}
   if (v.name.trim().length < 2) err.name = 'Enter your full name.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) err.email = 'Enter a valid email.'
@@ -33,6 +38,7 @@ function validate(v) {
   if (v.course_year.trim().length < 2) err.course_year = 'e.g. B.Tech CSE, 2nd Year'
   if (v.city.trim().length < 2) err.city = 'Enter your city.'
   if (v.motivation.trim().length < 20) err.motivation = 'Share at least 20 characters about why you want to join.'
+  if (!agreed) err.agreed = 'Please read and accept the Campus Ambassador Agreement to submit your application.'
   return err
 }
 
@@ -42,6 +48,22 @@ export function AmbassadorForm() {
   const [checkingApp, setCheckingApp] = useState(false)
   const [copied, setCopied] = useState(false)
   const [reapplying, setReapplying] = useState(false)
+  const [agreed, setAgreed] = useState(false)
+  const [termsOpen, setTermsOpen] = useState(false)
+
+  // Close modal on Escape and lock background scroll while open
+  useEffect(() => {
+    if (!termsOpen) return
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key === 'Escape') setTermsOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [termsOpen])
 
   const [form, setForm] = useState({
     name: '',
@@ -118,7 +140,7 @@ export function AmbassadorForm() {
 
   const onSubmit = async (e) => {
     e.preventDefault()
-    const nextErrors = validate(form)
+    const nextErrors = validate(form, agreed)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
@@ -454,6 +476,70 @@ export function AmbassadorForm() {
                   {errors.motivation && <p className="mt-1 text-xs text-rose-600">{errors.motivation}</p>}
                 </div>
 
+                {/* Required Terms & Conditions acceptance */}
+                <div
+                  className={cn(
+                    'rounded-2xl border p-4 transition-colors',
+                    errors.agreed
+                      ? 'border-rose-300 bg-rose-50/70'
+                      : agreed
+                        ? 'border-emerald-300 bg-emerald-50/60'
+                        : 'border-ink-950/10 bg-white',
+                  )}
+                >
+                  <div className="flex items-start gap-3">
+                    <input
+                      id="amb-agree"
+                      type="checkbox"
+                      checked={agreed}
+                      onChange={(e) => {
+                        setAgreed(e.target.checked)
+                        if (errors.agreed) {
+                          setErrors((p) => {
+                            const next = { ...p }
+                            delete next.agreed
+                            return next
+                          })
+                        }
+                      }}
+                      className="mt-1 size-4 shrink-0 cursor-pointer rounded accent-electric-600"
+                    />
+                    <label htmlFor="amb-agree" className="text-xs leading-relaxed text-ink-700 sm:text-[0.82rem]">
+                      I have read and understood the{' '}
+                      <button
+                        type="button"
+                        onClick={() => setTermsOpen(true)}
+                        className="font-semibold text-electric-600 underline underline-offset-2 transition hover:text-electric-700"
+                      >
+                        GIGTRIX Campus Ambassador Agreement (2027–28 Cohort)
+                      </button>
+                      , including the Code of Conduct, Duplicate Entries &amp; Fraud Prevention Policy,
+                      Brand Misuse Policy, Suspension/Termination Policy, and Declaration (Section 21).
+                      I confirm all details provided above are accurate. *
+                    </label>
+                  </div>
+                  <div className="mt-3 flex flex-wrap items-center gap-3 pl-7">
+                    <button
+                      type="button"
+                      onClick={() => setTermsOpen(true)}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-mist-100 px-3 py-1 text-[0.72rem] font-semibold text-ink-800 transition hover:bg-electric-500/10 hover:text-electric-700"
+                    >
+                      <FileText className="size-3.5" />
+                      Read Full Agreement
+                    </button>
+                    <Link
+                      to="/ambassador-terms"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[0.72rem] font-medium text-ink-500 transition hover:text-ink-900"
+                    >
+                      Open in new tab
+                      <ExternalLink className="size-3" />
+                    </Link>
+                  </div>
+                  {errors.agreed && <p className="mt-2 pl-7 text-xs text-rose-600">{errors.agreed}</p>}
+                </div>
+
                 {status === 'error' && (
                   <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
                     <CircleAlert className="mt-0.5 size-4 shrink-0" />
@@ -484,6 +570,91 @@ export function AmbassadorForm() {
           </div>
         </div>
       </Container>
+
+      {/* Scrollable Ambassador Agreement Modal */}
+      <AnimatePresence>
+        {termsOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-ink-950/75 p-3 backdrop-blur-sm sm:p-6"
+            onClick={() => setTermsOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="agreement-modal-title"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 16 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="flex max-h-[88dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl"
+            >
+              <div className="flex items-center justify-between gap-4 border-b border-ink-950/10 px-5 py-4 sm:px-7">
+                <div className="min-w-0">
+                  <p className="font-mono text-[0.65rem] font-semibold tracking-[0.18em] text-electric-600 uppercase">
+                    2027–28 Cohort · Pan India
+                  </p>
+                  <h2 id="agreement-modal-title" className="truncate font-display text-lg font-bold text-ink-950">
+                    Campus Ambassador Agreement
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setTermsOpen(false)}
+                  aria-label="Close agreement"
+                  className="grid size-9 shrink-0 place-items-center rounded-full border border-ink-950/10 text-ink-600 transition hover:bg-mist-100 hover:text-ink-950"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-7">
+                <AmbassadorAgreementContent />
+              </div>
+
+              <div className="flex flex-col-reverse items-stretch justify-between gap-2.5 border-t border-ink-950/10 bg-mist-50 px-5 py-4 sm:flex-row sm:items-center sm:px-7">
+                <Link
+                  to="/ambassador-terms"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-ink-600 transition hover:text-ink-950"
+                >
+                  Open printable page <ExternalLink className="size-3.5" />
+                </Link>
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={() => setTermsOpen(false)}
+                    className="h-10 rounded-full border border-ink-950/15 bg-white px-5 text-sm font-medium text-ink-800 transition hover:bg-mist-100"
+                  >
+                    Close
+                  </button>
+                  <Button
+                    size="sm"
+                    className="h-10 px-6"
+                    onClick={() => {
+                      setAgreed(true)
+                      if (errors.agreed) {
+                        setErrors((p) => {
+                          const next = { ...p }
+                          delete next.agreed
+                          return next
+                        })
+                      }
+                      setTermsOpen(false)
+                    }}
+                  >
+                    <Check className="size-4" />I Accept the Agreement
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }

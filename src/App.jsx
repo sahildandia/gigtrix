@@ -20,6 +20,7 @@ import {
   PartnershipsPage,
 } from './pages/SectionPages'
 import { Privacy, Terms } from './pages/Legal'
+import { AmbassadorTermsPage } from './pages/AmbassadorTermsPage'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -94,6 +95,7 @@ function AppLayout() {
         <Route path="/events" element={<EventsPage />} />
         <Route path="/community" element={<CommunityPage />} />
         <Route path="/ambassador" element={<AmbassadorPage />} />
+        <Route path="/ambassador-terms" element={<AmbassadorTermsPage />} />
         <Route path="/partnerships" element={<PartnershipsPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy" element={<Privacy />} />
