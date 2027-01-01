@@ -21,6 +21,7 @@ import {
 } from './pages/SectionPages'
 import { Privacy, Terms } from './pages/Legal'
 import { AmbassadorTermsPage } from './pages/AmbassadorTermsPage'
+import { OnboardingDashboard } from './pages/OnboardingDashboard'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -82,7 +83,7 @@ function ProtectedRoute({ allowedRoles, children }) {
 
 function AppLayout() {
   const { pathname } = useLocation()
-  const isDashboard = pathname.startsWith('/dashboard')
+  const isDashboard = pathname.startsWith('/dashboard') || pathname.startsWith('/onboarding')
 
   return (
     <>
@@ -96,6 +97,7 @@ function AppLayout() {
         <Route path="/community" element={<CommunityPage />} />
         <Route path="/ambassador" element={<AmbassadorPage />} />
         <Route path="/ambassador-terms" element={<AmbassadorTermsPage />} />
+        <Route path="/onboarding" element={<OnboardingDashboard />} />
         <Route path="/partnerships" element={<PartnershipsPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy" element={<Privacy />} />

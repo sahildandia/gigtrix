@@ -192,16 +192,16 @@ export const team = [
   },
   {
     name: 'Princy Soni',
-    role: 'Co-Founder',
-    bio: 'Co-Founder of GigTrix — driving community initiatives, events, and collaborative experiences for emerging tech creators.',
+    role: 'Founder',
+    bio: 'Founder of GigTrix — driving community initiatives, events, and collaborative experiences for emerging tech creators.',
     photo: '/team/member-1.jpg',
     linkedin: 'https://www.linkedin.com/in/princy-soni-623826430',
     isPlaceholder: false,
   },
   {
     name: 'Bhumi Bhavsar',
-    role: 'Co-Founder',
-    bio: 'Co-Founder of GigTrix — building partnerships, programs, and a welcoming ecosystem where students learn and grow together.',
+    role: 'Founder',
+    bio: 'Founder of GigTrix — building partnerships, programs, and a welcoming ecosystem where students learn and grow together.',
     photo: '/team/member-2.jpg',
     linkedin: 'https://www.linkedin.com/in/bhumi-bhavsar-005433379',
     isPlaceholder: false,
@@ -231,6 +231,12 @@ export const ambassador = {
   /** Paste a Google Form / Luma / Typeform URL to open directly, or leave '' to use /contact. */
   applyUrl: '',
   cohortLabel: '2027–28 Cohort',
+  /** Paste the live Unstop quiz link here so applicants can open it directly from Onboarding Task 1. */
+  unstopQuizUrl: 'https://unstop.com/competitions/1902800/register',
+  onboardingTasks: {
+    quizReferralsTarget: 10,
+    communityMembersTarget: 30,
+  },
   duration: '6 Months',
   weeklyHours: '2–3 hrs / week',
   monthlyTarget: {

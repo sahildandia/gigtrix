@@ -772,6 +772,150 @@ export function AdminDashboard({ initialMode = 'students' }) {
                         {inspectedApp.motivation || '—'}
                       </p>
                     </div>
+
+                    {/* Onboarding Tasks Verification */}
+                    <div className="mt-5 border-t border-white/[0.07] pt-5">
+                      <p className="font-mono text-[0.68rem] font-semibold tracking-wider text-electric-300 uppercase">
+                        Mandatory Onboarding Task Proofs
+                      </p>
+                      <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                        {/* Task 1 */}
+                        <div className="rounded-2xl border border-white/[0.08] bg-ink-950/60 p-4">
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="text-sm font-semibold text-white">
+                              Task 1: Unstop Quiz (10 Referrals)
+                            </p>
+                            <span
+                              className={`rounded-full px-2 py-0.5 font-mono text-[0.6rem] uppercase ${
+                                inspectedApp.task1_proof_url
+                                  ? 'bg-emerald-500/15 text-emerald-300'
+                                  : 'bg-amber-500/15 text-amber-300'
+                              }`}
+                            >
+                              {inspectedApp.task1_proof_url ? 'Proof uploaded' : 'Missing'}
+                            </span>
+                          </div>
+                          <p className="mt-2 font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">
+                            Unstop Referral ID / Link
+                          </p>
+                          <p className="mt-0.5 break-all text-sm text-ink-200">
+                            {inspectedApp.unstop_referral_id || 'Not provided'}
+                          </p>
+                          {inspectedApp.task1_proof_url && (
+                            <a
+                              href={inspectedApp.task1_proof_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group mt-3 block overflow-hidden rounded-xl border border-white/10"
+                            >
+                              <img
+                                src={inspectedApp.task1_proof_url}
+                                alt="Task 1 Unstop referral proof"
+                                className="h-44 w-full object-cover transition duration-300 group-hover:scale-105"
+                              />
+                              <span className="flex items-center justify-center gap-1.5 bg-white/[0.04] py-2 text-xs font-medium text-electric-300">
+                                Open Full Screenshot <ExternalLink className="size-3" />
+                              </span>
+                            </a>
+                          )}
+                        </div>
+
+                        {/* Task 2 */}
+                        <div className="rounded-2xl border border-white/[0.08] bg-ink-950/60 p-4">
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="text-sm font-semibold text-white">
+                              Task 2: College Community (30+ Students)
+                            </p>
+                            <span
+                              className={`rounded-full px-2 py-0.5 font-mono text-[0.6rem] uppercase ${
+                                inspectedApp.task2_proof_url
+                                  ? 'bg-emerald-500/15 text-emerald-300'
+                                  : 'bg-amber-500/15 text-amber-300'
+                              }`}
+                            >
+                              {inspectedApp.task2_proof_url ? 'Proof uploaded' : 'Missing'}
+                            </span>
+                          </div>
+                          <p className="mt-2 font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">
+                            Community Invite Link
+                          </p>
+                          {inspectedApp.community_invite_url ? (
+                            <a
+                              href={inspectedApp.community_invite_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-0.5 inline-flex items-center gap-1.5 break-all text-sm text-electric-300 hover:underline"
+                            >
+                              {inspectedApp.community_invite_url}
+                              <ExternalLink className="size-3.5 shrink-0" />
+                            </a>
+                          ) : (
+                            <p className="mt-0.5 text-sm text-ink-400">Not provided</p>
+                          )}
+                          {inspectedApp.task2_proof_url && (
+                            <a
+                              href={inspectedApp.task2_proof_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group mt-3 block overflow-hidden rounded-xl border border-white/10"
+                            >
+                              <img
+                                src={inspectedApp.task2_proof_url}
+                                alt="Task 2 college community proof"
+                                className="h-44 w-full object-cover transition duration-300 group-hover:scale-105"
+                              />
+                              <span className="flex items-center justify-center gap-1.5 bg-white/[0.04] py-2 text-xs font-medium text-electric-300">
+                                Open Full Screenshot <ExternalLink className="size-3" />
+                              </span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Tasks 3, 4, 5 */}
+                      <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                        {[
+                          { label: 'Task 3: Follow LinkedIn', key: 'task3_proof_url' },
+                          { label: 'Task 4: Follow Instagram', key: 'task4_proof_url' },
+                          { label: 'Task 5: Join WhatsApp Community', key: 'task5_proof_url' },
+                        ].map((t) => {
+                          const url = inspectedApp[t.key]
+                          return (
+                            <div key={t.key} className="rounded-2xl border border-white/[0.08] bg-ink-950/60 p-4">
+                              <div className="flex items-center justify-between gap-2">
+                                <p className="text-xs font-semibold text-white">{t.label}</p>
+                                <span
+                                  className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[0.58rem] uppercase ${
+                                    url ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'
+                                  }`}
+                                >
+                                  {url ? 'Done' : 'Missing'}
+                                </span>
+                              </div>
+                              {url ? (
+                                <a
+                                  href={url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="group mt-3 block overflow-hidden rounded-xl border border-white/10"
+                                >
+                                  <img
+                                    src={url}
+                                    alt={t.label}
+                                    className="h-32 w-full object-cover transition duration-300 group-hover:scale-105"
+                                  />
+                                  <span className="flex items-center justify-center gap-1 bg-white/[0.04] py-1.5 text-[0.7rem] font-medium text-electric-300">
+                                    Open <ExternalLink className="size-3" />
+                                  </span>
+                                </a>
+                              ) : (
+                                <p className="mt-3 text-xs text-ink-500">No screenshot uploaded yet.</p>
+                              )}
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </div>
                   </div>
                 </div>
               )
