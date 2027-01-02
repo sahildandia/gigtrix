@@ -13,6 +13,7 @@ import {
   FileText,
   KeyRound,
   LoaderCircle,
+  LogIn,
   Send,
   Trash2,
   Upload,
@@ -289,6 +290,28 @@ export function AmbassadorForm() {
               <div className="flex items-center justify-center py-12 text-ink-500">
                 <LoaderCircle className="mr-2.5 size-5 animate-spin text-electric-500" />
                 <span className="text-sm font-medium">Checking your status...</span>
+              </div>
+            ) : !user ? (
+              <div className="py-8 text-center">
+                <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-brand-soft text-electric-600 ring-1 ring-electric-500/15">
+                  <LogIn className="size-6" />
+                </span>
+                <h3 className="mt-5 font-display text-2xl font-semibold text-ink-950">
+                  Sign in to Access the Application Form
+                </h3>
+                <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-600">
+                  Please log in to your GigTrix student account first. Once signed in, you can
+                  submit your Campus Ambassador application and complete the 5 onboarding tasks.
+                </p>
+                <div className="mx-auto mt-7 flex max-w-sm flex-col gap-3">
+                  <Link
+                    to="/login"
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
+                  >
+                    Login to Dashboard
+                    <ArrowRight className="size-4" />
+                  </Link>
+                </div>
               </div>
             ) : isAmbassador ? (
               <div className="py-6 text-center">
