@@ -25,7 +25,7 @@ function LegalShell({ title, updated, children }) {
 
 export function Privacy() {
   return (
-    <LegalShell title="Privacy Policy" updated="Template — update before launch">
+    <LegalShell title="Privacy Policy" updated="January 2027">
       <section>
         <h2>1. Overview</h2>
         <p>
@@ -66,7 +66,7 @@ export function Privacy() {
 
 export function Terms() {
   return (
-    <LegalShell title="Terms & Conditions" updated="Template — update before launch">
+    <LegalShell title="Terms & Conditions" updated="January 2027">
       <section>
         <h2>1. Acceptance of Terms</h2>
         <p>
@@ -84,8 +84,8 @@ export function Terms() {
       <section>
         <h2>3. Events &amp; Opportunities</h2>
         <p>
-          Sample or demo listings may be displayed prior to official announcements. Details, dates and availability
-          for real events and partner opportunities are subject to change.
+          Details, dates, eligibility, and availability for community events, workshops, hackathons,
+          and partner opportunities are subject to change as programmes evolve.
         </p>
       </section>
       <section>

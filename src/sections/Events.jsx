@@ -106,7 +106,7 @@ function EventCard({ ev }) {
   )
 }
 
-export function Events() {
+export function Events({ index = '03', headingAs = 'h2' }) {
   const [active, setActive] = useState('all')
   const [events, setEvents] = useState([])
   const [loading, setLoading] = useState(isSupabaseConfigured)
@@ -170,7 +170,8 @@ export function Events() {
       <Container className="relative">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            index="03"
+            index={index}
+            as={headingAs}
             eyebrow="Events & Opportunities"
             title={
               <span id="events-title">

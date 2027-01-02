@@ -10,7 +10,7 @@ import { Reveal, rise, stagger } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { SpotlightCard } from '../components/ui/SpotlightCard'
 
-export function Partnerships() {
+export function Partnerships({ index = '05', headingAs = 'h2' }) {
   return (
     <section id="partnerships" aria-labelledby="partner-title" className="relative overflow-hidden bg-white py-16 text-ink-950 sm:py-24 lg:py-28">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-grid-light mask-fade-b opacity-50" />
@@ -19,7 +19,8 @@ export function Partnerships() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
           <SectionHeading
             className="lg:col-span-7"
-            index="05"
+            index={index}
+            as={headingAs}
             eyebrow="Partnerships"
             title={
               <span id="partner-title">

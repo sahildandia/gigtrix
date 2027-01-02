@@ -6,7 +6,7 @@ import { Reveal, rise, stagger } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { LogoMark } from '../components/ui/Logo'
 
-export function About() {
+export function About({ index = '01', headingAs = 'h2' }) {
   return (
     <section id="about" aria-labelledby="about-title" className="relative overflow-hidden bg-white py-16 text-ink-950 sm:py-24 lg:py-28">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] bg-grid-light mask-fade-b opacity-60" />
@@ -16,7 +16,8 @@ export function About() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <SectionHeading
-              index="01"
+              index={index}
+              as={headingAs}
               eyebrow="About GigTrix"
               title={
                 <span id="about-title">

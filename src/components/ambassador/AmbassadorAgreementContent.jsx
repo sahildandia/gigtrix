@@ -112,13 +112,13 @@ function SubHeading({ children }) {
 function SimpleTable({ headers, rows, rightLast = false }) {
   return (
     <div className="mt-3 overflow-x-auto rounded-xl border border-ink-950/10">
-      <table className="w-full min-w-[320px] border-collapse text-left text-xs sm:text-sm">
+      <table className="w-full border-collapse text-left text-xs sm:text-sm">
         <thead className="bg-ink-900 text-white">
           <tr>
             {headers.map((h, i) => (
               <th
                 key={h}
-                className={`px-3.5 py-2.5 font-semibold sm:px-4 ${
+                className={`px-3 py-2.5 font-semibold sm:px-4 ${
                   rightLast && i === headers.length - 1 ? 'text-right' : ''
                 }`}
               >
@@ -133,9 +133,9 @@ function SimpleTable({ headers, rows, rightLast = false }) {
               {row.map((cell, ci) => (
                 <td
                   key={ci}
-                  className={`px-3.5 py-2.5 align-top text-ink-700 sm:px-4 ${
+                  className={`break-words px-3 py-2.5 align-top text-ink-700 sm:px-4 ${
                     ci === 0 ? 'font-semibold text-ink-950' : ''
-                  } ${rightLast && ci === row.length - 1 ? 'text-right font-semibold text-ink-950' : ''}`}
+                  } ${rightLast && ci === row.length - 1 ? 'whitespace-nowrap text-right font-semibold text-ink-950' : ''}`}
                 >
                   {cell}
                 </td>

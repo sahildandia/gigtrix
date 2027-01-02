@@ -77,7 +77,7 @@ function MemberCard({ m }) {
   )
 }
 
-export function Team() {
+export function Team({ index = '06', headingAs = 'h2' }) {
   const hasPlaceholders = team.some((m) => m.isPlaceholder)
 
   return (
@@ -85,7 +85,8 @@ export function Team() {
       <div aria-hidden className="pointer-events-none absolute -right-40 bottom-0 size-[30rem] rounded-full bg-electric-400/[0.07] blur-[120px]" />
       <Container className="relative">
         <SectionHeading
-          index="06"
+          index={index}
+          as={headingAs}
           eyebrow="Our Team"
           align="center"
           title={

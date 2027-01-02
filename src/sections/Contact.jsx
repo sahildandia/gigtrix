@@ -68,7 +68,7 @@ function validate(data) {
 const fieldBase =
   'w-full rounded-xl border bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-ink-500 outline-none transition-all duration-300 focus:bg-white/[0.07] focus:ring-2 sm:rounded-2xl sm:text-[0.95rem]'
 
-export function Contact() {
+export function Contact({ index = '07', headingAs = 'h2' }) {
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | submitting | sent | mailto | error
@@ -173,7 +173,8 @@ export function Contact() {
           {/* Left column — contact details */}
           <div className="lg:col-span-5">
             <SectionHeading
-              index="07"
+              index={index}
+              as={headingAs}
               eyebrow="Contact Us"
               tone="dark"
               title={

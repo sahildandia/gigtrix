@@ -14,12 +14,12 @@ export function Home() {
       <Hero />
       <Marquee />
       <CompanyMarquee />
-      <Offerings />
-      <Events />
-      <Community />
-      <Partnerships />
-      <Team />
-      <Contact />
+      <Offerings index="01" />
+      <Events index="02" />
+      <Community index="03" />
+      <Partnerships index="04" />
+      <Team index="05" />
+      <Contact index="06" />
     </main>
   )
 }

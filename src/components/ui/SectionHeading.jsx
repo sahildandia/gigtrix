@@ -4,7 +4,7 @@ import { Reveal } from './Reveal'
 /**
  * Section heading with the GigTrix "index label" eyebrow, e.g.  ● 02 — What we offer
  */
-export function SectionHeading({ index, eyebrow, title, description, align = 'left', tone = 'light', className, children }) {
+export function SectionHeading({ index, eyebrow, title, description, align = 'left', tone = 'light', as: HeadingTag = 'h2', className, children }) {
   const dark = tone === 'dark'
   return (
     <div className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center', className)}>
@@ -14,14 +14,14 @@ export function SectionHeading({ index, eyebrow, title, description, align = 'le
         </Eyebrow>
       </Reveal>
       <Reveal delay={0.05}>
-        <h2
+        <HeadingTag
           className={cn(
             'mt-3.5 text-[1.75rem] leading-[1.14] font-semibold sm:mt-5 sm:text-5xl sm:leading-[1.08] lg:text-[3.3rem]',
             dark ? 'text-white' : 'text-ink-950',
           )}
         >
           {title}
-        </h2>
+        </HeadingTag>
       </Reveal>
       {description && (
         <Reveal delay={0.1}>

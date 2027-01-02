@@ -94,7 +94,7 @@ function CommunityGraph() {
   )
 }
 
-export function Community() {
+export function Community({ index = '04', headingAs = 'h2' }) {
   return (
     <section id="community" aria-labelledby="community-title" className="relative overflow-hidden bg-ink-950 py-16 sm:py-24 lg:py-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-40" />
@@ -104,7 +104,8 @@ export function Community() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <div>
             <SectionHeading
-              index="04"
+              index={index}
+              as={headingAs}
               eyebrow="Our Community"
               tone="dark"
               title={

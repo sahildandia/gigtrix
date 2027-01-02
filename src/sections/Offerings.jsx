@@ -8,7 +8,7 @@ import { rise, stagger } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { SpotlightCard } from '../components/ui/SpotlightCard'
 
-export function Offerings() {
+export function Offerings({ index = '02', headingAs = 'h2' }) {
   return (
     <section id="opportunities" aria-labelledby="offer-title" className="relative overflow-hidden bg-ink-950 py-16 sm:py-24 lg:py-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-radial opacity-40" />
@@ -17,7 +17,8 @@ export function Offerings() {
       <Container className="relative">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            index="02"
+            index={index}
+            as={headingAs}
             eyebrow="What we offer"
             tone="dark"
             title={

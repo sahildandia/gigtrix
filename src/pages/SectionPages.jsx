@@ -11,7 +11,7 @@ import { Team } from '../sections/Team'
 export function AboutPage() {
   return (
     <main className="bg-ink-950 pt-16 lg:pt-20">
-      <About />
+      <About headingAs="h1" />
       <Team />
     </main>
   )
@@ -20,7 +20,7 @@ export function AboutPage() {
 export function OpportunitiesPage() {
   return (
     <main className="bg-ink-950 pt-16 lg:pt-20">
-      <Offerings />
+      <Offerings headingAs="h1" />
     </main>
   )
 }
@@ -28,7 +28,7 @@ export function OpportunitiesPage() {
 export function EventsPage() {
   return (
     <main className="bg-ink-950 pt-16 lg:pt-20">
-      <Events />
+      <Events headingAs="h1" />
     </main>
   )
 }
@@ -36,7 +36,7 @@ export function EventsPage() {
 export function CommunityPage() {
   return (
     <main className="bg-ink-950 pt-16 lg:pt-20">
-      <Community />
+      <Community headingAs="h1" />
       <Marquee />
     </main>
   )
@@ -46,7 +46,7 @@ export function PartnershipsPage() {
   return (
     <main className="bg-ink-950 pt-16 lg:pt-20">
       <CompanyMarquee />
-      <Partnerships />
+      <Partnerships headingAs="h1" />
     </main>
   )
 }
@@ -54,7 +54,7 @@ export function PartnershipsPage() {
 export function ContactPage() {
   return (
     <main className="bg-ink-950 pt-16 lg:pt-20">
-      <Contact />
+      <Contact headingAs="h1" />
     </main>
   )
 }
