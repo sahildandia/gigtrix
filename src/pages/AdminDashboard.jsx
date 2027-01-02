@@ -824,7 +824,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                         <div className="rounded-2xl border border-white/[0.08] bg-ink-950/60 p-4">
                           <div className="flex items-center justify-between gap-2">
                             <p className="text-sm font-semibold text-white">
-                              Task 2: College Community (30+ Students)
+                              Task 2: Instagram Event Post
                             </p>
                             <span
                               className={`rounded-full px-2 py-0.5 font-mono text-[0.6rem] uppercase ${
@@ -837,16 +837,16 @@ export function AdminDashboard({ initialMode = 'students' }) {
                             </span>
                           </div>
                           <p className="mt-2 font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">
-                            Community Invite Link
+                            Instagram Post Link
                           </p>
-                          {inspectedApp.community_invite_url ? (
+                          {inspectedApp.event_post_url ? (
                             <a
-                              href={inspectedApp.community_invite_url}
+                              href={inspectedApp.event_post_url}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="mt-0.5 inline-flex items-center gap-1.5 break-all text-sm text-electric-300 hover:underline"
                             >
-                              {inspectedApp.community_invite_url}
+                              {inspectedApp.event_post_url}
                               <ExternalLink className="size-3.5 shrink-0" />
                             </a>
                           ) : (
@@ -861,7 +861,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                             >
                               <img
                                 src={inspectedApp.task2_proof_url}
-                                alt="Task 2 college community proof"
+                                alt="Task 2 Instagram event post proof"
                                 className="h-44 w-full object-cover transition duration-300 group-hover:scale-105"
                               />
                               <span className="flex items-center justify-center gap-1.5 bg-white/[0.04] py-2 text-xs font-medium text-electric-300">

@@ -131,6 +131,7 @@ create table if not exists public.ambassador_applications (
   unstop_referral_id text not null default '',
   task1_proof_url text not null default '',
   community_invite_url text not null default '',
+  event_post_url text not null default '',
   task2_proof_url text not null default '',
   task3_proof_url text not null default '',
   task4_proof_url text not null default '',

@@ -321,7 +321,7 @@ export function AmbassadorForm() {
                 <p className="mx-auto mt-2 max-w-lg text-sm text-ink-600">
                   Your next step is to open your <strong>Onboarding Dashboard</strong> and submit
                   proof for the <strong>5 mandatory onboarding tasks</strong> (Unstop Quiz 10
-                  referrals, College Community 30+ students, LinkedIn, Instagram &amp; WhatsApp).
+                  referrals, Event Post on Instagram, LinkedIn, Instagram &amp; WhatsApp).
                 </p>
 
                 {/* Auto-generated Credentials Box */}
@@ -425,7 +425,7 @@ export function AmbassadorForm() {
                 <p className="mx-auto mt-2 max-w-md text-sm text-ink-600">
                   {onboardingDone
                     ? `We received your onboarding task proofs for ${existingApp.college}. Our team will review and approve your dashboard shortly.`
-                    : `Open your Onboarding Dashboard to submit proof for all 5 tasks (Unstop Quiz, College Community, LinkedIn, Instagram & WhatsApp).`}
+                    : `Open your Onboarding Dashboard to submit proof for all 5 tasks (Unstop Quiz, Event Post, LinkedIn, Instagram & WhatsApp).`}
                 </p>
                 <div className="mt-6">
                   <Link

@@ -8,6 +8,7 @@ alter table public.ambassador_applications
   add column if not exists unstop_referral_id text not null default '',
   add column if not exists task1_proof_url text not null default '',
   add column if not exists community_invite_url text not null default '',
+  add column if not exists event_post_url text not null default '',
   add column if not exists task2_proof_url text not null default '',
   add column if not exists task3_proof_url text not null default '',
   add column if not exists task4_proof_url text not null default '',

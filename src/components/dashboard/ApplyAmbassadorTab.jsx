@@ -258,7 +258,7 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-300">
           {allDone
             ? `Submitted for ${existingApp.college} (${existingApp.year}). Our admin team is reviewing your proofs and will unlock your Ambassador Dashboard shortly.`
-            : `Submitted for ${existingApp.college} (${existingApp.year}). Complete all 5 onboarding tasks (Unstop Quiz, College Community, LinkedIn, Instagram & WhatsApp) to get approved.`}
+            : `Submitted for ${existingApp.college} (${existingApp.year}). Complete all 5 onboarding tasks (Unstop Quiz, Event Post, LinkedIn, Instagram & WhatsApp) to get approved.`}
         </p>
         <div className="mt-7">
           <Link
