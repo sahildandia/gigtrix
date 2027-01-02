@@ -445,32 +445,39 @@ export function AdminDashboard({ initialMode = 'students' }) {
       onTabChange={setActiveTab}
       onRefresh={loadAll}
       headerActions={
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           <div className="inline-flex rounded-xl border border-white/10 bg-ink-950/80 p-1">
             <button
               type="button"
               onClick={() => switchAdminMode('students')}
-              className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition sm:px-3 ${
+              className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-[0.72rem] font-medium transition sm:px-3 sm:py-1.5 sm:text-xs ${
                 adminMode === 'students'
                   ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-400/30'
                   : 'text-ink-400 hover:text-white'
               }`}
             >
-              Student Admin
+              <span className="sm:hidden">Students</span>
+              <span className="hidden sm:inline">Student Admin</span>
             </button>
             <button
               type="button"
               onClick={() => switchAdminMode('ambassadors')}
-              className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition sm:px-3 ${
+              className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-[0.72rem] font-medium transition sm:px-3 sm:py-1.5 sm:text-xs ${
                 adminMode === 'ambassadors'
                   ? 'bg-electric-500/20 text-electric-200 ring-1 ring-electric-400/30'
                   : 'text-ink-400 hover:text-white'
               }`}
             >
-              Ambassador Admin
+              <span className="sm:hidden">Ambassadors</span>
+              <span className="hidden sm:inline">Ambassador Admin</span>
             </button>
           </div>
-          <Button size="sm" onClick={handleExportExcel}>
+          <Button
+            size="sm"
+            onClick={handleExportExcel}
+            aria-label="Export Excel"
+            className="h-9 w-9 shrink-0 p-0 sm:w-auto sm:px-4"
+          >
             <FileSpreadsheet className="size-4" />
             <span className="hidden sm:inline">Export Excel</span>
           </Button>
@@ -514,50 +521,50 @@ export function AdminDashboard({ initialMode = 'students' }) {
                 />
               </div>
 
-              <div className="grid gap-6 lg:grid-cols-2">
-                <div className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
-                  <div className="flex items-center justify-between">
+              <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
+                <div className="min-w-0 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/90 p-4 sm:p-6">
+                  <div className="flex items-center justify-between gap-2">
                     <h3 className="font-display text-base font-semibold text-white">Action Required</h3>
                     <button
                       type="button"
                       onClick={() => setActiveTab('submissions')}
-                      className="text-xs font-medium text-electric-300 hover:underline"
+                      className="shrink-0 whitespace-nowrap text-xs font-medium text-electric-300 hover:underline"
                     >
                       Verify proofs →
                     </button>
                   </div>
                   <div className="mt-4 space-y-2.5 text-sm">
-                    <div className="flex items-center justify-between rounded-xl bg-white/[0.03] px-4 py-3">
-                      <span className="text-ink-300">Pending Ambassador Applications</span>
-                      <span className="font-mono font-semibold text-amber-300">{pendingApps.length}</span>
+                    <div className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.03] px-3.5 py-3 sm:px-4">
+                      <span className="min-w-0 text-ink-300">Pending Ambassador Applications</span>
+                      <span className="shrink-0 font-mono font-semibold text-amber-300">{pendingApps.length}</span>
                     </div>
-                    <div className="flex items-center justify-between rounded-xl bg-white/[0.03] px-4 py-3">
-                      <span className="text-ink-300">Pending Task Proof Submissions</span>
-                      <span className="font-mono font-semibold text-amber-300">{pendingSubs.length}</span>
+                    <div className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.03] px-3.5 py-3 sm:px-4">
+                      <span className="min-w-0 text-ink-300">Pending Task Proof Submissions</span>
+                      <span className="shrink-0 font-mono font-semibold text-amber-300">{pendingSubs.length}</span>
                     </div>
-                    <div className="flex items-center justify-between rounded-xl bg-white/[0.03] px-4 py-3">
-                      <span className="text-ink-300">Duplicate Referral Alerts</span>
-                      <span className="font-mono font-semibold text-rose-300">{duplicateEmails.size}</span>
+                    <div className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.03] px-3.5 py-3 sm:px-4">
+                      <span className="min-w-0 text-ink-300">Duplicate Referral Alerts</span>
+                      <span className="shrink-0 font-mono font-semibold text-rose-300">{duplicateEmails.size}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
-                  <div className="flex items-center justify-between">
+                <div className="min-w-0 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/90 p-4 sm:p-6">
+                  <div className="flex items-center justify-between gap-2">
                     <h3 className="font-display text-base font-semibold text-white">Top Colleges</h3>
                     <button
                       type="button"
                       onClick={() => setActiveTab('reports')}
-                      className="text-xs font-medium text-electric-300 hover:underline"
+                      className="shrink-0 whitespace-nowrap text-xs font-medium text-electric-300 hover:underline"
                     >
                       Full report →
                     </button>
                   </div>
                   <div className="mt-4 space-y-2.5 text-sm">
                     {collegeReports.slice(0, 4).map((c) => (
-                      <div key={c.college} className="flex items-center justify-between rounded-xl bg-white/[0.03] px-4 py-3">
-                        <span className="truncate font-medium text-white">{c.college}</span>
-                        <span className="font-mono text-xs text-electric-300">{c.totalPoints} GigBits</span>
+                      <div key={c.college} className="flex items-center justify-between gap-3 rounded-xl bg-white/[0.03] px-3.5 py-3 sm:px-4">
+                        <span className="min-w-0 flex-1 truncate font-medium text-white">{c.college}</span>
+                        <span className="shrink-0 whitespace-nowrap font-mono text-xs text-electric-300">{c.totalPoints} GigBits</span>
                       </div>
                     ))}
                   </div>
@@ -590,7 +597,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                 inquiries.map((inq) => {
                   const waDigits = String(inq.whatsapp || '').replace(/[^\d]/g, '')
                   return (
-                    <div key={inq.id} className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-5">
+                    <div key={inq.id} className="min-w-0 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/90 p-4 sm:p-5">
                       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
@@ -604,7 +611,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                               {String(inq.created_at || '').slice(0, 10)}
                             </span>
                           </div>
-                          <p className="mt-1.5 text-xs text-ink-300">
+                          <p className="mt-1.5 break-words text-xs text-ink-300">
                             <strong className="text-white">{inq.name}</strong> · {inq.email}
                             {inq.organization ? ` · ${inq.organization}` : ''}
                           </p>
@@ -1000,14 +1007,14 @@ export function AdminDashboard({ initialMode = 'students' }) {
                   <EmptyState icon={UserCheck} title="No applications yet" />
                 ) : (
                   applications.map((app) => (
-                    <div key={app.id} className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-5">
+                    <div key={app.id} className="min-w-0 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/90 p-4 sm:p-5">
                       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                        <div>
+                        <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <h3 className="font-display text-base font-semibold text-white">{app.full_name}</h3>
                             <StatusBadge status={app.status} />
                           </div>
-                          <p className="mt-1 text-xs text-ink-300">
+                          <p className="mt-1 break-words text-xs text-ink-300">
                             {app.email} · {app.college} · {app.year}
                           </p>
                           <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-400">{app.motivation}</p>
@@ -1075,7 +1082,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
           {/* ================= TASKS ================= */}
           {activeTab === 'tasks' && (
             <div className="space-y-6">
-              <form onSubmit={handleCreateTask} className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
+              <form onSubmit={handleCreateTask} className="min-w-0 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/90 p-4 sm:p-6">
                 <h2 className="font-display text-lg font-semibold text-white">Create Weekly Task</h2>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   <input
@@ -1159,14 +1166,14 @@ export function AdminDashboard({ initialMode = 'students' }) {
                   const task = tasks.find((t) => t.id === sub.task_id)
                   const amb = profiles.find((p) => p.id === sub.ambassador_id)
                   return (
-                    <div key={sub.id} className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-5">
+                    <div key={sub.id} className="min-w-0 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/90 p-4 sm:p-5">
                       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                        <div>
+                        <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <h3 className="font-display text-base font-semibold text-white">{task?.title || 'Task Proof'}</h3>
                             <StatusBadge status={sub.status} />
                           </div>
-                          <p className="mt-1 text-xs text-ink-300">
+                          <p className="mt-1 break-words text-xs text-ink-300">
                             By {amb?.full_name || 'Ambassador'} ({amb?.college || '—'}) · Reward: +{task?.points || 0} GigBits
                           </p>
                           <p className="mt-2 text-xs text-ink-400">{sub.proof_note}</p>
@@ -1201,7 +1208,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
 
           {/* ================= REFERRALS DUPLICATE CHECK ================= */}
           {activeTab === 'referrals' && (
-            <div className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
+            <div className="min-w-0 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/90 p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="font-display text-lg font-semibold text-white">Referral Verification &amp; Duplicate Check</h2>
@@ -1294,7 +1301,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
 
           {/* ================= POINTS & LEADERBOARD ================= */}
           {activeTab === 'leaderboard' && (
-            <div className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
+            <div className="min-w-0 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/90 p-4 sm:p-6">
               <h2 className="font-display text-lg font-semibold text-white">GigBits &amp; Leaderboard Control</h2>
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[580px] text-left text-sm">
@@ -1354,7 +1361,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
           {/* ================= OPPORTUNITIES CRUD ================= */}
           {activeTab === 'opportunities' && (
             <div className="space-y-6">
-              <form onSubmit={handleSaveOpportunity} className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
+              <form onSubmit={handleSaveOpportunity} className="min-w-0 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/90 p-4 sm:p-6">
                 <h2 className="font-display text-lg font-semibold text-white">
                   {editingOppId ? 'Edit Opportunity' : 'Add Opportunity'}
                 </h2>
@@ -1407,7 +1414,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
                         <img
                           src={oppForm.banner_url}
                           alt="Banner preview"
-                          className="h-32 w-60 object-cover"
+                          className="h-32 w-full max-w-60 object-cover"
                         />
                         <button
                           type="button"
@@ -1480,7 +1487,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
           {/* ================= CERTIFICATES ================= */}
           {activeTab === 'certificates' && (
             <div className="space-y-6">
-              <form onSubmit={handleIssueCert} className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
+              <form onSubmit={handleIssueCert} className="min-w-0 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/90 p-4 sm:p-6">
                 <h2 className="font-display text-lg font-semibold text-white">Issue New Certificate</h2>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <select value={certUserId} onChange={(e) => setCertUserId(e.target.value)} className="rounded-xl border border-white/10 bg-ink-950/70 px-3.5 py-2.5 text-sm text-white">
@@ -1507,8 +1514,8 @@ export function AdminDashboard({ initialMode = 'students' }) {
 
               <div className="grid gap-3 md:grid-cols-2">
                 {certificates.map((cert) => (
-                  <div key={cert.id} className="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-ink-900/80 p-4">
-                    <div>
+                  <div key={cert.id} className="flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-ink-900/80 p-4">
+                    <div className="min-w-0 flex-1 break-words">
                       <p className="font-display text-sm font-semibold text-white">{cert.recipient_name}</p>
                       <p className="text-xs text-ink-300">{cert.title}</p>
                       <p className="mt-0.5 font-mono text-[0.65rem] text-ink-500">{cert.certificate_code}</p>
@@ -1525,7 +1532,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
           {/* ================= ANNOUNCEMENTS ================= */}
           {activeTab === 'announcements' && (
             <div className="space-y-6">
-              <form onSubmit={handleCreateAnnouncement} className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
+              <form onSubmit={handleCreateAnnouncement} className="min-w-0 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/90 p-4 sm:p-6">
                 <h2 className="font-display text-lg font-semibold text-white">Publish Announcement</h2>
                 <div className="mt-4 grid gap-3 sm:grid-cols-3">
                   <input required type="text" placeholder="Title" value={annTitle} onChange={(e) => setAnnTitle(e.target.value)} className="rounded-xl border border-white/10 bg-ink-950/70 px-3.5 py-2.5 text-sm text-white sm:col-span-2" />
@@ -1547,8 +1554,8 @@ export function AdminDashboard({ initialMode = 'students' }) {
 
               <div className="space-y-3">
                 {announcements.map((a) => (
-                  <div key={a.id} className="flex items-start justify-between gap-3 rounded-2xl border border-white/[0.08] bg-ink-900/80 p-5">
-                    <div>
+                  <div key={a.id} className="flex min-w-0 items-start justify-between gap-3 rounded-2xl border border-white/[0.08] bg-ink-900/80 p-4 sm:p-5">
+                    <div className="min-w-0 flex-1 break-words">
                       <div className="flex items-center gap-2">
                         <p className="font-display text-sm font-semibold text-white">{a.title}</p>
                         <StatusBadge status={a.priority} />
@@ -1575,7 +1582,7 @@ export function AdminDashboard({ initialMode = 'students' }) {
 
           {/* ================= COLLEGE REPORTS & EXCEL EXPORT ================= */}
           {activeTab === 'reports' && (
-            <div className="rounded-3xl border border-white/[0.08] bg-ink-900/90 p-6">
+            <div className="min-w-0 overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-900/90 p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="font-display text-lg font-semibold text-white">College-wise Performance Report</h2>

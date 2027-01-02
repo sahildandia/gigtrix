@@ -247,7 +247,7 @@ export function DashboardShell({
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col overflow-x-clip">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-white/[0.07] bg-ink-950/85 px-4 py-3.5 backdrop-blur-xl sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5 border-b border-white/[0.07] bg-ink-950/85 px-3.5 py-3 backdrop-blur-xl sm:flex-nowrap sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -264,7 +264,7 @@ export function DashboardShell({
               {subtitle && <p className="hidden truncate text-xs text-ink-400 sm:block">{subtitle}</p>}
             </div>
           </div>
-          <div className="flex shrink-0 items-center gap-2">{headerActions}</div>
+          <div className="flex min-w-0 max-w-full shrink-0 items-center gap-2">{headerActions}</div>
         </header>
 
         {!isSupabaseConfigured && (
@@ -277,7 +277,7 @@ export function DashboardShell({
           </div>
         )}
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+        <main className="mx-auto w-full max-w-7xl min-w-0 flex-1 px-3.5 py-5 sm:px-6 sm:py-6 lg:px-8">{children}</main>
       </div>
     </div>
   )
