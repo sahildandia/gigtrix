@@ -364,7 +364,7 @@ export function AmbassadorForm() {
                 <p className="mx-auto mt-2 max-w-lg text-sm text-ink-600">
                   Your next step is to open your <strong>Onboarding Dashboard</strong> and submit
                   proof for the <strong>5 mandatory onboarding tasks within 5 days</strong> (Unstop
-                  Quiz 10 referrals, Event Post on Instagram, LinkedIn, Instagram &amp; WhatsApp) —
+                  Quiz 10 referrals, Event Post on LinkedIn, LinkedIn, Instagram &amp; WhatsApp) —
                   otherwise your application will be automatically rejected.
                 </p>
 

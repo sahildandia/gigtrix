@@ -287,12 +287,12 @@ export function OnboardingDashboard() {
       err.task1_proof = 'Upload a screenshot showing your 10+ Unstop quiz referrals.'
     }
     if (!eventPostUrl.trim()) {
-      err.event_post_url = 'Paste your Instagram event post link.'
+      err.event_post_url = 'Paste your LinkedIn event post link.'
     } else if (!/^https?:\/\/\S+$/i.test(eventPostUrl.trim())) {
       err.event_post_url = 'Enter a valid URL starting with https://'
     }
     if (!files[2] && !app?.task2_proof_url) {
-      err.task2_proof = 'Upload a screenshot of your Instagram post tagging @officialgigtrix.'
+      err.task2_proof = 'Upload a screenshot of your LinkedIn post tagging GigTrix.'
     }
     if (!files[3] && !app?.task3_proof_url) {
       err.task3_proof = 'Upload a screenshot showing you followed GigTrix on LinkedIn.'
@@ -681,11 +681,11 @@ export function OnboardingDashboard() {
                   </div>
                 </section>
 
-                {/* Task 2: Event Post on Instagram & Tag GigTrix */}
+                {/* Task 2: Event Post on LinkedIn & Tag GigTrix */}
                 <section className="glass rounded-3xl p-6 sm:p-7">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex items-start gap-3.5">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-fuchsia-500 to-electric-500 shadow-glow">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#0A66C2] to-electric-500 shadow-glow">
                         <Megaphone className="size-5 text-white" />
                       </span>
                       <div>
@@ -693,12 +693,12 @@ export function OnboardingDashboard() {
                           Onboarding Task 02
                         </p>
                         <h2 className="mt-0.5 font-display text-lg font-bold text-white sm:text-xl">
-                          Post Our Event on Instagram &amp; Tag GigTrix
+                          Post Our Event on LinkedIn &amp; Tag GigTrix
                         </h2>
                         <p className="mt-1.5 text-sm leading-relaxed text-ink-300">
-                          Create a post or reel about our upcoming GigTrix event, upload it on
-                          Instagram, and tag <strong className="text-white">@officialgigtrix</strong>.
-                          Paste your post link and upload a clear screenshot showing the tag.
+                          Create a post about our upcoming GigTrix event, upload it on LinkedIn, and
+                          tag <strong className="text-white">GigTrix</strong>. Paste your post link
+                          and upload a clear screenshot showing the tag.
                         </p>
                       </div>
                     </div>
@@ -714,12 +714,12 @@ export function OnboardingDashboard() {
                         </a>
                       )}
                       <a
-                        href={socialHref('instagram')}
+                        href={socialHref('linkedin')}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-2 text-xs font-semibold text-white transition hover:border-electric-400/50 hover:bg-white/[0.12]"
                       >
-                        Tag @officialgigtrix <ExternalLink className="size-3.5" />
+                        Tag GigTrix on LinkedIn <ExternalLink className="size-3.5" />
                       </a>
                     </div>
                   </div>
@@ -727,7 +727,7 @@ export function OnboardingDashboard() {
                   <div className="mt-6 grid gap-4 sm:grid-cols-2">
                     <div>
                       <label htmlFor="t2-post-url" className="mb-1.5 block text-xs font-semibold text-ink-300">
-                        Instagram Post / Reel Link *
+                        LinkedIn Post Link *
                       </label>
                       <input
                         id="t2-post-url"
@@ -743,7 +743,7 @@ export function OnboardingDashboard() {
                             })
                           }
                         }}
-                        placeholder="https://www.instagram.com/p/..."
+                        placeholder="https://www.linkedin.com/posts/..."
                         className={cn(inputCls, errors.event_post_url && 'border-rose-400/60')}
                       />
                       {errors.event_post_url && (
@@ -751,7 +751,7 @@ export function OnboardingDashboard() {
                       )}
                     </div>
                     <ProofUploader
-                      label="Proof Screenshot (Tagging @officialgigtrix) *"
+                      label="Proof Screenshot (Tagging GigTrix) *"
                       preview={previews[2]}
                       fileName={files[2]?.name}
                       error={errors.task2_proof}
