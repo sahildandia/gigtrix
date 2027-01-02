@@ -13,11 +13,14 @@ import {
   FileText,
   LoaderCircle,
   Send,
+  Trash2,
+  Upload,
   X,
   XCircle,
 } from 'lucide-react'
 import { AmbassadorAgreementContent } from '../ambassador/AmbassadorAgreementContent'
 import { ambassador } from '../../data/content'
+import { uploadAsset } from '../../lib/dataService'
 import { isSupabaseConfigured, supabase } from '../../lib/supabase'
 import { cn } from '../../lib/cn'
 import { Button } from '../ui/Button'
@@ -55,10 +58,12 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
     year: profile?.year || '',
     city: '',
     linkedin_url: profile?.linkedin_url || '',
+    portfolio_url: '',
     clubs: '',
     events_led: '',
     motivation: '',
   })
+  const [resumeFile, setResumeFile] = useState(null)
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
   const [serverError, setServerError] = useState('')
@@ -133,6 +138,17 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
     setSubmitting(true)
     setServerError('')
 
+    let uploadedResumeUrl = ''
+    if (resumeFile) {
+      try {
+        uploadedResumeUrl = await uploadAsset('proofs', `${profile.id}/resume`, resumeFile)
+      } catch (upErr) {
+        setSubmitting(false)
+        setServerError(upErr?.message || 'Could not upload resume. Please try again.')
+        return
+      }
+    }
+
     const { data, error } = await supabase
       .from('ambassador_applications')
       .insert({
@@ -144,6 +160,8 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
         year: form.year.trim(),
         city: form.city.trim(),
         linkedin_url: form.linkedin_url.trim() || '',
+        portfolio_url: form.portfolio_url.trim() || '',
+        resume_url: uploadedResumeUrl,
         clubs: form.clubs.trim(),
         events_led: form.events_led.trim(),
         motivation: form.motivation.trim(),
@@ -430,6 +448,68 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
             placeholder="https://www.linkedin.com/in/... or https://instagram.com/..."
             className={fieldCls}
           />
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="st-amb-portfolio" className="mb-1.5 block text-xs font-medium text-ink-300">
+              Portfolio / GitHub URL (optional)
+            </label>
+            <input
+              id="st-amb-portfolio"
+              type="url"
+              value={form.portfolio_url}
+              onChange={(e) => set('portfolio_url', e.target.value)}
+              placeholder="https://yourportfolio.com"
+              className={fieldCls}
+            />
+          </div>
+          <div>
+            <span className="mb-1.5 block text-xs font-medium text-ink-300">
+              Resume / CV (optional · PDF/DOC, max 5 MB)
+            </span>
+            {resumeFile ? (
+              <div className="flex h-[42px] items-center gap-2.5 rounded-xl border border-emerald-400/40 bg-emerald-500/10 px-3">
+                <FileText className="size-4 shrink-0 text-emerald-300" />
+                <span className="min-w-0 flex-1 truncate text-xs font-medium text-white">
+                  {resumeFile.name}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setResumeFile(null)}
+                  aria-label="Remove resume"
+                  className="grid size-7 shrink-0 place-items-center rounded-lg text-ink-300 transition hover:bg-rose-500/20 hover:text-rose-200"
+                >
+                  <Trash2 className="size-3.5" />
+                </button>
+              </div>
+            ) : (
+              <label className="flex h-[42px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 bg-ink-950/60 px-3 text-xs font-medium text-ink-300 transition hover:border-electric-400 hover:text-white">
+                <Upload className="size-4" /> Upload Resume
+                <input
+                  type="file"
+                  accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                  className="sr-only"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0]
+                    e.target.value = ''
+                    if (!f) return
+                    if (f.size > 5 * 1024 * 1024) {
+                      setErrors((p) => ({ ...p, resume: 'Resume must be smaller than 5 MB.' }))
+                      return
+                    }
+                    setResumeFile(f)
+                    setErrors((p) => {
+                      const n = { ...p }
+                      delete n.resume
+                      return n
+                    })
+                  }}
+                />
+              </label>
+            )}
+            {errors.resume && <p className="mt-1 text-xs text-rose-400">{errors.resume}</p>}
+          </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">

@@ -125,6 +125,8 @@ create table if not exists public.ambassador_applications (
   college text not null,
   year text not null,
   linkedin_url text not null default '',
+  portfolio_url text not null default '',
+  resume_url text not null default '',
   clubs text not null default '',
   events_led text not null default '',
   motivation text not null default '',

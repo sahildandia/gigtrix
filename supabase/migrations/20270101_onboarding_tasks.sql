@@ -13,6 +13,8 @@ alter table public.ambassador_applications
   add column if not exists task3_proof_url text not null default '',
   add column if not exists task4_proof_url text not null default '',
   add column if not exists task5_proof_url text not null default '',
+  add column if not exists portfolio_url text not null default '',
+  add column if not exists resume_url text not null default '',
   add column if not exists onboarding_submitted_at timestamptz;
 
 -- Allow signed-in applicants to submit/update their own onboarding task proofs

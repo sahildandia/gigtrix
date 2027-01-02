@@ -748,6 +748,43 @@ export function AdminDashboard({ initialMode = 'students' }) {
                     <div className="mt-5 grid gap-4 sm:grid-cols-2">
                       <div className="rounded-2xl border border-white/[0.06] bg-ink-950/60 p-4">
                         <p className="font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">
+                          Portfolio / GitHub
+                        </p>
+                        {inspectedApp.portfolio_url ? (
+                          <a
+                            href={inspectedApp.portfolio_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1.5 inline-flex items-center gap-1.5 break-all text-sm text-electric-300 hover:underline"
+                          >
+                            {inspectedApp.portfolio_url} <ExternalLink className="size-3.5 shrink-0" />
+                          </a>
+                        ) : (
+                          <p className="mt-1.5 text-sm text-ink-400">Not provided</p>
+                        )}
+                      </div>
+                      <div className="rounded-2xl border border-white/[0.06] bg-ink-950/60 p-4">
+                        <p className="font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">
+                          Resume / CV
+                        </p>
+                        {inspectedApp.resume_url ? (
+                          <a
+                            href={inspectedApp.resume_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg bg-electric-500/15 px-3 py-1.5 text-xs font-semibold text-electric-300 ring-1 ring-electric-400/30 transition hover:bg-electric-500/25"
+                          >
+                            View / Download Resume <ExternalLink className="size-3.5" />
+                          </a>
+                        ) : (
+                          <p className="mt-1.5 text-sm text-ink-400">Not provided</p>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                      <div className="rounded-2xl border border-white/[0.06] bg-ink-950/60 p-4">
+                        <p className="font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">
                           Clubs / Communities
                         </p>
                         <p className="mt-1.5 whitespace-pre-line text-sm text-ink-200">
