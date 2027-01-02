@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
 import {
+  AlertTriangle,
   ArrowLeft,
   BadgeCheck,
   Check,
@@ -17,11 +19,14 @@ import {
   Send,
   Trash2,
   Trophy,
+  X,
+  XCircle,
 } from 'lucide-react'
 import { ambassador } from '../data/content'
 import { site } from '../data/site'
 import { useAuth } from '../context/AuthContext'
 import { uploadAsset } from '../lib/dataService'
+import { expireOverdueApplications, getDeadlineStatus } from '../lib/onboardingDeadline'
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
 import { cn } from '../lib/cn'
 import { Button } from '../components/ui/Button'
@@ -137,8 +142,34 @@ export function OnboardingDashboard() {
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | submitting | saved | error
   const [serverError, setServerError] = useState('')
+  const [nowMs, setNowMs] = useState(() => Date.now())
+  const [showDeadlinePopup, setShowDeadlinePopup] = useState(false)
+  const [popupDismissed, setPopupDismissed] = useState(false)
 
-  // Load current user's latest ambassador application
+  // Live countdown ticker (every 60s)
+  useEffect(() => {
+    const id = setInterval(() => setNowMs(Date.now()), 60_000)
+    return () => clearInterval(id)
+  }, [])
+
+  // Close popup on Escape & lock scroll while visible
+  useEffect(() => {
+    if (!showDeadlinePopup) return
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setShowDeadlinePopup(false)
+        setPopupDismissed(true)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [showDeadlinePopup])
+
+  // Load current user's latest ambassador application (auto-expiring overdue rows first)
   useEffect(() => {
     if (!user || !isSupabaseConfigured || !supabase) {
       setApp(null)
@@ -146,33 +177,51 @@ export function OnboardingDashboard() {
     }
     let cancelled = false
     setLoadingApp(true)
-    supabase
-      .from('ambassador_applications')
-      .select('*')
-      .or(`user_id.eq.${user.id},email.eq.${user.email}`)
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (cancelled) return
-        if (data) {
-          setApp(data)
-          setUnstopRef(data.unstop_referral_id || '')
-          setEventPostUrl(data.event_post_url || '')
-          setPreviews({
-            1: data.task1_proof_url || '',
-            2: data.task2_proof_url || '',
-            3: data.task3_proof_url || '',
-            4: data.task4_proof_url || '',
-            5: data.task5_proof_url || '',
-          })
-        }
-        setLoadingApp(false)
-      })
+    ;(async () => {
+      await expireOverdueApplications()
+      const { data } = await supabase
+        .from('ambassador_applications')
+        .select('*')
+        .or(`user_id.eq.${user.id},email.eq.${user.email}`)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle()
+
+      if (cancelled) return
+      if (data) {
+        setApp(data)
+        setUnstopRef(data.unstop_referral_id || '')
+        setEventPostUrl(data.event_post_url || '')
+        setPreviews({
+          1: data.task1_proof_url || '',
+          2: data.task2_proof_url || '',
+          3: data.task3_proof_url || '',
+          4: data.task4_proof_url || '',
+          5: data.task5_proof_url || '',
+        })
+      }
+      setLoadingApp(false)
+    })()
     return () => {
       cancelled = true
     }
   }, [user, status])
+
+  // Show the 5-day deadline warning popup once per login/session when tasks are still pending
+  useEffect(() => {
+    if (!app || popupDismissed) return
+    const submittedAll = Boolean(
+      app.task1_proof_url &&
+        app.task2_proof_url &&
+        app.task3_proof_url &&
+        app.task4_proof_url &&
+        app.task5_proof_url,
+    )
+    const info = getDeadlineStatus(app, nowMs)
+    if (app.status === 'pending' && !submittedAll && !info.expired) {
+      setShowDeadlinePopup(true)
+    }
+  }, [app, popupDismissed, nowMs])
 
   const handleLogin = async (e) => {
     e.preventDefault()
@@ -263,6 +312,14 @@ export function OnboardingDashboard() {
       return
     }
 
+    const currentDeadline = getDeadlineStatus(app, Date.now())
+    if (currentDeadline.expired && !allSubmitted) {
+      await expireOverdueApplications()
+      setServerError('Your 5-day onboarding deadline has expired and your application was automatically rejected.')
+      setStatus('error')
+      return
+    }
+
     setStatus('submitting')
     setServerError('')
 
@@ -316,6 +373,10 @@ export function OnboardingDashboard() {
       app?.task3_proof_url &&
       app?.task4_proof_url &&
       app?.task5_proof_url,
+  )
+  const deadlineInfo = getDeadlineStatus(app, nowMs)
+  const isRejectedOrExpired = Boolean(
+    app && (app.status === 'rejected' || (app.status === 'pending' && !allSubmitted && deadlineInfo.expired)),
   )
 
   return (
@@ -432,10 +493,54 @@ export function OnboardingDashboard() {
                 <Button size="lg">Apply for Ambassador</Button>
               </Link>
             </div>
+          ) : isRejectedOrExpired ? (
+            <div className="mx-auto max-w-lg rounded-3xl border border-rose-400/30 bg-ink-900/90 p-8 text-center shadow-2xl sm:p-10">
+              <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-rose-500/15 text-rose-400 ring-1 ring-rose-400/30">
+                <XCircle className="size-7" />
+              </span>
+              <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-rose-500/15 px-3 py-1 font-mono text-[0.68rem] font-semibold tracking-wider text-rose-300 uppercase">
+                Application Rejected
+              </span>
+              <h1 className="mt-3 font-display text-2xl font-bold text-white">
+                Onboarding Deadline Missed
+              </h1>
+              <p className="mt-2 text-sm leading-relaxed text-ink-300">
+                {app.rejection_reason ||
+                  'Your 5-day onboarding window expired before all 5 tasks were submitted.'}
+              </p>
+              {deadlineInfo.formattedDate && (
+                <p className="mt-3 font-mono text-xs text-ink-500">
+                  Deadline was: {deadlineInfo.formattedDate}
+                </p>
+              )}
+              <Link to="/ambassador#apply" className="mt-7 inline-block">
+                <Button size="lg">Re-Apply for Ambassador →</Button>
+              </Link>
+            </div>
           ) : (
             <div className="space-y-6">
               {/* Welcome & Progress */}
               <div className="glass rounded-3xl p-6 sm:p-8">
+                {app.status === 'pending' && !allSubmitted && !deadlineInfo.expired && (
+                  <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200 sm:text-sm">
+                    <div className="flex items-center gap-2.5">
+                      <AlertTriangle className="size-4 shrink-0 text-amber-400" />
+                      <span>
+                        <strong>{deadlineInfo.label}</strong> to complete all 5 tasks (by{' '}
+                        {deadlineInfo.formattedDate}) — otherwise your form will be automatically
+                        rejected.
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowDeadlinePopup(true)}
+                      className="shrink-0 rounded-full border border-amber-400/35 bg-amber-500/15 px-3 py-1 text-[0.7rem] font-semibold text-amber-200 transition hover:bg-amber-500/25"
+                    >
+                      View Notice
+                    </button>
+                  </div>
+                )}
+
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <div>
                     <p className="font-mono text-[0.68rem] font-semibold tracking-[0.18em] text-electric-300 uppercase">
@@ -746,6 +851,92 @@ export function OnboardingDashboard() {
           )}
         </Container>
       </main>
+
+      {/* 5-Day Onboarding Deadline Popup Modal */}
+      <AnimatePresence>
+        {showDeadlinePopup && app && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-ink-950/80 p-4 backdrop-blur-sm"
+            onClick={() => {
+              setShowDeadlinePopup(false)
+              setPopupDismissed(true)
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="deadline-popup-title"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 18 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-md overflow-hidden rounded-3xl border border-amber-400/30 bg-ink-900 p-6 text-center shadow-2xl sm:p-8"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setShowDeadlinePopup(false)
+                  setPopupDismissed(true)
+                }}
+                aria-label="Close deadline notice"
+                className="absolute top-4 right-4 grid size-9 place-items-center rounded-full border border-white/10 text-ink-300 transition hover:bg-white/10 hover:text-white"
+              >
+                <X className="size-4" />
+              </button>
+
+              <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-amber-500/15 text-amber-400 ring-1 ring-amber-400/30">
+                <AlertTriangle className="size-7" />
+              </span>
+
+              <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 font-mono text-[0.65rem] font-semibold tracking-wider text-amber-300 uppercase">
+                Important · 5-Day Deadline
+              </span>
+
+              <h2
+                id="deadline-popup-title"
+                className="mt-3 font-display text-2xl font-bold text-white"
+              >
+                Complete All 5 Tasks Within 5 Days
+              </h2>
+
+              <div className="mt-5 rounded-2xl border border-amber-400/25 bg-ink-950/70 px-4 py-4">
+                <p className="font-mono text-[0.65rem] tracking-widest text-ink-400 uppercase">
+                  Time Remaining
+                </p>
+                <p className="mt-1 font-display text-3xl font-bold tracking-tight text-amber-300">
+                  {deadlineInfo.label}
+                </p>
+                {deadlineInfo.formattedDate && (
+                  <p className="mt-1 font-mono text-[0.7rem] text-ink-400">
+                    Deadline: {deadlineInfo.formattedDate}
+                  </p>
+                )}
+              </div>
+
+              <p className="mt-4 text-sm leading-relaxed text-ink-300">
+                If all 5 mandatory onboarding tasks are not submitted within 5 days of applying,
+                your Campus Ambassador application will be{' '}
+                <strong className="text-white">automatically rejected</strong>.
+              </p>
+
+              <Button
+                size="lg"
+                className="mt-6 w-full"
+                onClick={() => {
+                  setShowDeadlinePopup(false)
+                  setPopupDismissed(true)
+                }}
+              >
+                Got It — Start Tasks Now
+              </Button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

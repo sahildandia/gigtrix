@@ -1,4 +1,5 @@
 import { INITIAL_DEMO_STATE } from '../data/dashboardMock'
+import { expireOverdueApplications } from './onboardingDeadline'
 import { isSupabaseConfigured, supabase } from './supabase'
 
 const STORAGE_KEY = 'gigtrix_demo_db_v1'
@@ -112,6 +113,7 @@ export async function uploadAsset(bucket, userId, file) {
    ========================================================================= */
 export async function fetchApplications() {
   if (isSupabaseConfigured) {
+    await expireOverdueApplications()
     const { data, error } = await supabase
       .from('ambassador_applications')
       .select('*')

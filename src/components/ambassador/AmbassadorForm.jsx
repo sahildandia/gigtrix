@@ -24,6 +24,7 @@ import { AmbassadorAgreementContent } from './AmbassadorAgreementContent'
 import { ambassador } from '../../data/content'
 import { useAuth } from '../../context/AuthContext'
 import { uploadAsset } from '../../lib/dataService'
+import { expireOverdueApplications, getDeadlineStatus } from '../../lib/onboardingDeadline'
 import { isSupabaseConfigured, supabase } from '../../lib/supabase'
 import { cn } from '../../lib/cn'
 import { Button } from '../ui/Button'
@@ -114,7 +115,7 @@ export function AmbassadorForm() {
     }))
   }, [profile, user])
 
-  // Check if signed-in user already has an ambassador application
+  // Check if signed-in user already has an ambassador application (auto-expiring overdue rows first)
   useEffect(() => {
     if (!user || !isSupabaseConfigured || !supabase) {
       setExistingApp(null)
@@ -122,19 +123,20 @@ export function AmbassadorForm() {
     }
     let cancelled = false
     setCheckingApp(true)
-    supabase
-      .from('ambassador_applications')
-      .select('id, status, college, year, created_at')
-      .eq('user_id', user.id)
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (!cancelled) {
-          setExistingApp(data || null)
-          setCheckingApp(false)
-        }
-      })
+    ;(async () => {
+      await expireOverdueApplications()
+      const { data } = await supabase
+        .from('ambassador_applications')
+        .select('id, status, college, year, created_at, onboarding_deadline_at, rejection_reason, onboarding_submitted_at')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle()
+      if (!cancelled) {
+        setExistingApp(data || null)
+        setCheckingApp(false)
+      }
+    })()
     return () => {
       cancelled = true
     }
@@ -361,8 +363,9 @@ export function AmbassadorForm() {
                 </h3>
                 <p className="mx-auto mt-2 max-w-lg text-sm text-ink-600">
                   Your next step is to open your <strong>Onboarding Dashboard</strong> and submit
-                  proof for the <strong>5 mandatory onboarding tasks</strong> (Unstop Quiz 10
-                  referrals, Event Post on Instagram, LinkedIn, Instagram &amp; WhatsApp).
+                  proof for the <strong>5 mandatory onboarding tasks within 5 days</strong> (Unstop
+                  Quiz 10 referrals, Event Post on Instagram, LinkedIn, Instagram &amp; WhatsApp) —
+                  otherwise your application will be automatically rejected.
                 </p>
 
                 {/* Auto-generated Credentials Box */}
@@ -426,7 +429,7 @@ export function AmbassadorForm() {
                       </p>
                     ) : (
                       <p className="rounded-xl border border-ink-950/10 bg-mist-50 px-3.5 py-2.5 text-xs text-ink-600">
-                        You are already signed in — click the button below to complete your 2
+                        You are already signed in — click the button below to complete your 5
                         onboarding tasks right away.
                       </p>
                     )}
@@ -451,33 +454,43 @@ export function AmbassadorForm() {
                 </div>
               </div>
             ) : showPending ? (
-              <div className="py-6 text-center">
-                <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-amber-500/10 text-amber-600 ring-1 ring-amber-500/20">
-                  <Clock className="size-7" />
-                </span>
-                <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 font-mono text-[0.68rem] font-semibold tracking-wider text-amber-700 uppercase">
-                  {onboardingDone ? 'Status: Tasks Submitted · Under Review' : 'Status: Onboarding Pending'}
-                </span>
-                <h3 className="mt-3 font-display text-2xl font-semibold text-ink-950">
-                  {onboardingDone
-                    ? 'Your Onboarding Proofs Are Under Review'
-                    : 'Complete Your 5 Onboarding Tasks'}
-                </h3>
-                <p className="mx-auto mt-2 max-w-md text-sm text-ink-600">
-                  {onboardingDone
-                    ? `We received your onboarding task proofs for ${existingApp.college}. Our team will review and approve your dashboard shortly.`
-                    : `Open your Onboarding Dashboard to submit proof for all 5 tasks (Unstop Quiz, Event Post, LinkedIn, Instagram & WhatsApp).`}
-                </p>
-                <div className="mt-6">
-                  <Link
-                    to="/onboarding"
-                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
-                  >
-                    {onboardingDone ? 'View / Update Onboarding Proofs' : 'Open Onboarding Dashboard'}
-                    <ArrowRight className="size-4" />
-                  </Link>
-                </div>
-              </div>
+              (() => {
+                const deadline = getDeadlineStatus(existingApp)
+                return (
+                  <div className="py-6 text-center">
+                    <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-amber-500/10 text-amber-600 ring-1 ring-amber-500/20">
+                      <Clock className="size-7" />
+                    </span>
+                    <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 font-mono text-[0.68rem] font-semibold tracking-wider text-amber-700 uppercase">
+                      {onboardingDone ? 'Status: Tasks Submitted · Under Review' : 'Status: Onboarding Pending'}
+                    </span>
+                    {!onboardingDone && !deadline.expired && deadline.label && (
+                      <p className="mx-auto mt-3 inline-flex max-w-md items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3.5 py-1.5 text-xs font-semibold text-amber-900">
+                        ⏰ {deadline.label} — complete within 5 days or application auto-rejects
+                      </p>
+                    )}
+                    <h3 className="mt-3 font-display text-2xl font-semibold text-ink-950">
+                      {onboardingDone
+                        ? 'Your Onboarding Proofs Are Under Review'
+                        : 'Complete Your 5 Onboarding Tasks'}
+                    </h3>
+                    <p className="mx-auto mt-2 max-w-md text-sm text-ink-600">
+                      {onboardingDone
+                        ? `We received your onboarding task proofs for ${existingApp.college}. Our team will review and approve your dashboard shortly.`
+                        : `Open your Onboarding Dashboard to submit proof for all 5 tasks (Unstop Quiz, Event Post, LinkedIn, Instagram & WhatsApp) within 5 days.`}
+                    </p>
+                    <div className="mt-6">
+                      <Link
+                        to="/onboarding"
+                        className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
+                      >
+                        {onboardingDone ? 'View / Update Onboarding Proofs' : 'Open Onboarding Dashboard'}
+                        <ArrowRight className="size-4" />
+                      </Link>
+                    </div>
+                  </div>
+                )
+              })()
             ) : showRejected ? (
               <div className="py-6 text-center">
                 <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-rose-500/10 text-rose-600 ring-1 ring-rose-500/20">
@@ -487,8 +500,8 @@ export function AmbassadorForm() {
                   Previous Application Not Approved
                 </h3>
                 <p className="mx-auto mt-2 max-w-md text-sm text-ink-600">
-                  Your last application wasn&apos;t approved this time. You&apos;re welcome to apply
-                  again with updated details.
+                  {existingApp.rejection_reason ||
+                    "Your last application wasn't approved this time. You're welcome to apply again with updated details."}
                 </p>
                 <div className="mt-6">
                   <Button size="lg" onClick={() => setReapplying(true)}>
@@ -753,7 +766,8 @@ export function AmbassadorForm() {
                       </button>
                       , including the Code of Conduct, Duplicate Entries &amp; Fraud Prevention Policy,
                       Brand Misuse Policy, Suspension/Termination Policy, and Declaration (Section 21).
-                      I confirm all details provided above are accurate. *
+                      I understand that all 5 onboarding tasks must be completed within 5 days of
+                      applying or my application will be automatically rejected. *
                     </label>
                   </div>
                   <div className="mt-3 flex flex-wrap items-center gap-3 pl-7">

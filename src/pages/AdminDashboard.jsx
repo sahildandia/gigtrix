@@ -63,6 +63,7 @@ import {
 import { DashboardShell } from '../components/dashboard/DashboardShell'
 import { AdminAmbassadorInspector } from '../components/dashboard/AdminAmbassadorInspector'
 import { AdminStudentInspector } from '../components/dashboard/AdminStudentInspector'
+import { getDeadlineStatus } from '../lib/onboardingDeadline'
 import { CertificateModal } from '../components/dashboard/CertificateModal'
 import { EmptyState, StatCard, StatusBadge } from '../components/dashboard/StatusBadge'
 import { Button } from '../components/ui/Button'
@@ -700,6 +701,13 @@ export function AdminDashboard({ initialMode = 'students' }) {
                       )}
                     </div>
 
+                    {inspectedApp.status === 'rejected' && inspectedApp.rejection_reason && (
+                      <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-rose-400/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
+                        <AlertTriangle className="mt-0.5 size-4 shrink-0 text-rose-400" />
+                        <span>{inspectedApp.rejection_reason}</span>
+                      </div>
+                    )}
+
                     <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                       <div className="rounded-2xl border border-white/[0.06] bg-ink-950/60 p-4">
                         <p className="font-mono text-[0.62rem] tracking-wider text-ink-500 uppercase">WhatsApp / Phone</p>
@@ -812,9 +820,37 @@ export function AdminDashboard({ initialMode = 'students' }) {
 
                     {/* Onboarding Tasks Verification */}
                     <div className="mt-5 border-t border-white/[0.07] pt-5">
-                      <p className="font-mono text-[0.68rem] font-semibold tracking-wider text-electric-300 uppercase">
-                        Mandatory Onboarding Task Proofs
-                      </p>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="font-mono text-[0.68rem] font-semibold tracking-wider text-electric-300 uppercase">
+                          Mandatory Onboarding Task Proofs
+                        </p>
+                        {(() => {
+                          const d = getDeadlineStatus(inspectedApp)
+                          const submitted = Boolean(inspectedApp.onboarding_submitted_at)
+                          if (submitted) {
+                            return (
+                              <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[0.62rem] font-semibold text-emerald-300 uppercase">
+                                Submitted
+                              </span>
+                            )
+                          }
+                          if (d.expired) {
+                            return (
+                              <span className="rounded-full bg-rose-500/15 px-2.5 py-0.5 font-mono text-[0.62rem] font-semibold text-rose-300 uppercase">
+                                Expired
+                              </span>
+                            )
+                          }
+                          if (d.label) {
+                            return (
+                              <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 font-mono text-[0.62rem] font-semibold text-amber-300 uppercase">
+                                {d.label}
+                              </span>
+                            )
+                          }
+                          return null
+                        })()}
+                      </div>
                       <div className="mt-3 grid gap-4 sm:grid-cols-2">
                         {/* Task 1 */}
                         <div className="rounded-2xl border border-white/[0.08] bg-ink-950/60 p-4">

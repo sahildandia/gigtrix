@@ -139,6 +139,8 @@ create table if not exists public.ambassador_applications (
   task4_proof_url text not null default '',
   task5_proof_url text not null default '',
   onboarding_submitted_at timestamptz,
+  onboarding_deadline_at timestamptz not null default (now() + interval '5 days'),
+  rejection_reason text not null default '',
   status text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
   reviewed_by uuid references public.profiles (id) on delete set null,
   reviewed_at timestamptz,

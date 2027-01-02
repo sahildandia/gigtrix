@@ -21,6 +21,7 @@ import {
 import { AmbassadorAgreementContent } from '../ambassador/AmbassadorAgreementContent'
 import { ambassador } from '../../data/content'
 import { uploadAsset } from '../../lib/dataService'
+import { expireOverdueApplications, getDeadlineStatus } from '../../lib/onboardingDeadline'
 import { isSupabaseConfigured, supabase } from '../../lib/supabase'
 import { cn } from '../../lib/cn'
 import { Button } from '../ui/Button'
@@ -87,19 +88,20 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
     }
     let cancelled = false
     setLoading(true)
-    supabase
-      .from('ambassador_applications')
-      .select('id, status, college, year, created_at, task1_proof_url, task2_proof_url, task3_proof_url, task4_proof_url, task5_proof_url')
-      .eq('user_id', profile.id)
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (!cancelled) {
-          setExistingApp(data || null)
-          setLoading(false)
-        }
-      })
+    ;(async () => {
+      await expireOverdueApplications()
+      const { data } = await supabase
+        .from('ambassador_applications')
+        .select('id, status, college, year, created_at, onboarding_deadline_at, rejection_reason, onboarding_submitted_at, task1_proof_url, task2_proof_url, task3_proof_url, task4_proof_url, task5_proof_url')
+        .eq('user_id', profile.id)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle()
+      if (!cancelled) {
+        setExistingApp(data || null)
+        setLoading(false)
+      }
+    })()
     return () => {
       cancelled = true
     }
@@ -259,6 +261,7 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
       existingApp.task5_proof_url,
     ].filter(Boolean).length
     const allDone = doneTasks === 5
+    const deadline = getDeadlineStatus(existingApp)
 
     return (
       <div className="rounded-3xl border border-amber-400/25 bg-amber-500/[0.06] p-8 text-center">
@@ -268,6 +271,13 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
         <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 font-mono text-[0.65rem] font-semibold tracking-wider text-amber-300 uppercase">
           {allDone ? 'Status: 5/5 Tasks Under Review' : `Status: Onboarding Pending (${doneTasks}/5)`}
         </span>
+        {!allDone && !deadline.expired && deadline.label && (
+          <div className="mt-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 py-1.5 text-xs font-semibold text-amber-200">
+              ⏰ {deadline.label} — complete within 5 days or application auto-rejects
+            </span>
+          </div>
+        )}
         <h3 className="mt-3 font-display text-2xl font-semibold text-white">
           {allDone
             ? 'Your Onboarding Proofs Are Under Review'
@@ -276,7 +286,7 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-300">
           {allDone
             ? `Submitted for ${existingApp.college} (${existingApp.year}). Our admin team is reviewing your proofs and will unlock your Ambassador Dashboard shortly.`
-            : `Submitted for ${existingApp.college} (${existingApp.year}). Complete all 5 onboarding tasks (Unstop Quiz, Event Post, LinkedIn, Instagram & WhatsApp) to get approved.`}
+            : `Submitted for ${existingApp.college} (${existingApp.year}). Complete all 5 onboarding tasks (Unstop Quiz, Event Post, LinkedIn, Instagram & WhatsApp) within 5 days to get approved.`}
         </p>
         <div className="mt-7">
           <Link
@@ -304,7 +314,8 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
           Application Not Selected This Time
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm text-ink-300">
-          You can update your profile and submit a new application anytime.
+          {existingApp.rejection_reason ||
+            'You can update your profile and submit a new application anytime.'}
         </p>
         <Button className="mt-6" onClick={() => setReapplying(true)}>
           Apply Again
@@ -594,7 +605,8 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
                 GIGTRIX Campus Ambassador Agreement (2027–28 Cohort)
               </button>
               , including all policies and the Declaration (Section 21). After submitting, I will
-              complete the 5 mandatory onboarding tasks on the Onboarding Dashboard. *
+              complete the 5 mandatory onboarding tasks within 5 days on the Onboarding Dashboard
+              or my application will be automatically rejected. *
             </label>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-3 pl-7">
