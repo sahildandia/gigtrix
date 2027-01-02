@@ -639,12 +639,12 @@ export function AmbassadorForm() {
                       }}
                       className="mt-1 size-4 shrink-0 cursor-pointer rounded accent-electric-600"
                     />
-                    <label htmlFor="amb-agree" className="text-xs leading-relaxed text-ink-700 sm:text-[0.82rem]">
+                    <label htmlFor="amb-agree" className="min-w-0 flex-1 text-xs leading-relaxed text-ink-700 sm:text-[0.82rem]">
                       I have read and understood the{' '}
                       <button
                         type="button"
                         onClick={() => setTermsOpen(true)}
-                        className="font-semibold text-electric-600 underline underline-offset-2 transition hover:text-electric-700"
+                        className="inline text-left font-semibold text-electric-600 underline underline-offset-2 transition hover:text-electric-700"
                       >
                         GIGTRIX Campus Ambassador Agreement (2027–28 Cohort)
                       </button>
@@ -682,16 +682,22 @@ export function AmbassadorForm() {
                   </div>
                 )}
 
-                <Button type="submit" size="lg" disabled={status === 'submitting'} className="w-full">
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={status === 'submitting'}
+                  className="h-auto min-h-12 w-full whitespace-normal px-5 py-3 text-center leading-snug"
+                >
                   {status === 'submitting' ? (
                     <>
-                      <LoaderCircle className="size-4 animate-spin" />
-                      Submitting &amp; Creating Your Onboarding Login...
+                      <LoaderCircle className="size-4 shrink-0 animate-spin" />
+                      Submitting...
                     </>
                   ) : (
                     <>
-                      Submit Application &amp; Get Onboarding Link
-                      <Send className="size-4" />
+                      <span className="sm:hidden">Submit &amp; Get Onboarding Link</span>
+                      <span className="hidden sm:inline">Submit Application &amp; Get Onboarding Link</span>
+                      <Send className="size-4 shrink-0" />
                     </>
                   )}
                 </Button>

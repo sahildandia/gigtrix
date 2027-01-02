@@ -229,7 +229,7 @@ export function DashboardShell({
   )
 
   return (
-    <div className="flex min-h-screen bg-ink-950 text-white">
+    <div className="flex min-h-screen w-full max-w-full overflow-x-clip bg-ink-950 text-white">
       {/* Desktop Sidebar */}
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-white/[0.07] bg-ink-900/95 lg:block">
         {renderSidebarContent()}
@@ -246,7 +246,7 @@ export function DashboardShell({
       )}
 
       {/* Main Content */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-clip">
         <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-white/[0.07] bg-ink-950/85 px-4 py-3.5 backdrop-blur-xl sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button

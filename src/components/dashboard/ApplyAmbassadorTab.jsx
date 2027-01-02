@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowRight,
   Award,
@@ -8,10 +9,14 @@ import {
   CircleAlert,
   Clock,
   Copy,
+  ExternalLink,
+  FileText,
   LoaderCircle,
   Send,
+  X,
   XCircle,
 } from 'lucide-react'
+import { AmbassadorAgreementContent } from '../ambassador/AmbassadorAgreementContent'
 import { ambassador } from '../../data/content'
 import { isSupabaseConfigured, supabase } from '../../lib/supabase'
 import { cn } from '../../lib/cn'
@@ -21,10 +26,26 @@ const fieldCls =
   'w-full rounded-xl border border-white/10 bg-ink-950/70 px-3.5 py-2.5 text-sm text-white placeholder:text-ink-500 outline-none transition focus:border-electric-400 focus:ring-2 focus:ring-electric-400/20'
 
 export function ApplyAmbassadorTab({ profile, onNotify }) {
+  const navigate = useNavigate()
   const [existingApp, setExistingApp] = useState(null)
   const [loading, setLoading] = useState(true)
   const [reapplying, setReapplying] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [agreed, setAgreed] = useState(false)
+  const [termsOpen, setTermsOpen] = useState(false)
+
+  useEffect(() => {
+    if (!termsOpen) return
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key === 'Escape') setTermsOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [termsOpen])
 
   const [form, setForm] = useState({
     full_name: profile?.full_name || '',
@@ -63,7 +84,7 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
     setLoading(true)
     supabase
       .from('ambassador_applications')
-      .select('id, status, college, year, created_at')
+      .select('id, status, college, year, created_at, task1_proof_url, task2_proof_url, task3_proof_url, task4_proof_url, task5_proof_url')
       .eq('user_id', profile.id)
       .order('created_at', { ascending: false })
       .limit(1)
@@ -100,6 +121,7 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
     if (form.year.trim().length < 2) next.year = 'e.g. B.Tech CSE, 2nd Year'
     if (form.city.trim().length < 2) next.city = 'Enter your city.'
     if (form.motivation.trim().length < 20) next.motivation = 'Share at least 20 characters about why you want to join.'
+    if (!agreed) next.agreed = 'Please read and accept the Campus Ambassador Agreement to submit your application.'
     setErrors(next)
     if (Object.keys(next).length > 0) return
 
@@ -128,7 +150,7 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
         cohort: ambassador.cohortLabel,
         status: 'pending',
       })
-      .select('id, status, college, year, created_at')
+      .select('id, status, college, year, created_at, task1_proof_url, task2_proof_url, task3_proof_url, task4_proof_url, task5_proof_url')
       .single()
 
     setSubmitting(false)
@@ -139,7 +161,8 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
 
     setExistingApp(data)
     setReapplying(false)
-    onNotify?.('Ambassador application submitted! Status is now Pending.')
+    onNotify?.('Application submitted! Complete your 5 onboarding tasks next.')
+    navigate('/onboarding')
   }
 
   const copyCode = async () => {
@@ -210,22 +233,42 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
   }
 
   if (existingApp?.status === 'pending') {
+    const doneTasks = [
+      existingApp.task1_proof_url,
+      existingApp.task2_proof_url,
+      existingApp.task3_proof_url,
+      existingApp.task4_proof_url,
+      existingApp.task5_proof_url,
+    ].filter(Boolean).length
+    const allDone = doneTasks === 5
+
     return (
       <div className="rounded-3xl border border-amber-400/25 bg-amber-500/[0.06] p-8 text-center">
         <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-amber-500/15 text-amber-300 ring-1 ring-amber-400/30">
           <Clock className="size-7" />
         </span>
         <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 font-mono text-[0.65rem] font-semibold tracking-wider text-amber-300 uppercase">
-          Status: Pending Review
+          {allDone ? 'Status: 5/5 Tasks Under Review' : `Status: Onboarding Pending (${doneTasks}/5)`}
         </span>
         <h3 className="mt-3 font-display text-2xl font-semibold text-white">
-          Your Ambassador Application Is Pending
+          {allDone
+            ? 'Your Onboarding Proofs Are Under Review'
+            : 'Complete Your 5 Onboarding Tasks'}
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-300">
-          Submitted for <strong className="text-white">{existingApp.college}</strong> (
-          {existingApp.year}). Our admin team will review it shortly. Once approved, you&apos;ll
-          receive your unique referral code and unlock the Ambassador Dashboard.
+          {allDone
+            ? `Submitted for ${existingApp.college} (${existingApp.year}). Our admin team is reviewing your proofs and will unlock your Ambassador Dashboard shortly.`
+            : `Submitted for ${existingApp.college} (${existingApp.year}). Complete all 5 onboarding tasks (Unstop Quiz, College Community, LinkedIn, Instagram & WhatsApp) to get approved.`}
         </p>
+        <div className="mt-7">
+          <Link
+            to="/onboarding"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-brand px-6 text-sm font-semibold text-white shadow-glow transition hover:opacity-95"
+          >
+            {allDone ? 'View / Update Onboarding Proofs' : 'Open Onboarding Dashboard'}
+            <ArrowRight className="size-4" />
+          </Link>
+        </div>
       </div>
     )
   }
@@ -280,7 +323,7 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="space-y-4 rounded-3xl border border-white/[0.08] bg-white/[0.03] p-5 sm:p-7"
+        className="min-w-0 space-y-4 overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.03] p-4 sm:p-7"
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
@@ -433,6 +476,67 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
           {errors.motivation && <p className="mt-1 text-xs text-rose-400">{errors.motivation}</p>}
         </div>
 
+        {/* Required Campus Ambassador Agreement */}
+        <div
+          className={cn(
+            'rounded-2xl border p-4 transition-colors',
+            errors.agreed
+              ? 'border-rose-400/50 bg-rose-500/10'
+              : agreed
+                ? 'border-emerald-400/40 bg-emerald-500/10'
+                : 'border-white/10 bg-ink-950/50',
+          )}
+        >
+          <div className="flex items-start gap-3">
+            <input
+              id="st-amb-agree"
+              type="checkbox"
+              checked={agreed}
+              onChange={(e) => {
+                setAgreed(e.target.checked)
+                if (errors.agreed) {
+                  setErrors((p) => {
+                    const next = { ...p }
+                    delete next.agreed
+                    return next
+                  })
+                }
+              }}
+              className="mt-1 size-4 shrink-0 cursor-pointer rounded accent-electric-500"
+            />
+            <label htmlFor="st-amb-agree" className="min-w-0 flex-1 text-xs leading-relaxed text-ink-300 sm:text-[0.82rem]">
+              I have read and understood the{' '}
+              <button
+                type="button"
+                onClick={() => setTermsOpen(true)}
+                className="inline text-left font-semibold text-electric-300 underline underline-offset-2 transition hover:text-white"
+              >
+                GIGTRIX Campus Ambassador Agreement (2027–28 Cohort)
+              </button>
+              , including all policies and the Declaration (Section 21). After submitting, I will
+              complete the 5 mandatory onboarding tasks on the Onboarding Dashboard. *
+            </label>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-3 pl-7">
+            <button
+              type="button"
+              onClick={() => setTermsOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-[0.72rem] font-semibold text-white transition hover:border-electric-400/40 hover:bg-white/[0.12]"
+            >
+              <FileText className="size-3.5" /> Read Full Agreement
+            </button>
+            <Link
+              to="/ambassador-terms"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[0.72rem] font-medium text-ink-400 transition hover:text-white"
+            >
+              Open in new tab <ExternalLink className="size-3" />
+            </Link>
+          </div>
+          {errors.agreed && <p className="mt-2 pl-7 text-xs text-rose-400">{errors.agreed}</p>}
+        </div>
+
         {serverError && (
           <div className="flex items-start gap-2 rounded-xl border border-rose-400/30 bg-rose-500/10 px-4 py-2.5 text-sm text-rose-200">
             <CircleAlert className="mt-0.5 size-4 shrink-0" />
@@ -440,20 +544,109 @@ export function ApplyAmbassadorTab({ profile, onNotify }) {
           </div>
         )}
 
-        <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={submitting}
+          className="h-auto min-h-12 w-full whitespace-normal px-5 py-3 text-center leading-snug sm:w-auto sm:whitespace-nowrap sm:px-7"
+        >
           {submitting ? (
             <>
-              <LoaderCircle className="size-4 animate-spin" />
+              <LoaderCircle className="size-4 shrink-0 animate-spin" />
               Submitting...
             </>
           ) : (
             <>
-              Submit Application
-              <Send className="size-4" />
+              <span className="sm:hidden">Submit &amp; Continue</span>
+              <span className="hidden sm:inline">Submit &amp; Continue to Onboarding Tasks</span>
+              <Send className="size-4 shrink-0" />
             </>
           )}
         </Button>
       </form>
+
+      {/* Scrollable Agreement Modal */}
+      <AnimatePresence>
+        {termsOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-ink-950/75 p-3 backdrop-blur-sm sm:p-6"
+            onClick={() => setTermsOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="st-agreement-modal-title"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 16 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="flex max-h-[88dvh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl bg-white shadow-2xl"
+            >
+              <div className="flex items-center justify-between gap-4 border-b border-ink-950/10 px-5 py-4 sm:px-7">
+                <div className="min-w-0">
+                  <p className="font-mono text-[0.65rem] font-semibold tracking-[0.18em] text-electric-600 uppercase">
+                    2027–28 Cohort · Pan India
+                  </p>
+                  <h2 id="st-agreement-modal-title" className="truncate font-display text-lg font-bold text-ink-950">
+                    Campus Ambassador Agreement
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setTermsOpen(false)}
+                  aria-label="Close agreement"
+                  className="grid size-9 shrink-0 place-items-center rounded-full border border-ink-950/10 text-ink-600 transition hover:bg-mist-100 hover:text-ink-950"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+              <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-7">
+                <AmbassadorAgreementContent />
+              </div>
+              <div className="flex flex-col-reverse items-stretch justify-between gap-2.5 border-t border-ink-950/10 bg-mist-50 px-5 py-4 sm:flex-row sm:items-center sm:px-7">
+                <Link
+                  to="/ambassador-terms"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-ink-600 transition hover:text-ink-950"
+                >
+                  Open printable page <ExternalLink className="size-3.5" />
+                </Link>
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={() => setTermsOpen(false)}
+                    className="h-10 rounded-full border border-ink-950/15 bg-white px-5 text-sm font-medium text-ink-800 transition hover:bg-mist-100"
+                  >
+                    Close
+                  </button>
+                  <Button
+                    size="sm"
+                    className="h-10 px-6"
+                    onClick={() => {
+                      setAgreed(true)
+                      if (errors.agreed) {
+                        setErrors((p) => {
+                          const next = { ...p }
+                          delete next.agreed
+                          return next
+                        })
+                      }
+                      setTermsOpen(false)
+                    }}
+                  >
+                    <Check className="size-4" />I Accept the Agreement
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
